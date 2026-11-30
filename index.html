@@ -4496,7 +4496,8 @@ function pgDiaHTML(){
            avisos.push(x.nombre+' atiende '+ms.map(m=>m.nombre).join(' y ')+' a la vez desde las '+pgHora(Math.max(a.ini,b.ini))+' (se puede, pero revisa que alcance)');
            corte=true;break;}}
        if(corte)break;}});}
-  const extra=ed?`<button type="button" class="btn sm" onclick="pgAuto()" title="Llena el tiempo libre de cada máquina con las órdenes que más pronto se entregan">⚡ Programar automático</button>
+  const extra=ed?`<button type="button" class="btn sm ${PG.urg?'':'ghost'}" style="${PG.urg?'background:#b91c1c;border-color:#b91c1c;color:#fff':''}" onclick="pgUrgToggle()" title="Mete una orden en medio de otra: la que estaba se parte y se corre hacia adelante">${PG.urg?'✕ Cancelar urgencia':'🚨 Meter urgencia'}</button>
+      <button type="button" class="btn sm" onclick="pgAuto()" title="Llena el tiempo libre de cada máquina con las órdenes que más pronto se entregan">⚡ Programar automático</button>
       <button type="button" class="btn ghost sm" onclick="pgImprimirPrograma()">🖨 Programa</button>
       <button type="button" class="btn ghost sm" onclick="pgImprimirHojas('',false)">🖨 Hojas de operarios</button>
       <button type="button" class="btn ghost sm" onclick="pgVaciar()" title="Quita del día lo que no tenga reporte">Vaciar día</button>`
@@ -4504,7 +4505,9 @@ function pgDiaHTML(){
   const ayuda=ed
     ?`<b>Cómo se usa:</b> arrastra una orden (o solo uno de sus procesos) desde la izquierda hasta la fila de la máquina, en la hora donde va: el bloque sale con las horas que le faltan a esa orden. En celular o tablet, toca la orden y luego toca la fila. Arrastra un bloque para moverlo, estira su borde derecho para darle más o menos horas, o tócalo para editarlo, pasarlo a otro día o borrarlo. Lo que no quepa hoy sigue en la lista para otro día. Al final de la jornada, anota en <b>Reporte del día</b> lo que hizo cada operario.`
     :'Solo el director operativo y gerencia pueden mover la programación. Toca un bloque para ver el detalle.';
-  return pgBarraFecha(extra)+`<div class="pg-wrap">${pgLadoHTML(uso,ed)}
+  const urgAviso=ed&&PG.urg?`<div class="pg-avisos" style="border-color:#b91c1c;margin:0 0 10px"><b>🚨 Modo urgencia.</b> Suelta la orden (o un bloque) en la hora exacta donde debe entrar, aunque haya otro trabajo: ese trabajo se parte y lo que sigue se corre hacia adelante. Horas de la urgencia (vacío = todo lo que le falta):
+      <input type="number" min="0.25" step="0.25" style="width:80px;margin-left:6px" value="${PG.urgMin?+(PG.urgMin/60).toFixed(2):''}" onchange="PG.urgMin=Math.max(0,Math.round((+this.value||0)*12)*5)"></div>`:'';
+  return pgBarraFecha(extra)+urgAviso+`<div class="pg-wrap">${pgLadoHTML(uso,ed)}
     <div class="pg-main">
       ${ed?`<input class="pg-nota" value="${esc(d.nota)}" placeholder="Indicaciones del día para todos los operarios (salen impresas en las hojas)" onchange="pgSetNota(this.value)">`:(d.nota?`<div class="pg-nota">${esc(d.nota)}</div>`:'')}
       <div class="pg-grid"><div class="pg-gin" style="--rowh:${Math.max(96,Math.min(190,Math.floor((innerHeight-470)/Math.max(1,c.maquinas.length))))}px">${head}${filas}</div></div>
@@ -4555,7 +4558,7 @@ function pgBloqueHTML(b,f,uso,ed){
   if(fin>c.fin)alertas.push(titulo+': se pasa de la hora de salida ('+pgHora(c.fin)+')');
   const tip=titulo+' — '+sub+'\n'+pgHora(b.ini)+' a '+pgHora(fin)+' · '+fmtMin(b.min)+(b.tipo==='rop'?' de '+b.proc.toLowerCase():'')+(b.nota&&b.tipo==='rop'?'\n'+b.nota:'')+(est?'\nReporte: '+PG_EST[est]:'')+(alertas.length?'\n⚠ '+alertas.join('\n⚠ '):'');
   const html=`<div class="pg-b ${b.tipo==='act'?'act':''} ${est?'r-'+est:''} ${alertas.length?'alerta':''} ${fin>c.fin?'pasa':''}" style="left:${l.toFixed(3)}%;width:${w.toFixed(3)}%;${color?`--bc:${color.bc};--bb:${color.bb}`:''}"
-    ${ed?`draggable="true" ondragstart="pgDragIni(event,'blq','${b.id}')" ondragend="pgDragFin()"`:''} onclick="event.stopPropagation();pgEditar('${b.id}')" title="${esc(tip)}">
+    ${ed?`draggable="true" ondragstart="pgDragIni(event,'blq','${b.id}')" ondragend="pgDragFin()"`:''} onclick="event.stopPropagation();if(PG.sel&&PG.urg){pgColocar('${b.maq}',pgTiempoDeX(event,this.closest('.pg-track')),PG.sel)}else pgEditar('${b.id}')" title="${esc(tip)}">
     <div class="pg-bt">${alertas.length?'⚠ ':''}${est==='completo'?'✓ ':''}${esc(titulo)}</div><div class="pg-bs">${esc(sub)}</div>
     <div class="pg-bh">${pgHora(b.ini)}–${pgHora(fin)} · ${pgHc(b.min)}</div>
     ${ed?`<span class="pg-rz" title="Estira para cambiar las horas" onpointerdown="pgResizeIni(event,'${b.id}')" onclick="event.stopPropagation()"></span>`:''}</div>`;
@@ -4689,7 +4692,8 @@ function pgColocar(maq,T,it){
   if(!pgPuede())return;
   const f=PG.fecha,c=pgCfg(),m=c.maquinas.find(x=>x.id===maq);if(!m)return;
   if(it.tipo==='rop'&&it.proc&&it.proc!==m.proc){toast('Esa fila es de '+m.proc.toLowerCase()+'. El '+it.proc.toLowerCase()+' va en una máquina de '+it.proc.toLowerCase());return;}
-  const h=pgHueco(f,maq,T);
+  const urg=!!PG.urg;
+  const h=urg?pgHuecoUrg(f,maq,T):pgHueco(f,maq,T);
   if(h.disp<(c.paso||5)){toast('No queda espacio libre en esa parte del día');return;}
   let b,msg='';
   if(it.tipo==='act'){b={id:pgId(),maq,tipo:'act',act:it.id,ini:h.ini,min:Math.min(60,h.disp),nota:''};}
@@ -4709,17 +4713,68 @@ function pgColocar(maq,T,it){
     else if(pend<=0)msg=r.rop+' ya tenía todo el '+p.toLowerCase()+' programado; se puso 1 h';
     if(!(min>0))min=60;
     if(min>h.disp){if(!msg)msg='Cupieron '+pgHc(h.disp)+' aquí; quedan '+pgHc(min-h.disp)+' para otro día';min=h.disp;}
+    if(urg&&it.cal==null&&PG.urgMin>0&&PG.urgMin<min)min=PG.urgMin;
     b={id:pgId(),maq,tipo:'rop',ropId:String(r.id),rop:r.rop,proc:p,ini:h.ini,min,nota:''};
     if(alc)b.alcance=alc;
     if(r.estado==='Sin procesar')pgActualizarRop(r,{estado:'Programado'});
   }
+  if(urg){const m2=pgInsertarUrg(f,maq,b);PG.urg=false;PG.sel=null;pgGuardar(f);render();toast((msg?msg+' · ':'')+m2);return;}
   pgDia(f,true).bloques.push(b);PG.sel=null;pgGuardar(f);render();
   if(msg)toast(msg);
+}
+/* ---- meter una urgencia (30/11/2026, Daniel) ----
+   Con "🚨 Meter urgencia" activo, lo que se suelta encima de un trabajo largo
+   lo parte en ese punto: la primera parte se queda, la urgencia entra y el
+   resto de la orden (y todo lo que sigue en esa máquina) se corre hacia la
+   derecha lo que haga falta. Lo que ya no quepa en el turno vuelve a quedar
+   pendiente en la lista para otro día. */
+function pgVentFin(f,maq){const v=pgVentana(f,maq),c=pgCfg();return (v&&!v.sin&&!v.libre&&v.fin)?v.fin:c.fin;}
+function pgHuecoUrg(f,maq,T){
+  const c=pgCfg(),v=pgVentana(f,maq),ini0=(v&&!v.sin&&!v.libre&&v.ini)?v.ini:c.inicio;
+  T=pgSaltaDescanso(Math.max(T,ini0),f,maq);const fin=pgVentFin(f,maq);
+  return {ini:T,lim:fin,disp:pgTrabajo(T,fin,f,maq)};
+}
+function pgInsertarUrg(f,maq,nb,excl){
+  const d=pgDia(f,true),p=pgCfg().paso||5,T=nb.ini,vf=pgVentFin(f,maq);
+  const bl=d.bloques.filter(b=>b.maq===maq&&b.id!==excl&&b.id!==nb.id).sort((a,b)=>a.ini-b.ini);
+  const cola=[];let partida='';
+  bl.forEach(b=>{
+    const fb=pgFin(b.ini,b.min,f,maq);
+    if(fb<=T)return;
+    if(b.ini<T){
+      const antes=Math.round(pgTrabajo(b.ini,T,f,maq)/p)*p,resto=b.min-antes;
+      if(antes>=p&&resto>=p){
+        const b2=JSON.parse(JSON.stringify(b));b2.id=pgId();b2.min=resto;
+        b.min=antes;d.bloques.push(b2);cola.push(b2);partida=b.rop||b.act||'';return;}
+    }
+    cola.push(b);
+  });
+  d.bloques.push(nb);
+  let cur=pgFin(nb.ini,nb.min,f,maq);const fuera=[];let recorte=0;
+  cola.forEach(b=>{
+    const ini=pgSaltaDescanso(Math.max(b.ini,cur),f,maq);
+    if(ini>=vf){fuera.push(b);return;}
+    b.ini=ini;const cab=pgTrabajo(ini,vf,f,maq);
+    if(b.min>cab){recorte+=b.min-cab;b.min=Math.max(p,Math.floor(cab/p)*p);}
+    cur=pgFin(b.ini,b.min,f,maq);
+  });
+  fuera.forEach(b=>{recorte+=b.min;d.bloques.splice(d.bloques.indexOf(b),1);});
+  return 'Urgencia metida a las '+pgHora(nb.ini)+(partida?'; '+partida+' se partió y sigue después':'')
+    +(recorte?'. No cupieron '+pgHc(recorte)+' al final del turno: vuelven a quedar pendientes':'');
+}
+function pgUrgToggle(){
+  if(PG.urg){PG.urg=false;render();return;}
+  PG.urg=true;PG.urgMin=0;render();
+  toast('Modo urgencia: arrastra o toca la orden y suéltala en la máquina, a la hora exacta donde entra');
 }
 function pgMover(id,maq,T){
   const f=PG.fecha,d=pgDia(f,true),b=d.bloques.find(x=>x.id===id);if(!b)return;
   const c=pgCfg(),m=c.maquinas.find(x=>x.id===maq);
   if(b.tipo==='rop'&&m&&m.proc!==b.proc){toast('Ese bloque es de '+b.proc.toLowerCase()+' y esa máquina es de '+m.proc.toLowerCase());return;}
+  if(PG.urg){const h=pgHuecoUrg(f,maq,T);if(h.disp<(c.paso||5)){toast('No cabe ahí');return;}
+    b.maq=maq;b.ini=h.ini;if(b.min>h.disp)b.min=h.disp;
+    const m2=pgInsertarUrg(f,maq,b,id);d.bloques.splice(d.bloques.lastIndexOf(b),1);
+    PG.urg=false;pgGuardar(f);render();toast(m2);return;}
   const h=pgHueco(f,maq,T,id);
   if(h.disp<(c.paso||5)){toast('No cabe ahí');return;}
   b.maq=maq;b.ini=h.ini;
