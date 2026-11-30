@@ -670,6 +670,16 @@ tr.inv-grp td{background:var(--bg);border-top:1px solid var(--line);padding-top:
 .red-acc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
 .red-texto{white-space:pre-wrap;font-size:13px;line-height:1.45}
 .red-err{color:#e11d48;font-size:12px}
+.red-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px 20px}
+.red-kpi{border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:10px 12px}
+.red-kpi b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.red-kpi span{font-size:11.5px;color:var(--muted)}
+.red-kpi i{font-style:normal;font-size:11.5px;margin-left:4px}.red-kpi i.up{color:#15803d}.red-kpi i.dn{color:#e11d48}
+.red-graf{padding:0 20px 14px}.red-graf svg{width:100%;height:140px;display:block}
+.red-top{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0 20px 16px}
+.red-top a{display:block;text-decoration:none;color:inherit;border:1px solid var(--line,#e5e7eb);border-radius:10px;overflow:hidden;font-size:11.5px}
+.red-top img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#eee}
+.red-top div{padding:6px 8px;display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:760px){.red-comp{grid-template-columns:1fr}.red-lista{grid-template-columns:1fr}}
 .sug-card .panel-h{gap:10px}
 .sug-estado-sel{font-size:12px;padding:5px 8px;border-radius:8px}
@@ -8665,16 +8675,18 @@ function redImgJpeg(file){
   });
 }
 async function redSubir(blob){
-  const ruta='fotos/'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.jpg';
-  const{error}=await sb.storage.from('redes').upload(ruta,blob,{contentType:'image/jpeg'});
+  const vid=/^video\//.test(blob.type||''),ext=vid?(blob.type==='video/quicktime'?'.mov':'.mp4'):'.jpg';
+  if(vid&&blob.size>50*1048576)throw new Error('El video pesa más de 50 MB; recórtalo o comprímelo');
+  const ruta=(vid?'videos/':'fotos/')+Date.now()+'-'+Math.random().toString(36).slice(2,7)+ext;
+  const{error}=await sb.storage.from('redes').upload(ruta,blob,{contentType:vid?blob.type:'image/jpeg'});
   if(error)throw error;
   return sb.storage.from('redes').getPublicUrl(ruta).data.publicUrl;
 }
-async function redCrear(imagen,origen,nota){
+async function redCrear(imagen,origen,nota,tipo){
   const u=currentUser(),quien=u?u.name:'—',ahora=new Date().toISOString();
   let texto='';
-  try{texto=(await redesFn({accion:'texto',imagen,origen,nota})).texto;}catch(e){texto='';toast('No se pudo escribir el texto: '+e.message);}
-  const row={texto,imagen,origen,nota,estado:'Borrador',programadaPara:redProximoCupo(),
+  try{texto=(await redesFn({accion:'texto',imagen:tipo==='video'?undefined:imagen,origen,nota:(tipo==='video'?'[VIDEO / Reel] ':'')+(nota||'')})).texto;}catch(e){texto='';toast('No se pudo escribir el texto: '+e.message);}
+  const row={texto,imagen,origen,nota,tipo:tipo||'imagen',estado:'Borrador',programadaPara:redProximoCupo(),
     createdBy:quien,createdAt:ahora,updatedBy:quien,updatedAt:ahora};
   const{data,error}=await sb.from('publicaciones').insert(row).select().single();
   if(error)throw error;
@@ -8688,7 +8700,8 @@ async function redFotos(){
   try{
     for(let i=0;i<files.length;i++){
       redMsg(`Foto ${i+1} de ${files.length}: subiendo y escribiendo el texto…`);
-      await redCrear(await redSubir(await redImgJpeg(files[i])),'foto',nota);
+      const esV=/^video\//.test(files[i].type);
+      await redCrear(await redSubir(esV?files[i]:await redImgJpeg(files[i])),'foto',nota,esV?'video':'imagen');
     }
     toast(files.length+' borrador(es) listos para revisar');
   }catch(e){toast('Error: '+(e.message||e));}
@@ -8727,7 +8740,7 @@ async function redAprobar(id){
 async function redReescribir(id){
   const p=(CACHE.redes||[]).find(x=>String(x.id)===String(id));if(!p)return;
   toast('Reescribiendo…');
-  try{const{texto}=await redesFn({accion:'texto',imagen:p.imagen,origen:p.origen,nota:p.nota});await redGuardar(id,{texto},'Texto nuevo');}
+  try{const{texto}=await redesFn({accion:'texto',imagen:p.tipo==='video'?undefined:p.imagen,origen:p.origen,nota:(p.tipo==='video'?'[VIDEO / Reel] ':'')+(p.nota||'')});await redGuardar(id,{texto},'Texto nuevo');}
   catch(e){toast('Error: '+e.message);}
 }
 async function redPublicarYa(id){
@@ -8749,7 +8762,7 @@ function redCard(p){
   const ed=p.estado==='Borrador'||p.estado==='Error'||p.estado==='Aprobada';
   const res=p.resultado||{},errs=(res.errores||[]).join(' · ');
   return `<div class="panel red-card">
-    <img class="red-img" src="${esc(p.imagen)}" alt="Imagen de la publicación" loading="lazy" onclick="window.open('${esc(p.imagen)}')">
+    ${p.tipo==='video'?`<video class="red-img" src="${esc(p.imagen)}" controls preload="metadata"></video>`:`<img class="red-img" src="${esc(p.imagen)}" alt="Imagen de la publicación" loading="lazy" onclick="window.open('${esc(p.imagen)}')">`}
     <div class="red-cuerpo">
       <div class="red-cab"><span class="pill ${RED_CLASE[p.estado]||'st-sin'}"><span class="d"></span>${esc(p.estado)}</span>
         <span class="muted">${p.origen==='ia'?'Imagen IA':'Foto real'} · ${esc(p.createdBy||'')}</span><div class="spacer"></div>
@@ -8765,6 +8778,84 @@ function redCard(p){
       ${errs?`<div class="red-err">${esc(errs)}</div>`:''}
     </div></div>`;
 }
+/* ── Métricas y piloto IA (30/11/2026) ──
+   La función redes trae de Meta seguidores, alcance/vistas de 28 días y las últimas
+   24 publicaciones con sus números. Cada noche el cron redes-metricas guarda una foto
+   en la tabla redes_metricas para dibujar la curva de crecimiento. */
+let REDES_MET=null,REDES_HIST=null;
+async function redesMetricas(forzar){
+  if(REDES_MET&&!forzar)return;REDES_MET={cargando:true};
+  try{REDES_MET=await redesFn({accion:'metricas'});}catch(e){REDES_MET={error:e.message};}
+  try{const{data}=await sb.from('redes_metricas').select('*').order('fecha').limit(400);REDES_HIST=data||[];}catch(e){REDES_HIST=[];}
+  if(VIEW==='redes')render();
+}
+const redN=n=>n==null||n===''?'—':Number(n).toLocaleString('es-CO');
+function redDelta(campo,dias){
+  const h=(REDES_HIST||[]).filter(x=>x[campo]!=null);if(h.length<2)return '';
+  const ult=h[h.length-1],lim=new Date(Date.now()-dias*864e5).toISOString().slice(0,10);
+  const base=[...h].reverse().find(x=>x.fecha<=lim)||h[0];const d=ult[campo]-base[campo];
+  return d?`<i class="${d>0?'up':'dn'}">${d>0?'+':''}${redN(d)} en ${dias} d</i>`:'';
+}
+function redGrafico(){
+  const h=(REDES_HIST||[]).filter(x=>x.ig_seguidores!=null||x.fb_seguidores!=null);
+  if(h.length<2)return '<div class="muted" style="padding:0 20px 14px;font-size:12px">La curva de seguidores aparece cuando haya al menos 2 días guardados (se toma una foto cada noche).</div>';
+  const W=600,H=140,P=6,ser=[['ig_seguidores','#c13584','Instagram'],['fb_seguidores','#1877f2','Facebook']];
+  const vals=h.flatMap(x=>ser.map(s=>x[s[0]]).filter(v=>v!=null)),mn=Math.min(...vals),mx=Math.max(...vals);
+  const X=i=>P+i*(W-2*P)/(h.length-1),Y=v=>H-P-(v-mn)*(H-2*P)/((mx-mn)||1);
+  const lin=ser.map(([k,c])=>`<polyline fill="none" stroke="${c}" stroke-width="2" points="${h.filter(x=>x[k]!=null).map(x=>X(h.indexOf(x))+','+Y(x[k])).join(' ')}"/>`).join('');
+  return `<div class="red-graf"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${lin}</svg>
+    <div class="muted" style="font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap">${ser.map(s=>`<span><b style="color:${s[1]}">●</b> ${s[2]}</span>`).join('')}<span>${esc(h[0].fecha)} → ${esc(h[h.length-1].fecha)}</span></div></div>`;
+}
+function redPanelMetricas(){
+  if(!REDES_MET)redesMetricas();
+  const M=REDES_MET||{cargando:true},todos=CACHE.redes||[];
+  const mes=new Date().toISOString().slice(0,7);
+  const pubMes=todos.filter(p=>p.estado==='Publicada'&&String((p.resultado||{}).fecha||p.updatedAt).slice(0,7)===mes).length;
+  const crm=`<div class="red-kpi"><b>${pubMes}</b><span>Publicadas este mes</span></div>
+    <div class="red-kpi"><b>${todos.filter(p=>p.estado==='Aprobada').length}</b><span>En cola (aprobadas)</span></div>
+    <div class="red-kpi"><b>${todos.filter(p=>p.estado==='Borrador').length}</b><span>Borradores por revisar</span></div>
+    <div class="red-kpi"><b>${todos.filter(p=>p.origen==='ia').length} / ${todos.filter(p=>p.origen!=='ia').length}</b><span>Hechas con IA / reales</span></div>`;
+  let cuerpo;
+  if(M.cargando)cuerpo='<div class="muted" style="padding:14px 20px">Trayendo números de Instagram y Facebook…</div>';
+  else if(M.error)cuerpo=`<div class="red-err" style="padding:14px 20px">${esc(M.error)}</div>`;
+  else if(!M.conectado)cuerpo=`<div class="cr-nov" style="margin:14px 20px">Instagram y Facebook aún no están conectados: faltan los secretos META_PAGE_ID, META_PAGE_TOKEN y META_IG_ID en Supabase. En cuanto estén, aquí salen seguidores, alcance, vistas, la curva de crecimiento y las publicaciones que mejor funcionaron.</div>`;
+  else{
+    const P=M.perfil||{},F=M.facebook||{},T=M.ultimos28||{};
+    const tasa=T.reach?((T.total_interactions||0)/T.reach*100).toFixed(1)+' %':'—';
+    const top=[...(M.posts||[])].sort((a,b)=>(b.views||b.reach||0)-(a.views||a.reach||0)).slice(0,6);
+    cuerpo=`<div class="red-kpis">
+      <div class="red-kpi"><b>${redN(P.followers_count)}</b><span>Seguidores Instagram</span>${redDelta('ig_seguidores',7)}</div>
+      <div class="red-kpi"><b>${redN(F.followers_count??F.fan_count)}</b><span>Seguidores Facebook</span>${redDelta('fb_seguidores',7)}</div>
+      <div class="red-kpi"><b>${redN(P.media_count)}</b><span>Publicaciones en IG</span></div>
+      <div class="red-kpi"><b>${redN(T.reach)}</b><span>Alcance 28 días</span></div>
+      <div class="red-kpi"><b>${redN(T.views)}</b><span>Vistas 28 días</span></div>
+      <div class="red-kpi"><b>${redN(T.total_interactions)}</b><span>Interacciones 28 días</span></div>
+      <div class="red-kpi"><b>${redN(T.profile_views)}</b><span>Visitas al perfil 28 d</span></div>
+      <div class="red-kpi"><b>${tasa}</b><span>Interacción / alcance</span></div>
+    </div>${redGrafico()}
+    ${top.length?`<div class="muted" style="padding:0 20px 6px;font-size:12px">Lo que mejor funcionó (por vistas)</div><div class="red-top">${top.map(m=>`<a href="${esc(m.permalink)}" target="_blank" rel="noopener"><img src="${esc(m.thumbnail_url||m.media_url||'')}" alt="" loading="lazy"><div><span>👁 ${redN(m.views??m.reach)}</span><span>♥ ${redN(m.like_count)}</span><span>💬 ${redN(m.comments_count)}</span><span>🔖 ${redN(m.saved)}</span></div></a>`).join('')}</div>`:''}
+    ${(M.errores||[]).length?`<div class="red-err" style="padding:0 20px 12px">${esc(M.errores.join(' · '))}</div>`:''}`;
+  }
+  return `<div class="panel"><div class="panel-h"><h3>Números${M.perfil&&M.perfil.username?' · @'+esc(M.perfil.username):''}</h3><div class="spacer"></div>
+    <button class="btn ghost sm" onclick="redesMetricas(true)">Actualizar</button></div>
+    <div class="red-kpis" style="padding-bottom:0">${crm}</div>${cuerpo}</div>`;
+}
+async function redPiloto(){
+  const n=+document.getElementById('redPilN').value||3,tema=(document.getElementById('redPilTema').value||'').trim();
+  if(!REDES_EST||!REDES_EST.imagenesIA){toast('Falta activar la IA de imágenes (GEMINI_API_KEY)');return}
+  const bt=document.getElementById('redBtnPil');bt.disabled=true;
+  try{
+    redMsg('La IA está planeando '+n+' publicaciones…');
+    const{ideas}=await redesFn({accion:'ideas',n,tema});
+    for(let i=0;i<ideas.length;i++){
+      redMsg(`Publicación ${i+1} de ${ideas.length}: generando imagen — ${ideas[i].nota}`);
+      const{url}=await redesFn({accion:'imagen',prompt:ideas[i].prompt});
+      await redCrear(url,'ia',ideas[i].nota);
+    }
+    toast(ideas.length+' borradores creados por la IA — revísalos y apruébalos');
+  }catch(e){toast('Error: '+(e.message||e));}
+  bt.disabled=false;redMsg('');render();updateCounts();
+}
 function renderRedes(){
   if(!REDES_EST){REDES_EST={cargando:true};redesEstado();}
   const E=REDES_EST,ok=(b,si,no)=>`<span class="pill ${b?'st-proc':'st-lost'}"><span class="d"></span>${b?si:no}</span>`;
@@ -8774,17 +8865,21 @@ function renderRedes(){
   const cola=todos.filter(p=>p.estado==='Aprobada').sort((a,b)=>String(a.programadaPara).localeCompare(String(b.programadaPara)));
   const comp=`<div class="panel"><div class="panel-h"><h3>Nueva publicación</h3><div class="spacer"></div><div class="red-est">${estado}</div></div>
     <div class="red-comp">
-      <div><label class="muted">Fotos reales de trabajos (una publicación por foto)</label>
-        <input type="file" id="redArchivos" accept="image/*" multiple>
+      <div><label class="muted">Fotos o videos reales de trabajos (uno por publicación; los videos salen como Reel)</label>
+        <input type="file" id="redArchivos" accept="image/*,video/mp4,video/quicktime" multiple>
         <input id="redNota" placeholder="Nota opcional: qué es, material, proceso… (sin nombre del cliente)">
         <button class="btn" id="redBtnFotos" onclick="redFotos()">Subir y escribir textos</button></div>
       <div><label class="muted">O una imagen ultrarrealista hecha con IA</label>
         <textarea id="redPrompt" rows="3" placeholder="Ej. láser de fibra cortando lámina de acero de 3 mm con chispas, planta industrial"></textarea>
         <button class="btn ghost" id="redBtnIA" onclick="redIA()" ${E.imagenesIA?'':'disabled title="Falta activar la IA de imágenes"'}>Generar imagen y texto</button></div>
+      <div style="grid-column:1/-1"><label class="muted">Piloto IA: la IA decide los temas, genera las imágenes y escribe los textos (quedan en Borrador)</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="redPilN" style="width:auto"><option>3</option><option>6</option></select>
+        <input id="redPilTema" style="flex:1;min-width:200px" placeholder="Enfoque opcional: ej. puertas cortafuego, temporada navideña…">
+        <button class="btn" id="redBtnPil" onclick="redPiloto()" ${E.imagenesIA?'':'disabled title="Falta activar la IA de imágenes"'}>Llenar la semana con IA</button></div></div>
     </div><div id="redMsg" class="muted" style="padding:0 20px 14px"></div></div>
     <div class="panel"><div style="padding:12px 20px">Próximas en salir: ${cola.length?cola.slice(0,5).map(p=>`<b>${redFechaTxt(p.programadaPara)}</b>`).join(' · '):'<span class="muted">nada aprobado todavía — aprueba borradores para llenar la semana (lun, mié y vie a las 12:00)</span>'}</div></div>`;
   const chips=`<div class="toolbar"><div class="seg">${['Todas',...RED_ESTADOS].map(e=>{const n=todos.filter(p=>p.estado===e).length;return `<button class="${e===redFiltro?'on':''}" onclick="redFiltro='${e}';render()">${e}${e!=='Todas'&&n?` (${n})`:''}</button>`}).join('')}</div></div>`;
-  return comp+chips+(rows.length?`<div class="red-lista">${rows.map(redCard).join('')}</div>`:'<div class="cr-empty" style="padding:26px">Sin publicaciones todavía. Sube las primeras fotos de trabajos.</div>');
+  return redPanelMetricas()+comp+chips+(rows.length?`<div class="red-lista">${rows.map(redCard).join('')}</div>`:'<div class="cr-empty" style="padding:26px">Sin publicaciones todavía. Sube las primeras fotos de trabajos.</div>');
 }
 const SUG_ESTADOS=['Nueva','En revisión','Hecha','Descartada'];
 const SUG_CLASE={Nueva:'st-prog','En revisión':'st-proceso',Hecha:'st-proc',Descartada:'st-lost'};
