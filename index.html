@@ -11792,6 +11792,10 @@ function renderRopTiempos(){
     if(Object.keys(m).length)ropTiemposVal.CortePorCal=m;else delete ropTiemposVal.CortePorCal;
     ropTiemposVal.Corte=cal.reduce((a,c)=>a+c.min,0);
   }
+  /* 04/12/2026: con un solo calibre (o ninguno) no hay tabla por calibre y los
+     minutos cotizados no llegaban. Se llenan de la cotización lo que esté vacío. */
+  const est=pgEstimadoCot(ropFormComoRop())||{};
+  ps.forEach(([k])=>{if(k==='Corte'&&cal)return;if(!(+ropTiemposVal[k]>0)&&+est[k]>0)ropTiemposVal[k]=Math.round(est[k]);});
   box.innerHTML=`<div class="tp-grid">${ps.map(([k,l])=>`<div class="tp-row">
       <span class="tp-lbl">${esc(l)}</span>
       <input type="number" min="0" step="1" id="tpIn_${k}" value="${+ropTiemposVal[k]||''}" placeholder="min" ${k==='Corte'&&cal?'readonly title="Es la suma de los calibres de abajo"':''} oninput="ropTiempoSet('${k}',this.value)">
