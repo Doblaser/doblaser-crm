@@ -14207,7 +14207,9 @@ document.querySelectorAll('#nav a,#botnav a[data-view]').forEach(a=>a.addEventLi
    Perfiles, inicio de sesión y rastro de cambios
    ========================================================= */
 let PERFILES=[];
-const DEF_PASS='doblaser2026';
+/* 05/12/2026: ya no hay contraseña por defecto. La de antes estaba escrita aquí, en la
+   página pública, y 5 perfiles seguían con ella. Un perfil sin contraseña no entra. */
+const DEF_PASS='';
 /* ---- Cuentas reales (16/11/2026, desde la cuenta personal de Claude de Daniel) ----
    Paso previo a cerrar la base (PLAN-CERRAR-BASE.md). La pantalla de entrada NO cambia:
    cuando alguien entra con su perfil y contraseña de siempre, el CRM inicia también una
@@ -14343,7 +14345,7 @@ function cancelLogin(){_loginName=null;document.getElementById('loginPass').styl
 function doLogin(){
   const p=PERFILES.find(x=>x.name===_loginName);if(!p){toast('Elige un perfil');return}
   const v=document.getElementById('loginPassInput').value;
-  if(v===(p.pass||DEF_PASS)){LS.set('user',{name:p.name,role:p.role});authAsegurar(p.name,v);startApp()}
+  if(p.pass&&v===p.pass){LS.set('user',{name:p.name,role:p.role});authAsegurar(p.name,v);startApp()}
   /* con la base cerrada la tabla de perfiles ya no trae la contraseña: entonces la prueba es la cuenta real */
   else if(AUTH_MIGRAR&&USING_SB&&sb&&sb.auth){
     document.getElementById('loginErr').textContent='Verificando…';
@@ -14383,7 +14385,7 @@ async function saveUsuarios(){
     if(!views.length){views=['resumen'];toast('A '+p.name+' se le dej\u00f3 al menos el Resumen');}
     const nbox=document.getElementById('usrNotifs_'+i);
     const notifs=nbox?[...nbox.querySelectorAll('input:checked')].map(c=>c.value):(p.notifs||NOTIF_TIPOS);
-    return {...p,pass:(document.getElementById('usr_'+i).value||DEF_PASS),views,notifs};
+    return {...p,pass:(document.getElementById('usr_'+i).value.trim()||p.pass||''),views,notifs};
   });
   LS.set('perfiles',PERFILES);
   if(USING_SB&&sb){try{for(const p of PERFILES){await sb.from('perfiles').upsert({name:p.name,role:p.role,pass:p.pass,avatar:p.avatar||null,views:p.views,notifs:p.notifs},{onConflict:'name'})}}catch(e){toast('Guardado local. Revisa la tabla "perfiles" en Supabase');applyNavPerms();closeModal();return}}
