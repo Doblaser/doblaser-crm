@@ -508,6 +508,7 @@ tr.inv-grp td{background:var(--bg);border-top:1px solid var(--line);padding-top:
 .ne-d{font-size:12.5px;line-height:1.3}
 .ne-d i{display:block;font-style:normal;font-size:11px;color:var(--ink-3)}
 .ne-row input[type=number]{width:100%;text-align:center}
+.ne-row input.ne-mas{border-color:#f59e0b;background:#fffbeb;color:#92400e;font-weight:700}
 .ne-vacio{font-size:12px;color:var(--ink-2);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:7px;padding:8px 10px;margin-bottom:10px}
 .ne-tot{font-size:12px;color:var(--ink-2);margin:9px 0 2px}
 .rp-precio{position:relative;display:flex;align-items:center}
@@ -11725,6 +11726,8 @@ function neAbrir(completarId){
   if(!c){c=document.createElement('div');c.id='neLayer';c.className='confirm-layer';document.body.appendChild(c);
     c.addEventListener('click',e=>{if(e.target===c)neCerrar();});}
   const u=currentUser();
+  /* 05/12/2026: quienes ya recibieron de este cliente, como en la firma */
+  const neConocidos=firmaConocidos(ropEditActual().r.cliente);
   const filas=conNombre.map((p,i)=>{
     const desc=(p.desc||'').trim(),tot=+p.cant||0;
     const pend=Math.max(0,tot-ropEntregadoPieza(desc,tot));
@@ -11734,7 +11737,7 @@ function neAbrir(completarId){
     return `<label class="ne-row${pend?'':' ne-lista'}">
       <input type="checkbox" id="neC${i}" onchange="neTot()">
       <span class="ne-d">${esc(desc)}<i>${(p.mat||'').trim()?esc((p.mat||'').trim())+' · ':''}${pend?('pendiente '+pend+' de '+tot):'ya entregada'}</i></span>
-      <input type="number" min="0" id="neN${i}" value="${pend}" onfocus="this.select()" oninput="neTot()">
+      <input type="number" min="0" id="neN${i}" data-pend="${pend}" value="${pend}" onfocus="this.select()" oninput="neCant(${i})">
     </label>`;
   }).join('');
   c.innerHTML=`<div class="confirm-box ne-box">
@@ -11753,7 +11756,7 @@ function neAbrir(completarId){
       <div class="ne-list">${filas}</div>`
       :'<div class="ne-vacio">Esta orden no tiene piezas en la lista: se registra como entrega de toda la orden.</div>'}
     <div class="ne-g2">
-      <div><label class="rbc-l">Quién recibe</label><input type="text" id="neRecibe" placeholder="Nombre y apellido" value="${esc((mCompl&&mCompl.recibeNombre)||'')}"></div>
+      <div><label class="rbc-l">Quién recibe</label><input type="text" id="neRecibe" list="neRecibeLista" autocomplete="off" placeholder="Nombre y apellido" value="${esc((mCompl&&mCompl.recibeNombre)||'')}"><datalist id="neRecibeLista">${neConocidos.map(p=>`<option value="${esc(p.nombre)}">${p.cedula?'C.C. '+esc(p.cedula):''}</option>`).join('')}</datalist></div>
       <div><label class="rbc-l">Cédula</label><input type="text" id="neCedula" inputmode="numeric" placeholder="Opcional" value="${esc((mCompl&&mCompl.recibeCedula)||'')}"></div>
     </div>
     <label class="rbc-l">Observaciones (opcional)</label>
@@ -11765,7 +11768,19 @@ function neAbrir(completarId){
     </div></div>`;
   c.classList.add('show');
   neTot();
-  setTimeout(()=>{const f=document.getElementById('neRecibe');if(f)f.focus();},60);
+  const fR=document.getElementById('neRecibe'),fC=document.getElementById('neCedula');
+  if(fR)fR.oninput=()=>{const q=fR.value.trim().toLowerCase(),p=neConocidos.find(x=>x.nombre.toLowerCase()===q);
+    if(p&&p.cedula&&fC&&!fC.value)fC.value=p.cedula;};
+  /* en el teléfono el teclado tapaba la lista de piezas: solo se enfoca en el PC */
+  if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>{if(fR)fR.focus();},60);
+}
+/* escribir una cantidad marca la pieza (antes, si se olvidaba el chulo, esa pieza
+   no quedaba en la entrega) y avisa si sale más de lo que falta */
+function neCant(i){
+  const ch=document.getElementById('neC'+i),nEl=document.getElementById('neN'+i);
+  if(ch&&nEl&&+nEl.value>0)ch.checked=true;
+  if(nEl){const pend=+nEl.dataset.pend||0;nEl.classList.toggle('ne-mas',+nEl.value>pend);}
+  neTot();
 }
 /* lupa: filtra la lista por codigo o nombre. Solo oculta filas -- lo marcado y las
    cantidades se conservan aunque la pieza quede oculta. Varias palabras = todas. */
@@ -11891,6 +11906,9 @@ function neGuardar(){
     return;
   }
   if(conNombre.length&&!lineas.length){toast('Marca las piezas que salen en esta entrega');return;}
+  const demas=conNombre.map((p,i)=>({p,i})).filter(({i})=>{const ch=document.getElementById('neC'+i),nEl=document.getElementById('neN'+i);
+    return ch&&ch.checked&&nEl&&+nEl.value>(+nEl.dataset.pend||0);});
+  if(demas.length&&!NE_COMPLETAR&&!confirm('Sale más de lo que falta en:\n'+demas.slice(0,4).map(({p,i})=>'· '+(p.desc||'').trim()+': '+document.getElementById('neN'+i).value+' (faltan '+(document.getElementById('neN'+i).dataset.pend||0)+')').join('\n')+(demas.length>4?'\n… y '+(demas.length-4)+' más':'')+'\n\n¿Registrar así de todas formas?'))return;
   const completando=NE_COMPLETAR;
   const id=completando||('e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   const nuevas=lineas.length
@@ -14075,7 +14093,8 @@ function firmaConocidos(cliente){
   const k=String(cliente||'').trim().toLowerCase();if(!k)return[];
   const m={};
   const add=(nombre,cedula,ts)=>{nombre=String(nombre||'').trim();if(!nombre)return;
-    const id=nombre.toLowerCase(),p=m[id];
+    /* sin tildes ni mayúsculas: «Martinez» y «Martínez» son la misma persona */
+    const id=nombre.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' '),p=m[id];
     if(!p||String(ts||'')>p.ts)m[id]={nombre,cedula:String(cedula||'').trim()||(p&&p.cedula)||'',ts:String(ts||''),n:(p?p.n:0)+1};
     else{p.n++;if(!p.cedula&&cedula)p.cedula=String(cedula).trim();}};
   (CACHE.rop||[]).forEach(r=>{
@@ -14083,6 +14102,10 @@ function firmaConocidos(cliente){
     (Array.isArray(r.entregas)?r.entregas:[]).forEach(e=>{if(e)add(e.recibeNombre,e.recibeCedula,e.firmaTs||e.fecha);});
     add(r.firmaClienteNombre,r.firmaClienteCedula,r.firmaClienteFecha);
   });
+  /* «Alexandra» sola se suma a «Alexandra Martínez» si es la única que empieza así */
+  Object.keys(m).forEach(k=>{if(k.includes(' '))return;
+    const largos=Object.keys(m).filter(o=>o!==k&&o.startsWith(k+' '));
+    if(largos.length===1){const L=m[largos[0]];L.n+=m[k].n;if(!L.cedula)L.cedula=m[k].cedula;delete m[k];}});
   return Object.values(m).sort((a,b)=>b.n-a.n||b.ts.localeCompare(a.ts)).slice(0,8);
 }
 function firmaMax(on){
