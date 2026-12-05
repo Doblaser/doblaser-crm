@@ -14380,15 +14380,17 @@ function openUsuarios(){
      el CRM. Ni siquiera gerencia, para que nadie se suba permisos solo. */
   if(!esDev()){toast('Solo Daniel puede ver y cambiar los accesos del equipo');return}
   document.getElementById('mTitle').textContent='Usuarios, contraseñas y accesos';document.getElementById('modal').classList.add('wide');
-  document.getElementById('mBody').innerHTML=`<div class="cfg-note">Define la contraseña, la foto y las pestañas que puede ver cada perfil. ${USING_SB?'Se guardan en la nube y aplican para todo el equipo.':'Se guardan en este navegador (modo local).'}</div>
+  document.getElementById('mBody').innerHTML=`<div class="cfg-note">Define la foto y las pestañas que puede ver cada perfil. La contraseña la cambia cada persona en <strong>Mi perfil</strong>; aquí solo se ve. ${USING_SB?'Se guardan en la nube y aplican para todo el equipo.':'Se guardan en este navegador (modo local).'}</div>
     ${PERFILES.map((p,i)=>`<div class="usr-card">
-      <div class="usr-row"><button class="usr-avbtn" id="usrAv_${i}" title="Cambiar foto de ${esc(p.name)}" onclick="changeProfPhoto(${i})">${avatarHTML(p.name,'')}</button><div class="usr-meta"><strong>${esc(p.name)}</strong><span>${esc(p.role)}</span></div><input type="text" id="usr_${i}" value="${esc(p.pass||'')}" placeholder="Contraseña"></div>
+      <div class="usr-row"><button class="usr-avbtn" id="usrAv_${i}" title="Cambiar foto de ${esc(p.name)}" onclick="changeProfPhoto(${i})">${avatarHTML(p.name,'')}</button><div class="usr-meta"><strong>${esc(p.name)}</strong><span>${esc(p.role)}</span></div><input type="text" id="usr_${i}" value="${esc(p.pass||'')}" placeholder="Contraseña" readonly title="Cada persona la cambia en Mi perfil. Si alguien la olvidó, se le pone una nueva desde el servidor (LEEME §9fl)."></div>
       <div class="usr-perms"><div class="up-t">Pestañas a las que tiene acceso</div><div class="up-chips" id="usrViews_${i}">${ALL_VIEWS.filter(v=>v!=='papelera').map(v=>{const on=(p.views||[]).includes(v);return `<label class="serv-chip ${on?'on':''}"><input type="checkbox" value="${v}" ${on?'checked':''} onchange="this.parentElement.classList.toggle('on',this.checked)"> ${esc(VIEW_LBL[v])}</label>`;}).join('')}</div>
       <div class="up-fast"><button type="button" class="btn ghost sm" onclick="permAll(${i},true)">Marcar todas</button><button type="button" class="btn ghost sm" onclick="permAll(${i},false)">Ninguna</button></div></div>
       <div class="usr-perms"><div class="up-t">Notificaciones que le llegan a la campana — el chat le llega siempre, aparte de esto</div><div class="up-chips" id="usrNotifs_${i}">${NOTIF_TIPOS.map(t=>{const on=(p.notifs||NOTIF_TIPOS).includes(t);return `<label class="serv-chip ${on?'on':''}"><input type="checkbox" value="${t}" ${on?'checked':''} onchange="this.parentElement.classList.toggle('on',this.checked)"> ${esc(NOTIF_TIPO_LBL[t])}</label>`;}).join('')}</div></div>
-    </div>`).join('')}`;
+    </div>`).join('')}
+    <div class="usr-card"><div class="up-t">Cambios de contraseña (solo lo ves tú)</div><div id="usrRegPass" class="mp-hint">Cargando…</div></div>`;
   document.getElementById('mFoot').innerHTML=`<button class="btn ghost" onclick="closeModal()">Cerrar</button><button class="btn" onclick="saveUsuarios()">Guardar cambios</button>`;
   document.getElementById('overlay').classList.add('show');
+  passRegistroHTML().then(h=>{const el=document.getElementById('usrRegPass');if(el){el.className='';el.innerHTML=h;}});
 }
 function permAll(i,on){document.querySelectorAll('#usrViews_'+i+' input').forEach(c=>{c.checked=on;c.parentElement.classList.toggle('on',on);});}
 async function saveUsuarios(){
@@ -14398,7 +14400,7 @@ async function saveUsuarios(){
     if(!views.length){views=['resumen'];toast('A '+p.name+' se le dej\u00f3 al menos el Resumen');}
     const nbox=document.getElementById('usrNotifs_'+i);
     const notifs=nbox?[...nbox.querySelectorAll('input:checked')].map(c=>c.value):(p.notifs||NOTIF_TIPOS);
-    return {...p,pass:(document.getElementById('usr_'+i).value.trim()||p.pass||''),views,notifs};
+    return {...p,pass:(p.pass||''),views,notifs};
   });
   LS.set('perfiles',PERFILES);
   if(USING_SB&&sb){try{for(const p of PERFILES){await sb.from('perfiles').upsert({name:p.name,role:p.role,pass:p.pass,avatar:p.avatar||null,views:p.views,notifs:p.notifs},{onConflict:'name'})}}catch(e){toast('Guardado local. Revisa la tabla "perfiles" en Supabase');applyNavPerms();closeModal();return}}
@@ -14445,13 +14447,79 @@ let _mpDraw=null;
 function openMiPerfil(){
   const u=currentUser();if(!u)return;
   document.getElementById('mTitle').textContent='Mi perfil';document.getElementById('modal').classList.remove('wide');
-  _mpDraw=()=>{document.getElementById('mBody').innerHTML=`<div class="miperfil"><div class="mp-av">${avatarHTML(u.name,'xl')}</div><div class="mp-info"><strong>${esc(u.name)}</strong><span>${esc(u.role)}</span></div><div class="mp-btns"><button class="btn sm" onclick="miPerfilFoto()">${profAvatar(u.name)?'Cambiar foto':'Subir foto'}</button>${profAvatar(u.name)?'<button class="btn ghost sm" onclick="miPerfilQuitar()">Quitar foto</button>':''}</div><div class="mp-hint">Tu foto se verá en el panel del equipo, en el inicio de sesión y en el indicador de quién está en línea.</div><div class="mp-firma"><div class="mp-firma-t">Tu firma</div>${profFirma(u.name)?`<div class="mp-firma-box"><img src="${profFirma(u.name)}" alt="Tu firma"></div>`:`<div class="mp-firma-vacia">Todavía no has guardado tu firma</div>`}<div class="mp-btns"><button class="btn sm" onclick="miFirmaGuardar()">${profFirma(u.name)?'Volver a firmar':'Guardar mi firma'}</button>${profFirma(u.name)?'<button class="btn ghost sm" onclick="miFirmaQuitar()">Quitar firma</button>':''}</div><div class="mp-hint">La firmas una sola vez y sale impresa sola en el lado de Doblaser de cada remisión que generes — no hay que firmar a mano en cada entrega.</div></div></div>`;};
+  _mpDraw=()=>{document.getElementById('mBody').innerHTML=`<div class="miperfil"><div class="mp-av">${avatarHTML(u.name,'xl')}</div><div class="mp-info"><strong>${esc(u.name)}</strong><span>${esc(u.role)}</span></div><div class="mp-btns"><button class="btn sm" onclick="miPerfilFoto()">${profAvatar(u.name)?'Cambiar foto':'Subir foto'}</button>${profAvatar(u.name)?'<button class="btn ghost sm" onclick="miPerfilQuitar()">Quitar foto</button>':''}</div><div class="mp-hint">Tu foto se verá en el panel del equipo, en el inicio de sesión y en el indicador de quién está en línea.</div><div class="mp-firma"><div class="mp-firma-t">Tu firma</div>${profFirma(u.name)?`<div class="mp-firma-box"><img src="${profFirma(u.name)}" alt="Tu firma"></div>`:`<div class="mp-firma-vacia">Todavía no has guardado tu firma</div>`}<div class="mp-btns"><button class="btn sm" onclick="miFirmaGuardar()">${profFirma(u.name)?'Volver a firmar':'Guardar mi firma'}</button>${profFirma(u.name)?'<button class="btn ghost sm" onclick="miFirmaQuitar()">Quitar firma</button>':''}</div><div class="mp-hint">La firmas una sola vez y sale impresa sola en el lado de Doblaser de cada remisión que generes — no hay que firmar a mano en cada entrega.</div></div><div class="mp-firma"><div class="mp-firma-t">Tu contraseña</div><div class="mp-btns"><button class="btn sm" onclick="miCambiarPass()">Cambiar mi contraseña</button></div></div></div>`;};
   _mpDraw();
   document.getElementById('mFoot').innerHTML=`<button class="btn ghost" onclick="closeModal()">Cerrar</button>`;
   document.getElementById('overlay').classList.add('show');
 }
 function miPerfilFoto(){const u=currentUser();if(!u)return;pickAvatar(async d=>{await setProfileAvatar(u.name,d);renderUserBadge();renderPresence();if(_mpDraw)_mpDraw();toast('Foto actualizada');});}
 async function miPerfilQuitar(){const u=currentUser();if(!u)return;await setProfileAvatar(u.name,'');renderUserBadge();renderPresence();if(_mpDraw)_mpDraw();toast('Foto eliminada');}
+/* ---- cambiar la propia contraseña (05/12/2026) ----
+   Cambia a la vez la cuenta real de Supabase ('crm-'+clave, igual que authAsegurar) y,
+   mientras exista, perfiles.pass. Deja constancia en registro_contrasenas, que solo
+   lee el dueño (la regla está en la base, no en pantalla). Nunca se guarda la clave en el registro. */
+function miCambiarPass(aviso){
+  const u=currentUser();if(!u)return;
+  document.getElementById('mTitle').textContent='Cambiar mi contraseña';document.getElementById('modal').classList.remove('wide');
+  document.getElementById('mBody').innerHTML=`${aviso?`<div class="cfg-note">${esc(aviso)}</div>`:''}
+    <div class="field"><label>Contraseña actual</label><input type="password" id="cpActual" autocomplete="current-password"></div>
+    <div class="field"><label>Contraseña nueva</label><input type="password" id="cpNueva" autocomplete="new-password" placeholder="Mínimo 8 caracteres"></div>
+    <div class="field"><label>Repite la nueva</label><input type="password" id="cpRepite" autocomplete="new-password" onkeydown="if(event.key==='Enter')miGuardarPass()"></div>
+    <div id="cpErr" class="login-err"></div>`;
+  document.getElementById('mFoot').innerHTML=`<button class="btn ghost" onclick="${aviso?'passAvisoLuego()':'closeModal()'}">${aviso?'Ahora no':'Cancelar'}</button><button class="btn" id="cpBtn" onclick="miGuardarPass()">Cambiar contraseña</button>`;
+  document.getElementById('overlay').classList.add('show');
+  setTimeout(()=>{const i=document.getElementById('cpActual');if(i)i.focus();},50);
+}
+function passAvisoLuego(){try{sessionStorage.setItem('crm_pass_aviso','1');}catch(e){}closeModal();}
+async function miGuardarPass(){
+  const u=currentUser();if(!u)return;
+  const g=id=>document.getElementById(id).value,err=t=>{document.getElementById('cpErr').textContent=t;};
+  const actual=g('cpActual'),nueva=g('cpNueva').trim(),rep=g('cpRepite').trim();
+  if(!actual){err('Escribe tu contraseña actual');return}
+  if(nueva.length<8){err('La nueva debe tener al menos 8 caracteres');return}
+  if(nueva!==rep){err('Las dos contraseñas nuevas no coinciden');return}
+  if(nueva===actual){err('La nueva tiene que ser distinta de la actual');return}
+  const btn=document.getElementById('cpBtn');btn.disabled=true;err('Cambiando…');
+  try{
+    if(AUTH_MIGRAR&&USING_SB&&sb&&sb.auth){
+      /* la contraseña actual se comprueba contra la cuenta real, no contra la pantalla */
+      let r=await sb.auth.signInWithPassword({email:authCorreo(u.name),password:'crm-'+actual});
+      if(r.error){btn.disabled=false;err('La contraseña actual no es correcta');return}
+      r=await sb.auth.updateUser({password:'crm-'+nueva,data:{pass_propia:true}});
+      if(r.error){btn.disabled=false;err('No se pudo cambiar: '+r.error.message);return}
+      try{await sb.from('perfiles').update({pass:nueva}).eq('name',u.name);}catch(e){}
+      try{await sb.from('registro_contrasenas').insert({perfil:u.name,cambiado_por:u.name,como:'propia',navegador:String(navigator.userAgent||'').slice(0,200)});}catch(e){}
+    }else{
+      const p=PERFILES.find(x=>x.name===u.name);
+      if(!p||p.pass!==actual){btn.disabled=false;err('La contraseña actual no es correcta');return}
+    }
+    PERFILES=PERFILES.map(p=>p.name===u.name?{...p,pass:nueva}:p);LS.set('perfiles',PERFILES);
+    try{sessionStorage.setItem('crm_pass_aviso','1');}catch(e){}
+    closeModal();toast('Contraseña cambiada. La próxima vez entra con la nueva.');
+  }catch(e){btn.disabled=false;err('No se pudo cambiar: '+(e&&e.message||e));}
+}
+/* Al entrar: quien siga con la contraseña que le asignó Daniel recibe la sugerencia de
+   cambiarla. Se sabe por user_metadata.pass_propia, que solo pone miGuardarPass.
+   «Ahora no» la calla hasta que cierre el navegador. Daniel no la recibe. */
+async function passPedirCambio(){
+  if(esDev()||!AUTH_MIGRAR||!USING_SB||!sb||!sb.auth)return;
+  try{if(sessionStorage.getItem('crm_pass_aviso'))return;}catch(e){}
+  try{const r=await sb.auth.getSession(),s=r&&r.data&&r.data.session;
+    if(!s||(s.user&&s.user.user_metadata&&s.user.user_metadata.pass_propia))return;}catch(e){return}
+  if(document.getElementById('overlay').classList.contains('show'))return;
+  miCambiarPass('Tu contraseña te la asignó Daniel. Cámbiala por una que solo tú conozcas.');
+}
+/* Lista de cambios de contraseña: solo Daniel. Aunque alguien forzara la pantalla, la
+   base no le devuelve filas a nadie que no sea el dueño. */
+async function passRegistroHTML(){
+  if(!esDev()||!USING_SB||!sb)return '';
+  try{const{data,error}=await sb.from('registro_contrasenas').select('*').order('cuando',{ascending:false}).limit(50);
+    if(error)return `<div class="mp-hint">No se pudo leer el registro (${esc(error.message)}). Entra de nuevo con tu contraseña.</div>`;
+    if(!data||!data.length)return '<div class="mp-hint">Nadie ha cambiado su contraseña todavía.</div>';
+    const td='style="padding:6px 8px;border-bottom:1px solid var(--line,#e5e5e5);text-align:left"';
+    return `<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th ${td}>Cuándo</th><th ${td}>Contraseña de</th><th ${td}>La cambió</th></tr></thead><tbody>${data.map(r=>`<tr><td ${td}>${esc(fmtDateTime(r.cuando))}</td><td ${td}>${esc(r.perfil)}</td><td ${td}>${esc(r.cambiado_por)}${r.como==='admin'?' (desde Usuarios)':''}</td></tr>`).join('')}</tbody></table>`;
+  }catch(e){return ''}
+}
 /* ---- presencia: quién está en línea ---- */
 function onlineNames(){const now=Date.now();return (PERFILES||[]).filter(p=>p.lastSeen&&(now-new Date(p.lastSeen).getTime())<120000).map(p=>p.name);}
 function renderPresence(){
@@ -14495,6 +14563,7 @@ async function startApp(){
   if(!vu||!vu.view){let v0=null;try{v0=sessionStorage.getItem('crm_vista');}catch(e){}if(v0)vu={...(vu||{}),view:v0};}
   setView(vu&&vu.view&&META[vu.view]&&canView(vu.view)?vu.view:firstView());
   if(vu&&vu.y)setTimeout(()=>window.scrollTo(0,vu.y),400);
+  setTimeout(passPedirCambio,1500);
 }
 
 /* RELOJ DE RUEDA EN PC (23/11/2026). Daniel: "quiero que para poner la hora en pc
