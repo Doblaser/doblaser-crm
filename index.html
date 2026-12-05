@@ -501,6 +501,9 @@ tr.inv-grp td{background:var(--bg);border-top:1px solid var(--line);padding-top:
 .ne-box{max-width:560px;text-align:left}
 .ne-sub{font-size:12px;margin-bottom:12px}
 .ne-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* 9gb: los campos del cuadro salían con el borde fino del navegador y anchos dispares */
+.ne-box input[type=text],.ne-box input[type=date],.ne-box textarea{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;font:inherit;min-height:40px}
+.ne-box textarea{resize:vertical}
 .ne-list{max-height:270px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px;margin-bottom:10px}
 .ne-row{display:grid;grid-template-columns:20px 1fr 78px;gap:8px;align-items:center;padding:5px 4px;border-bottom:1px solid var(--line)}
 .ne-row:last-child{border-bottom:none}
@@ -1701,6 +1704,16 @@ html.side-off .menu-btn{display:grid !important}
 .ci-break .sell{margin-left:auto;background:var(--wine-soft);border:1px solid var(--wine-line);padding:5px 11px;border-radius:8px;font-weight:600;color:var(--wine)}
 .ci-break .sell b{color:var(--wine);font-size:14px}
 @media(max-width:980px){.ci-head{grid-template-columns:24px 1fr 1fr;grid-auto-rows:auto}.ci-grid{grid-template-columns:1fr 1fr}}
+/* 9gb: en tablet y teléfono la cantidad caía en la columna de 24 px (un cuadrito vacío)
+   y «Calcular» quedaba aplastado. Orden: nº + procesos / descripción / cant · unitario · total / botones */
+@media(max-width:980px){
+  .ci-head{grid-template-columns:24px repeat(3,minmax(0,1fr))!important;row-gap:8px}
+  .ci-head>.ci-procsum{grid-column:2/-1}
+  .ci-head>input{grid-column:1/-1}
+  .ci-head>.ci-q{grid-column:1/3}
+  .ci-head>.ci-toggle{grid-column:1/4;justify-content:center;min-height:38px}
+  .ci-head>.del{grid-column:4;justify-self:end}
+}
 
 .code.lk{cursor:pointer;color:var(--wine);text-decoration:underline;text-decoration-color:var(--wine-line)}
 .code.lk:hover{background:var(--wine-soft)}
@@ -2241,6 +2254,18 @@ tr.rop-tr-color .rop-sub{color:var(--n-600);font-size:12.5px}
 @media(min-width:761px) and (max-width:1180px){
   .kanban{grid-template-columns:repeat(5,minmax(250px,42%))!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
   .kcol{scroll-snap-align:start}
+}
+/* 9gb: formularios en el teléfono. Todo iba en una sola columna y un campo de 4 cifras
+   ocupaba el ancho entero. Los campos cortos (número, fecha, teléfono) van de a dos. */
+@media(max-width:760px){
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px 10px!important}
+  .fgrid>*{grid-column:1/-1}
+  .fgrid>.field:has(>input[type=number]),.fgrid>.field:has(>input[type=date]),.fgrid>.field:has(>input[type=tel]),
+  .fgrid>.field:has(>#f_numero,>#f_celular,>#f_nit,>#f_asesor,>#f_estado,>#f_cotizacion,>#f_calibre,>#f_rop){grid-column:auto}
+  .fgrid>.field:has(>input[type=date]) input{padding-left:8px;padding-right:6px}
+  /* el botón de Atlas tapaba los botones del pie de los formularios */
+  body.modal-abierto .modal .modal-f{padding-left:78px!important}
+  .fgrid>.field:has(>input[type=number])>label,.fgrid>.field:has(>input[type=date])>label{font-size:12.5px!important;line-height:1.3}
 }
 @media(hover:none) and (min-width:761px){
   .btn{min-height:40px}
@@ -11931,6 +11956,8 @@ function _neLineas(){
 }
 function neTot(){
   const el=document.getElementById('neTotTxt');if(!el)return;
+  /* 9gb: sin piezas en la lista la entrega es de toda la orden: «Marca al menos una pieza» contradecía el aviso */
+  if(!ropPiezas.some(p=>(p.desc||'').trim()&&+p.cant>0)){el.innerHTML='';return;}
   const ls=_neLineas();
   const u=ls.reduce((a,l)=>a+l.cant,0);
   el.innerHTML=ls.length?`<b>${ls.length}</b> pieza${ls.length===1?'':'s'} · <b>${u}</b> unidad${u===1?'':'es'} en esta entrega`:'Marca al menos una pieza.';
