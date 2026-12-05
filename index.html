@@ -2100,6 +2100,37 @@ tr.rop-tr-color .rop-sub{color:var(--n-600);font-size:12.5px}
   .main>*{min-width:0}
 }
 </style>
+<style id="tablero-9fv">
+/* 9fv: tablero del ROP */
+.kanban{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1180px){.kanban{grid-template-columns:repeat(5,minmax(200px,1fr))}}
+.kcol-h{flex-wrap:wrap;row-gap:3px}
+.kcol-sub{flex:1 1 100%;display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;min-height:0}
+.kcol-sub:empty{display:none}
+.kcol-sub .muted{font-weight:500}
+.kcol-late{color:#b91c1c;background:var(--bad-bg);border-radius:5px;padding:0 6px}
+.kcard{padding:9px 10px}
+.kcard-meta{margin-bottom:5px}
+.kcard-stages{flex-wrap:nowrap}
+.kbar{flex:1;height:6px;background:var(--line-2);border-radius:6px;overflow:hidden;margin-left:4px;min-width:30px}
+.kbar .pbar-f{height:100%;border-radius:6px}
+.kcard-foot{margin-top:7px;padding-top:6px}
+.kmover{display:none;font-size:12px;padding:5px 6px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:inherit;max-width:120px}
+.kmas{width:100%;justify-content:center}
+@media(hover:hover) and (min-width:761px){
+  .kcard .kcard-foot .row-act{opacity:0;transition:opacity .12s}
+  .kcard:hover .kcard-foot .row-act,.kcard:focus-within .kcard-foot .row-act{opacity:1}
+}
+@media(hover:none),(max-width:760px){.kmover{display:inline-block}}
+@media(max-width:760px){
+  /* una columna a la vez casi a todo el ancho, se pasa de una a otra deslizando */
+  .kanban{grid-template-columns:repeat(5,84vw)!important;scroll-snap-type:x mandatory;overflow-x:auto;gap:10px;margin:0 -12px;padding:0 12px 8px;scroll-padding-left:12px}
+  .kcol{scroll-snap-align:start}
+  .kcard-foot .row-act{flex:1 1 auto!important;justify-content:flex-end}
+  .kcard-foot .ic-btn{width:36px;height:36px}
+  .kcard-foot .ic-btn svg{width:17px;height:17px}
+}
+</style>
 <style id="movil-9fu">
 /* 9fu (05/12/2026): el CRM en el teléfono.
    La barra de arriba tenía 6 botones + buscador y medía ~460 px en una pantalla de 375:
@@ -5942,14 +5973,36 @@ function renderRopHistorial(){
   ]);
   return toolbar+aviso+hint+ropTableHTML(rows,CACHE.rop.length);
 }
+/* 9fv (05/12/2026): tablero más útil.
+   · cada columna ordenada por urgencia: atrasadas, por vencer, luego la entrega más cercana
+   · el encabezado dice cuántas y cuánto valen
+   · «Entregado» junta lo que falta facturar y crecía sin fin: muestra 8 y un botón */
+let ropBoardTodo=false;
+function ropUrgencia(x){const a=ropAlert(x);return a?(a.level==='late'?0:1):2;}
+function ropOrdenBoard(a,b){return ropUrgencia(a)-ropUrgencia(b)||String(a.entrega||'9999').localeCompare(String(b.entrega||'9999'))||String(b.rop||'').localeCompare(String(a.rop||''));}
+function copCorto(v){v=+v||0;return v>=1e6?'$'+(v/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+' M':COP(v);}
 function renderRopBoard(rows){
   return `<div class="kanban">${ROP_ESTADOS.map(col=>{
-    const items=rows.filter(x=>x.estado===col);
+    const items=rows.filter(x=>x.estado===col).sort(ropOrdenBoard);
+    const valor=items.reduce((a,x)=>{const v=ropValor(x);return a+(v?v.total:0);},0);
+    const late=items.filter(x=>ropUrgencia(x)===0).length;
+    const corta=col==='Entregado'&&!ropBoardTodo&&items.length>8;
+    const vis=corta?items.slice(0,8):items;
     return `<div class="kcol" ondragover="ropAllowDrop(event)" ondrop="ropDrop(event,'${esc(col)}')" ondragleave="this.classList.remove('kover')">
-      <div class="kcol-h"><span class="pill ${ropClass(col)}" style="font-size:11px"><span class="d"></span>${col}</span><span class="kcol-n">${items.length}</span></div>
-      <div class="kcol-body">${items.map(ropCard).join('')||'<div class="kempty">Arrastra órdenes aquí</div>'}</div>
+      <div class="kcol-h"><span class="pill ${ropClass(col)}" style="font-size:11px"><span class="d"></span>${col}</span><span class="kcol-n">${items.length}</span>
+        <div class="kcol-sub">${valor?copCorto(valor):''}${late?`<span class="kcol-late">${late} atrasada${late===1?'':'s'}</span>`:''}${col==='Entregado'&&items.length?'<span class="muted">por facturar</span>':''}</div></div>
+      <div class="kcol-body">${vis.map(x=>ropCard(x,col)).join('')||'<div class="kempty">Arrastra órdenes aquí</div>'}
+        ${corta?`<button class="btn ghost sm kmas" onclick="ropBoardTodo=true;render()">Ver las ${items.length}</button>`:''}
+        ${col==='Entregado'&&ropBoardTodo&&items.length>8?`<button class="btn ghost sm kmas" onclick="ropBoardTodo=false;render()">Ver menos</button>`:''}</div>
     </div>`;
   }).join('')}</div>`;
+}
+/* mover de columna sin arrastrar (en el teléfono no se puede arrastrar) */
+async function ropMover(id,estado){
+  const r=CACHE.rop.find(x=>x.id===id);if(!r||!estado||r.estado===estado)return;
+  const upd={...r,estado};if(ROP_DONE.includes(estado)&&!r.entrega)upd.entrega=today();
+  const ok=await saveRow('rop',upd);if(ok===false)return;CACHE.rop=await getAll('rop');render();
+  toast('Orden '+r.rop+' \u2192 '+estado+(upd.entrega&&!r.entrega?' \u00b7 entrega registrada hoy':'')+(ropSinVenta(upd)?' \u00b7 OJO: no est\u00e1 en Ventas, m\u00e1ndala con el bot\u00f3n $':''));
 }
 /* última novedad sin resolver y cuántas entregas parciales lleva la orden */
 function ropNovedadAbierta(x){
@@ -5958,13 +6011,14 @@ function ropNovedadAbierta(x){
   return abiertas.length?abiertas[0]:null;   /* se guardan con lo más nuevo primero */
 }
 function ropParciales(x){return (Array.isArray(x.bitacora)?x.bitacora:[]).filter(b=>b.tipo==='parcial'||b.tipo==='total').length;}
-function ropCard(x){
+function ropCard(x,col){
   const al=ropAlert(x),pr=ropProgress(x),stages=ropStages(x),done=ropFasesDone(x);
   const av=ropAvance(x);
   const dots=stages.map(s=>`<span class="kstage ${av[s]>=100?'on':(av[s]>0?'half':'')}" title="${esc(s)}: ${av[s]||0}%">${esc(s[0])}</span>`).join('');
   const files=driveCell(x);
   const nov=ropNovedadAbierta(x),parc=ropParciales(x),pz=ropPiezasResumen(x);
-  const pzChip=pz?`<div class="kcard-parcial rp-${pz.estado}">${pz.ent} de ${pz.tot} entregado${pz.estado==='verde'?' · completo':''}</div>`
+  /* «0 de 648 entregado» en una orden que ni ha empezado no dice nada: solo si ya salió algo */
+  const pzChip=pz&&(pz.ent>0||ROP_DONE.includes(x.estado))?`<div class="kcard-parcial rp-${pz.estado}">${pz.ent} de ${pz.tot} entregado${pz.estado==='verde'?' · completo':''}</div>`
     :(parc?`<div class="kcard-parcial">${parc} entrega${parc===1?'':'s'} parcial${parc===1?'':'es'}</div>`:'');
   return `<div class="kcard${al&&al.level==='late'?' late':''}${nov?' con-novedad':''}${x.color?' con-color':''}" ${x.color?`style="--rc:${esc(x.color)}"`:''} draggable="true" ondragstart="ropDragStart(event,'${x.id}')" onclick="openForm('rop','${x.id}')">
     ${x.subtitulo?`<div class="rop-sub-top">${esc(x.subtitulo)}</div>`:''}
@@ -5972,14 +6026,14 @@ function ropCard(x){
     <div class="kcard-cli">${esc(x.cliente)}</div>
     <div class="kcard-meta">${cotLinkCell(x)}${x.entrega?`<span class="muted"> · ${fmtDate(x.entrega)}</span>`:''}</div>
     ${(()=>{const v=ropValor(x);return v?`<div class="kcard-valor" title="Valor con IVA — ${{venta:'tomado de la venta',cot:'tomado de la cotización',orden:'sumado de los precios de las piezas'}[v.fuente]}">${COP(v.total)}</div>`:'';})()}
-    <div class="kcard-stages">${dots}<span class="kprog">${pr.done}/${pr.total}</span></div>
-    <div class="pbar" style="margin-top:6px"><div class="pbar-t"><div class="pbar-f ${pr.pct>=100?'done':''}" style="width:${pr.pct}%"></div></div><span class="pbar-n">${pr.pct}%</span></div>
+    <div class="kcard-stages">${dots}<div class="kbar"><div class="pbar-f ${pr.pct>=100?'done':''}" style="width:${pr.pct}%"></div></div><span class="kprog">${pr.pct}%</span></div>
     ${(()=>{const t=x.tiempos||{};const p=TIEMPO_PROC.filter(([k])=>+t[k]>0);return p.length?`<div class="kcard-tiempos">⏱ ${p.map(([k,l])=>`${esc(l)} ${fmtMin(t[k])}`).join(' · ')}</div>`:'';})()}
     ${pzChip}
     ${nov?`<div class="kcard-novedad" title="${esc(nov.texto)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>${esc(nov.texto)}</span></div>`:''}
     <div class="kcard-foot" onclick="event.stopPropagation()">
       ${(x.corteUrl||x.doblezUrl||x.planosUrl)?`<div class="kcard-files">${files}</div>`:'<span></span>'}
-      <span class="pill ${ropClass(x.estado)}" style="font-size:10px"><span class="d"></span>${esc(x.estado)}</span>${ropSinVenta(x)?'<span class="sin-venta" title="Entregada y todavía no está en Ventas — mándala con el botón $">Sin venta</span>':''}
+      ${col?'':`<span class="pill ${ropClass(x.estado)}" style="font-size:10px"><span class="d"></span>${esc(x.estado)}</span>`}${ropSinVenta(x)?'<span class="sin-venta" title="Entregada y todavía no está en Ventas — mándala con el botón $">Sin venta</span>':''}
+      ${col?`<select class="kmover" aria-label="Mover la orden a otra columna" onchange="ropMover('${x.id}',this.value)"><option value="">Mover a…</option>${ROP_ESTADOS.filter(e=>e!==x.estado).map(e=>`<option>${e}</option>`).join('')}</select>`:''}
       ${rowActions('rop',x.id)}
     </div>
   </div>`;
@@ -5987,7 +6041,7 @@ function ropCard(x){
 let ropDragId=null;
 function ropDragStart(ev,id){ropDragId=id;if(ev.dataTransfer){ev.dataTransfer.effectAllowed='move';try{ev.dataTransfer.setData('text/plain',id);}catch(e){}}}
 function ropAllowDrop(ev){ev.preventDefault();if(ev.dataTransfer)ev.dataTransfer.dropEffect='move';ev.currentTarget.classList.add('kover');}
-async function ropDrop(ev,estado){ev.preventDefault();ev.currentTarget.classList.remove('kover');const id=ropDragId||(ev.dataTransfer?ev.dataTransfer.getData('text/plain'):null);ropDragId=null;if(!id)return;const r=CACHE.rop.find(x=>x.id===id);if(!r||r.estado===estado)return;const upd={...r,estado};if(ROP_DONE.includes(estado)&&!r.entrega)upd.entrega=today();const ok=await saveRow('rop',upd);if(ok===false)return;CACHE.rop=await getAll('rop');render();toast('Orden '+r.rop+' \u2192 '+estado+(upd.entrega&&!r.entrega?' \u00b7 entrega registrada hoy':'')+(ropSinVenta(upd)?' \u00b7 OJO: no est\u00e1 en Ventas, m\u00e1ndala con el bot\u00f3n $':''));}
+async function ropDrop(ev,estado){ev.preventDefault();ev.currentTarget.classList.remove('kover');const id=ropDragId||(ev.dataTransfer?ev.dataTransfer.getData('text/plain'):null);ropDragId=null;if(!id)return;await ropMover(id,estado);}
 async function createRopFromCot(id){
   const c=CACHE.cotizaciones.find(x=>x.id===id);if(!c){toast('Cotización no encontrada');return}
   if(CACHE.rop.some(r=>String(r.cotId)===String(c.id))){if(!confirm('Ya existe una orden para esta cotización. ¿Crear otra?'))return;}
