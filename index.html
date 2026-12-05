@@ -2213,6 +2213,44 @@ tr.rop-tr-color .rop-sub{color:var(--n-600);font-size:12.5px}
   .burro-chips>*{flex:0 0 auto;white-space:nowrap}
 }
 </style>
+<style id="tactil-9ga">
+/* 9ga (05/12/2026): teléfono y tablet menos toscos.
+   · tarjetas de lista sin renglones vacíos («VALOR —», «ENTREGA —», «AVANCE 0%»)
+   · KPI compactos: antes 4 tarjetas ocupaban media pantalla antes de la lista
+   · en tablet (táctil, sin mouse) controles de 40 px y acciones siempre visibles */
+@media(max-width:760px){
+  #content .tbl-wrap>table.tbl-et>tbody>tr.tr-et>td.td-vacio{display:none!important}
+  #content .tbl-wrap>table.tbl-et>tbody>tr.tr-et{padding:11px 12px!important;gap:6px 12px!important}
+  #content .tbl-wrap>table.tbl-et>tbody>tr.tr-et>td:has(.row-act){padding-top:4px!important;margin-top:2px}
+  #content .tbl-wrap>table.tbl-et>tbody>tr.tr-et>td:has(.pbar)::before{display:none!important}
+  .kpis{gap:8px!important;margin-bottom:14px!important}
+  .kpi{padding:10px 12px!important}
+  .kpi .k-top{margin-bottom:2px}
+  .kpi .k-ico{width:26px;height:26px}.kpi .k-ico svg{width:14px;height:14px}
+  .kpi .k-val{font-size:20px}
+  .kpi .k-meta{font-size:11px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .panel-h{padding:11px 14px}
+  /* una celda que solo tiene la etiqueta de estado no necesita rótulo: va pegada al cliente */
+  #content .tbl-wrap>table.tbl-et>tbody>tr.tr-et>td[data-label]:nth-child(n+3):has(>.pill:only-child){flex:0 0 auto!important}
+  #content .tbl-wrap>table.tbl-et>tbody>tr.tr-et>td[data-label]:nth-child(n+3):has(>.pill:only-child)::before{display:none!important}
+}
+@keyframes pulsoG{0%,100%{box-shadow:0 0 0 0 rgba(185,28,28,.6)}50%{box-shadow:0 0 0 8px rgba(185,28,28,0)}}
+.pulso-guardar{animation:pulsoG 1s 8}
+/* tablet: el tablero mostraba 2 columnas y media, cortadas. Columnas de 42 % que se
+   pasan deslizando y encajan, como en el teléfono */
+@media(min-width:761px) and (max-width:1180px){
+  .kanban{grid-template-columns:repeat(5,minmax(250px,42%))!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+  .kcol{scroll-snap-align:start}
+}
+@media(hover:none) and (min-width:761px){
+  .btn{min-height:40px}
+  .btn.sm{min-height:36px}
+  input,select,textarea{font-size:16px}
+  .row-act,.kcard .kcard-foot .row-act{opacity:1!important}
+  .ic-btn{min-width:40px;min-height:40px}
+  .kmover{padding:8px;font-size:13px}
+}
+</style>
 <script id="movil-9fu-js">
 /* 9fu: le pone a cada celda el nombre de su columna (data-label) para que en el teléfono
    la tarjeta diga qué es cada cifra. Solo tablas cuyas filas tienen tantas celdas como
@@ -2224,7 +2262,10 @@ tr.rop-tr-color .rop-sub{color:var(--n-600);font-size:12.5px}
       if(!th.length)return;let ok=false;
       t.querySelectorAll(':scope>tbody>tr').forEach(tr=>{
         const td=tr.children;if(td.length!==th.length||td.length<3)return;ok=true;tr.classList.add('tr-et');
-        for(let i=0;i<td.length;i++){if(th[i]&&!td[i].dataset.label)td[i].dataset.label=th[i];}
+        for(let i=0;i<td.length;i++){if(th[i]&&!td[i].dataset.label)td[i].dataset.label=th[i];
+          /* 9ga: en el teléfono una celda vacía («—») gastaba un renglón entero de la tarjeta */
+          if(i>=2){const v=td[i].textContent.replace(/\s+/g,'');
+            td[i].classList.toggle('td-vacio',(!v||v==='—'||v==='-'||v==='0%')&&!td[i].querySelector('input,select,button,img,a'));}}
       });
       t.classList.toggle('tbl-et',ok);
     });
@@ -3152,6 +3193,7 @@ function mostrarDiag(){
 }
 function setView(v){
   if(!canView(v)){const f=firstView();if(v!==f){toast('No tienes acceso a esa secci\u00f3n');v=f;}else return;}
+  try{if(v!==VIEW)ropBoardTodo=false;}catch(e){}
   VIEW=v;try{sessionStorage.setItem('crm_vista',v);}catch(e){}document.querySelectorAll('#nav a,#botnav a').forEach(a=>a.classList.toggle('active',a.dataset.view===v));
   const m=META[v];document.getElementById('vTitle').textContent=m.title;document.getElementById('vSub').textContent=m.sub;
   document.getElementById('addBtn').style.display=m.add?'inline-flex':'none';document.getElementById('addLbl').textContent=m.add||'';
@@ -6011,14 +6053,17 @@ function ropOrdenBoard(a,b){return ropUrgencia(a)-ropUrgencia(b)||String(a.entre
 function copCorto(v){v=+v||0;return v>=1e6?'$'+(v/1e6).toLocaleString('es-CO',{maximumFractionDigits:1})+' M':COP(v);}
 function renderRopBoard(rows){
   return `<div class="kanban">${ROP_ESTADOS.map(col=>{
-    const items=rows.filter(x=>x.estado===col).sort(ropOrdenBoard);
-    const valor=items.reduce((a,x)=>{const v=ropValor(x);return a+(v?v.total:0);},0);
+    /* 9ga: en Entregado lo urgente es lo que falta cobrar: las «Sin venta» van primero y
+       solo ellas cuentan en el total «por facturar» */
+    const items=rows.filter(x=>x.estado===col).sort((a,b)=>col==='Entregado'?(ropSinVenta(b)-ropSinVenta(a))||ropOrdenBoard(a,b):ropOrdenBoard(a,b));
+    const porFact=col==='Entregado'?items.filter(ropSinVenta):items;
+    const valor=porFact.reduce((a,x)=>{const v=ropValor(x);return a+(v?v.total:0);},0);
     const late=items.filter(x=>ropUrgencia(x)===0).length;
     const corta=col==='Entregado'&&!ropBoardTodo&&items.length>8;
     const vis=corta?items.slice(0,8):items;
     return `<div class="kcol" ondragover="ropAllowDrop(event)" ondrop="ropDrop(event,'${esc(col)}')" ondragleave="this.classList.remove('kover')">
       <div class="kcol-h"><span class="pill ${ropClass(col)}" style="font-size:11px"><span class="d"></span>${col}</span><span class="kcol-n">${items.length}</span>
-        <div class="kcol-sub">${valor?copCorto(valor):''}${late?`<span class="kcol-late">${late} atrasada${late===1?'':'s'}</span>`:''}${col==='Entregado'&&items.length?'<span class="muted">por facturar</span>':''}</div></div>
+        <div class="kcol-sub">${valor?copCorto(valor):''}${late?`<span class="kcol-late">${late} atrasada${late===1?'':'s'}</span>`:''}${col==='Entregado'&&items.length?`<span class="muted">${porFact.length} por facturar</span>`:''}</div></div>
       <div class="kcol-body">${vis.map(x=>ropCard(x,col)).join('')||'<div class="kempty">Arrastra órdenes aquí</div>'}
         ${corta?`<button class="btn ghost sm kmas" onclick="ropBoardTodo=true;render()">Ver las ${items.length}</button>`:''}
         ${col==='Entregado'&&ropBoardTodo&&items.length>8?`<button class="btn ghost sm kmas" onclick="ropBoardTodo=false;render()">Ver menos</button>`:''}</div>
@@ -6027,7 +6072,10 @@ function renderRopBoard(rows){
 }
 /* mover de columna sin arrastrar (en el teléfono no se puede arrastrar) */
 async function ropMover(id,estado){
-  const r=CACHE.rop.find(x=>x.id===id);if(!r||!estado||r.estado===estado)return;
+  const r=CACHE.rop.find(x=>String(x.id)===String(id));if(!r||!estado||r.estado===estado){render();return;}
+  /* 9ga: un toque de más en el selector del teléfono la daba por entregada */
+  if(estado==='Entregado'){const pz=ropPiezasResumen(r),f=pz?pz.tot-pz.ent:0;
+    if(f>0&&!confirm(r.rop+' todavía tiene '+f+' pieza'+(f===1?'':'s')+' sin despachar.\n\nAceptar: pasarla a Entregado igual.\nCancelar: dejarla como está (usa 🚚 Despachar para registrar lo que sale).')){render();return;}}
   const upd={...r,estado};if(ROP_DONE.includes(estado)&&!r.entrega)upd.entrega=today();
   const ok=await saveRow('rop',upd);if(ok===false)return;CACHE.rop=await getAll('rop');render();
   toast('Orden '+r.rop+' \u2192 '+estado+(upd.entrega&&!r.entrega?' \u00b7 entrega registrada hoy':'')+(ropSinVenta(upd)?' \u00b7 OJO: no est\u00e1 en Ventas, m\u00e1ndala con el bot\u00f3n $':''));
@@ -11936,15 +11984,22 @@ function neGuardar(){
     const n=g?g.n:'',ropId=String(editing.id||'');
     Promise.resolve(saveForm()).then(async()=>{
       const rr=(CACHE.rop||[]).find(x=>String(x.id)===ropId);
-      if(!rr||!entregasDe(rr).some(x=>x.id===id)){toast('Entrega '+n+' registrada — revisa la orden y dale Guardar antes de firmar');return;}
+      if(!rr||!entregasDe(rr).some(x=>x.id===id)){neAvisoGuardar('Entrega '+n+' registrada pero NO se guardó: dale Guardar a la orden antes de firmar');return;}
       toast('Entrega '+n+' guardada · ahora la firma de quien recibe');
       imprimirEntrega(ropId,id);
-    }).catch(()=>toast('Entrega '+n+' registrada — revisa la orden, no se pudo guardar sola'));
+    }).catch(()=>neAvisoGuardar('Entrega '+n+' registrada pero NO se guardó: dale Guardar a la orden'));
     return;
   }
   toast('Entrega '+(g?g.n:'')+(completando?' completada':' registrada')+' — recuerda Guardar la orden');
 }
 
+/* 9ga: el aviso suelto se iba solo y la persona salía sin guardar. Se queda en pantalla
+   y el botón Guardar de la orden queda resaltado. */
+function neAvisoGuardar(msg){
+  alert(msg);
+  const b=[...document.querySelectorAll('.modal .btn, .overlay .btn')].find(x=>/^\s*Guardar/.test(x.textContent));
+  if(b){b.classList.add('pulso-guardar');b.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>b.classList.remove('pulso-guardar'),8000);}
+}
 /* ---- remisión de UNA entrega ---- */
 async function compartirRemisionDeEntrega(entregaId){
   const {base,r}=ropEditActual();
