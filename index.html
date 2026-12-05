@@ -2150,6 +2150,13 @@ tr.rop-tr-color .rop-sub{color:var(--n-600);font-size:12.5px}
   .kcard:hover .kcard-foot .row-act,.kcard:focus-within .kcard-foot .row-act{opacity:1}
 }
 @media(hover:none),(max-width:760px){.kmover{display:inline-block}}
+/* 9gc: con Sortable cargado ya se puede arrastrar con el dedo; el selector queda solo si el CDN falló */
+@media(hover:none){html.con-sortable .kmover{display:none}}
+html.sin-sortable .kmover{display:inline-block}
+.kcol-body{min-height:90px}
+.kcard{cursor:grab;-webkit-touch-callout:none}
+.kcard-fantasma{opacity:.35}
+.kcard-elegida{box-shadow:0 10px 28px rgba(0,0,0,.22);transform:scale(1.02)}
 @media(max-width:760px){
   /* una columna a la vez casi a todo el ancho, se pasa de una a otra deslizando */
   .kanban{grid-template-columns:repeat(5,84vw)!important;scroll-snap-type:x mandatory;overflow-x:auto;gap:10px;margin:0 -12px;padding:0 12px 8px;scroll-padding-left:12px}
@@ -6086,15 +6093,50 @@ function renderRopBoard(rows){
     const late=items.filter(x=>ropUrgencia(x)===0).length;
     const corta=col==='Entregado'&&!ropBoardTodo&&items.length>8;
     const vis=corta?items.slice(0,8):items;
-    return `<div class="kcol" ondragover="ropAllowDrop(event)" ondrop="ropDrop(event,'${esc(col)}')" ondragleave="this.classList.remove('kover')">
+    return `<div class="kcol">
       <div class="kcol-h"><span class="pill ${ropClass(col)}" style="font-size:11px"><span class="d"></span>${col}</span><span class="kcol-n">${items.length}</span>
         <div class="kcol-sub">${valor?copCorto(valor):''}${late?`<span class="kcol-late">${late} atrasada${late===1?'':'s'}</span>`:''}${col==='Entregado'&&items.length?`<span class="muted">${porFact.length} por facturar</span>`:''}</div></div>
-      <div class="kcol-body">${vis.map(x=>ropCard(x,col)).join('')||'<div class="kempty">Arrastra órdenes aquí</div>'}
+      <div class="kcol-body" data-estado="${esc(col)}">${vis.map(x=>ropCard(x,col)).join('')||'<div class="kempty">Arrastra órdenes aquí</div>'}
         ${corta?`<button class="btn ghost sm kmas" onclick="ropBoardTodo=true;render()">Ver las ${items.length}</button>`:''}
         ${col==='Entregado'&&ropBoardTodo&&items.length>8?`<button class="btn ghost sm kmas" onclick="ropBoardTodo=false;render()">Ver menos</button>`:''}</div>
     </div>`;
-  }).join('')}</div>`;
+  }).join('')}</div>${(setTimeout(ropSortableInit,0),'')}`;
 }
+/* 9gc (05/12/2026): arrastrar con SortableJS. El arrastre nativo de HTML5 no funciona con
+   el dedo; Sortable sí, y con retardo en táctil: deslizar rápido mueve la vista (scroll-snap
+   entre columnas) y mantener presionado ¼ s arrastra la tarjeta. Se carga de jsDelivr solo
+   la primera vez que se abre el tablero. Si el CDN falla queda el selector «Mover a…». */
+let ropSortableEstado='';   /* '' sin pedir · 'cargando' · 'ok' · 'error' */
+function ropSortableCargar(){
+  if(window.Sortable){ropSortableEstado='ok';return Promise.resolve();}
+  if(ropSortableEstado==='cargando'||ropSortableEstado==='error')return Promise.reject();
+  ropSortableEstado='cargando';
+  return new Promise((ok,mal)=>{const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js';s.async=true;
+    s.onload=()=>{ropSortableEstado='ok';document.documentElement.classList.add('con-sortable');ok();};
+    s.onerror=()=>{ropSortableEstado='error';document.documentElement.classList.add('sin-sortable');mal();};
+    document.head.appendChild(s);});
+}
+function ropSortableInit(){
+  const cols=document.querySelectorAll('.kanban .kcol-body[data-estado]');if(!cols.length)return;
+  ropSortableCargar().then(()=>{
+    document.querySelectorAll('.kanban .kcol-body[data-estado]').forEach(el=>{
+      if(el._sortable)return;
+      el._sortable=Sortable.create(el,{group:'rop',draggable:'.kcard',delay:250,delayOnTouchOnly:true,
+        animation:150,filter:'button,select,a,input',preventOnFilter:false,
+        ghostClass:'kcard-fantasma',chosenClass:'kcard-elegida',
+        onStart:()=>{ropArrastrando=true;},
+        onEnd:ev=>{
+          /* el clic que sigue al soltar no debe abrir la orden */
+          setTimeout(()=>{ropArrastrando=false;},50);
+          const nuevo=ev.to&&ev.to.dataset.estado;
+          if(ev.from===ev.to)return;
+          ropMover(ev.item.dataset.id,nuevo);   /* guarda y vuelve a pintar; si se cancela, también pinta */
+        }});
+    });
+  }).catch(()=>{});
+}
+let ropArrastrando=false;
 /* mover de columna sin arrastrar (en el teléfono no se puede arrastrar) */
 async function ropMover(id,estado){
   const r=CACHE.rop.find(x=>String(x.id)===String(id));if(!r||!estado||r.estado===estado){render();return;}
@@ -6102,7 +6144,7 @@ async function ropMover(id,estado){
   if(estado==='Entregado'){const pz=ropPiezasResumen(r),f=pz?pz.tot-pz.ent:0;
     if(f>0&&!confirm(r.rop+' todavía tiene '+f+' pieza'+(f===1?'':'s')+' sin despachar.\n\nAceptar: pasarla a Entregado igual.\nCancelar: dejarla como está (usa 🚚 Despachar para registrar lo que sale).')){render();return;}}
   const upd={...r,estado};if(ROP_DONE.includes(estado)&&!r.entrega)upd.entrega=today();
-  const ok=await saveRow('rop',upd);if(ok===false)return;CACHE.rop=await getAll('rop');render();
+  const ok=await saveRow('rop',upd);if(ok===false){render();return;}CACHE.rop=await getAll('rop');render();
   toast('Orden '+r.rop+' \u2192 '+estado+(upd.entrega&&!r.entrega?' \u00b7 entrega registrada hoy':'')+(ropSinVenta(upd)?' \u00b7 OJO: no est\u00e1 en Ventas, m\u00e1ndala con el bot\u00f3n $':''));
 }
 /* última novedad sin resolver y cuántas entregas parciales lleva la orden */
@@ -6129,7 +6171,7 @@ function ropCard(x,col){
   /* «0 de 648 entregado» en una orden que ni ha empezado no dice nada: solo si ya salió algo */
   const pzChip=pz&&(pz.ent>0||ROP_DONE.includes(x.estado))?`<div class="kcard-parcial rp-${pz.estado}">${pz.ent} de ${pz.tot} entregado${pz.estado==='verde'?' · completo':''}</div>`
     :(parc?`<div class="kcard-parcial">${parc} entrega${parc===1?'':'s'} parcial${parc===1?'':'es'}</div>`:'');
-  return `<div class="kcard${al&&al.level==='late'?' late':''}${nov?' con-novedad':''}${x.color?' con-color':''}" ${x.color?`style="--rc:${esc(x.color)}"`:''} draggable="true" ondragstart="ropDragStart(event,'${x.id}')" onclick="openForm('rop','${x.id}')">
+  return `<div class="kcard${al&&al.level==='late'?' late':''}${nov?' con-novedad':''}${x.color?' con-color':''}" ${x.color?`style="--rc:${esc(x.color)}"`:''} data-id="${esc(String(x.id))}" onclick="if(!ropArrastrando)openForm('rop','${x.id}')">
     ${x.subtitulo?`<div class="rop-sub-top">${esc(x.subtitulo)}</div>`:''}
     <div class="kcard-top"><span class="code">${esc(x.rop)}</span>${al?`<span class="due ${al.level}">${al.label}</span>`:''}</div>
     <div class="kcard-cli">${esc(x.cliente)}</div>
