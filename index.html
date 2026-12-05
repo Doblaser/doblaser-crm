@@ -1410,6 +1410,10 @@ html.side-off .menu-btn{display:grid !important}
 .firma-max .firma-exp.bor{display:block}
 .firma-max .firma-exp{font-size:14px;padding:9px 16px;top:10px}
 .firma-max .firma-exp.sal{right:10px}.firma-max .firma-exp.bor{left:10px}
+/* 9gd: deshacer el último trazo (antes solo se podía borrar todo) */
+.firma-exp.des{right:auto;left:7px}
+.firma-max .firma-exp.des{display:block;left:108px}
+.firma-sin-trazo .firma-exp.des{display:none!important}
 /* en pantalla completa solo quedan el lienzo y el botón de salir */
 .firma-max .firma-box{padding:0;gap:0}
 .firma-max .firma-title,.firma-max #firmaResumen,.firma-max .firma-quien,
@@ -14155,7 +14159,8 @@ function abrirFirma(titulo,resumen,onListo,opts){
       <div class="firma-canvas-wrap"><canvas id="firmaCanvas"></canvas>
         <button type="button" class="firma-exp" id="firmaExp" onclick="firmaMax()" title="Firmar a pantalla completa">⤢ Pantalla completa</button>
         <button type="button" class="firma-exp sal" id="firmaSal" onclick="firmaMax(false)">Listo ✓</button>
-        <button type="button" class="firma-exp bor" id="firmaBor" onclick="firmaLimpiar()">Borrar</button></div>
+        <button type="button" class="firma-exp bor" id="firmaBor" onclick="firmaLimpiar()">Borrar</button>
+        <button type="button" class="firma-exp des" id="firmaDes" onclick="firmaDeshacer()" title="Quitar el último trazo">↶ Deshacer</button></div>
       <div class="firma-hint" id="firmaHint">El cliente firma aquí con el dedo o el lápiz de la tablet</div>
       <div class="firma-obs"><label>Observaciones (opcional)</label><textarea id="firmaObs" rows="2" placeholder="Ej: se entrega además 40 kg de lámina sobrante del corte"></textarea></div>
       <div class="firma-actions">
@@ -14307,11 +14312,15 @@ function firmaInitCanvas(){
     cv.setPointerCapture(e.pointerId);FIRMA.drawing=true;FIRMA.hasStroke=true;cur=[pos(e)];FIRMA.strokes.push(cur);};
   cv.onpointermove=e=>{if(!FIRMA.drawing||!cur)return;const p=pos(e),l=cur[cur.length-1];
     ctx.beginPath();ctx.moveTo(l.x,l.y);ctx.lineTo(p.x,p.y);ctx.stroke();cur.push(p);};
-  const end=()=>{FIRMA.drawing=false;};
+  const end=()=>{const era=FIRMA.drawing;FIRMA.drawing=false;if(era)firmaPintar();};
   cv.onpointerup=end;cv.onpointercancel=end;cv.onpointerleave=end;
 }
 function firmaTrazos(ctx,trazos,f){
   trazos.forEach(t=>{if(!t.length)return;ctx.beginPath();
+    /* 9gd: curvas por los puntos medios: el trazo sale liso, sin las esquinas de los segmentos */
+    if(t.length>2){const P=t.map(p=>f?f(p):p);ctx.moveTo(P[0].x,P[0].y);
+      for(let i=1;i<P.length-1;i++){const m={x:(P[i].x+P[i+1].x)/2,y:(P[i].y+P[i+1].y)/2};ctx.quadraticCurveTo(P[i].x,P[i].y,m.x,m.y);}
+      ctx.lineTo(P[P.length-1].x,P[P.length-1].y);ctx.stroke();return;}
     t.forEach((p,i)=>{const q=f?f(p):p;if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});
     if(t.length===1){const q=f?f(t[0]):t[0];ctx.lineTo(q.x+.1,q.y+.1);}
     ctx.stroke();});
@@ -14329,6 +14338,11 @@ function firmaPintar(){
   ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#111';
   firmaTrazos(ctx,FIRMA.strokes||[]);
   FIRMA.hasStroke=!!(FIRMA.strokes&&FIRMA.strokes.length);
+  const l=document.getElementById('firmaLayer');if(l)l.classList.toggle('firma-sin-trazo',!FIRMA.hasStroke);
+}
+function firmaDeshacer(){
+  if(Array.isArray(FIRMA.strokes))FIRMA.strokes.pop();
+  firmaPintar();
 }
 function firmaLimpiar(){
   FIRMA.strokes=[];
