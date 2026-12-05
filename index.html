@@ -2143,7 +2143,7 @@ tr.rop-tr-color .rop-sub{color:var(--n-600);font-size:12.5px}
 .kcol-late{color:#b91c1c;background:var(--bad-bg);border-radius:5px;padding:0 6px}
 .kcard{padding:9px 10px}
 .kcard-meta{margin-bottom:5px}
-.kcard-stages{flex-wrap:nowrap}
+.kcard-stages{flex-wrap:wrap;row-gap:4px}
 .kbar{flex:1;height:6px;background:var(--line-2);border-radius:6px;overflow:hidden;margin-left:4px;min-width:30px}
 .kbar .pbar-f{height:100%;border-radius:6px}
 .kcard-foot{margin-top:7px;padding-top:6px}
@@ -2237,6 +2237,28 @@ html.sin-sortable .kmover{display:inline-block}
   .burro-chips>*{flex:0 0 auto;white-space:nowrap}
 }
 </style>
+<style id="auditoria-9ge">
+/* 9ge (05/12/2026): auditoría de teléfono y tablet */
+.ne-atajos{display:flex;justify-content:flex-end;gap:6px;margin:-2px 0 6px;font-size:12.5px}
+.fc-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:760px),(hover:none){
+  /* filtros de estado: medían 25 px de alto, difíciles de atinar con el dedo */
+  .toolbar .seg button{min-height:36px;padding-top:7px;padding-bottom:7px}
+}
+@media(max-width:760px){
+  /* Atlas tapaba tarjetas abajo a la izquierda: va a la derecha, encima del botón «Nuevo…» */
+  #atlasBtn:not(.en-barra):not(.en-modal){left:auto!important;right:14px;bottom:140px!important;width:46px!important;height:46px!important}
+  /* en formularios tapaba Cancelar/Guardar: sube por encima de la barra del pie */
+  #atlasBtn.en-modal{bottom:86px!important;width:42px!important;height:42px!important;left:10px!important;opacity:.9}
+  /* «Duplicar orden» ya está dentro del formulario: el del pie apretaba Guardar */
+  #mFoot button[onclick^="duplicarRop"]{display:none}
+  /* Nueva entrega: la lista de piezas quedaba en un hueco de ~2 filas. Ahora baja todo el cuadro */
+  .ne-box{overflow-y:auto!important}
+  .ne-box .ne-list{flex:none!important;max-height:none!important;overflow:visible!important}
+  .ne-atajos a{padding:6px 4px}
+  .ne-box .confirm-btns{position:sticky;bottom:-12px;background:var(--card,#fff);padding:10px 0 12px;margin-bottom:-12px;z-index:2}
+}
+</style>
 <style id="tactil-9ga">
 /* 9ga (05/12/2026): teléfono y tablet menos toscos.
    · tarjetas de lista sin renglones vacíos («VALOR —», «ENTREGA —», «AVANCE 0%»)
@@ -2262,7 +2284,7 @@ html.sin-sortable .kmover{display:inline-block}
 .pulso-guardar{animation:pulsoG 1s 8}
 /* tablet: el tablero mostraba 2 columnas y media, cortadas. Columnas de 42 % que se
    pasan deslizando y encajan, como en el teléfono */
-@media(min-width:761px) and (max-width:1180px){
+@media(min-width:761px) and (max-width:1180px) and (hover:none){
   .kanban{grid-template-columns:repeat(5,minmax(250px,42%))!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
   .kcol{scroll-snap-align:start}
 }
@@ -2347,6 +2369,7 @@ html.sin-sortable .kmover{display:inline-block}
       <div class="user-badge" id="userBadge"></div>
       <div class="db-state solo-movil" onclick="toggleMenu(false);crmRecargar()">⟳ Recargar el CRM</div>
       <div class="db-state solo-movil" onclick="toggleMenu(false);cambiarTema()">◐ Modo claro / oscuro</div>
+      <div class="db-state solo-movil" onclick="toggleMenu(false);exportarActual()">⭳ Exportar esta vista (Excel)</div>
       <div class="db-state vista-pc-btn" onclick="toggleVistaPC()" title="Ver el CRM como en el computador y hacer zoom con los dedos"><span id="vistaPcLbl">🖥 Vista de computador</span></div>
       <div class="db-state" id="dbState" onclick="openConfig()"><span class="db-dot" id="dbDot"></span><span id="dbLabel">Modo local</span></div>
     </div>
@@ -9958,14 +9981,15 @@ function vpCerrar(){
 function vpImprimir(){if(VP.html)printDoc(VP.html,VP.nombre||'Documento');}
 async function vpArchivo(){
   if(VP.tipo==='img')return {blob:VP.blob,nombre:(VP.nombre||'documento')+'.png',mime:'image/png'};
-  if(!VP._pdf){const v=VP;if(!v._pdfP)v._pdfP=docPDF(v.html);v._pdf=await v._pdfP;}
+  if(!VP._pdf){const v=VP;if(!v._pdfP)v._pdfP=docPDF(v.html);
+    try{v._pdf=await v._pdfP;}catch(e){v._pdfP=null;throw e;}}   /* 9ge: si falló, el próximo toque reintenta */
   return {blob:VP._pdf,nombre:(VP.nombre||'documento')+'.pdf',mime:'application/pdf'};
 }
 /* 05/12/2026: el PDF se arma apenas se abre la vista, en el teléfono. Así
    Compartir abre el menú en el mismo toque (iPhone solo lo deja dentro del
    toque; si hay que esperar a armar el PDF, el permiso se vence). */
 function vpPrepararPDF(){
-  const v=VP;if(v.tipo==='img'||!v.html||v._pdfP||!navigator.canShare)return;
+  const v=VP;if(v.tipo==='img'||!v.html||v._pdfP||!navigator.canShare||!matchMedia('(pointer:coarse)').matches)return;   /* 9ge: solo en táctil */
   setTimeout(()=>{if(VP!==v||v._pdfP)return;
     v._pdfP=docPDF(v.html);v._pdfP.then(b=>{v._pdf=b;}).catch(()=>{v._pdfP=null;});},700);
 }
@@ -10174,10 +10198,14 @@ function _remisionImprimir(r,fecha){
        en la bit\u00e1cora de la orden, no solo en el papel impreso una vez */
     if(quien&&quien.obs)cambios.bitacora=[...(Array.isArray(r.bitacora)?r.bitacora:[]),
       {tipo:'nota',fecha:fecha||today(),texto:quien.obs,autor:currentUser()?currentUser().name:null}];
-    if(Object.keys(cambios).length)saveRow('rop',{...r,...cambios});
+    /* 9ge: antes se guardaba sin esperar ni avisar; ahora reintenta y dice si qued\u00f3 */
+    const guardando=Object.keys(cambios).length?guardarFirmaYa({...r,...cambios},r):Promise.resolve(true);
     /* en vez de mandar directo a imprimir: se abre la vista previa, donde
        est\u00e1n Compartir, Imprimir, Descargar y Salir */
     vpRemisionDoc({...r,...cambios},fecha,firma,quien);
+    {const v=VP,cli=r.cliente||'';
+      vpEstado(cli+(firma?' \u00b7 firmada':' \u00b7 sin firma')+' \u00b7 guardando\u2026',v);
+      guardando.then(ok=>vpEstado(cli+(firma?' \u00b7 firmada':' \u00b7 sin firma')+(ok?' \u00b7 \u2713 guardada':' \u00b7 \u26a0 NO se guard\u00f3'),v));}
   },{cliente:r.cliente});
 }
 /* Resumen profesional de avance, al costado del cuadro de la remision: dos
@@ -11871,7 +11899,9 @@ function neAbrir(completarId){
     ${conNombre.length?`<label class="rbc-l">Piezas que salen</label>
       ${conNombre.length>6?`<input type="search" id="neBuscar" placeholder="🔍 Buscar pieza por código o nombre…" oninput="neFiltrar(this.value)" style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;margin-bottom:8px">
       <div style="display:flex;gap:10px;align-items:center;margin:-4px 0 6px;font-size:11.5px"><span class="muted" id="neBuscarInfo"></span><span class="spacer" style="flex:1"></span>
-        <a href="#" onclick="neMarcarTodo(false);return false">Desmarcar todo</a> · <a href="#" onclick="neMarcarTodo(true);return false">Marcar pendientes</a></div>`:''}
+        <a href="#" onclick="neMarcarTodo(false);return false">Desmarcar todo</a> · <a href="#" onclick="neMarcarTodo(true);return false">Marcar pendientes</a></div>`
+      /* 9ge: con 2 a 6 piezas también sirve marcar todo lo pendiente de un toque */
+      :(conNombre.length>1?`<div class="ne-atajos"><a href="#" onclick="neMarcarTodo(false);return false">Desmarcar todo</a> · <a href="#" onclick="neMarcarTodo(true);return false">Marcar pendientes</a></div>`:'')}
       <div class="ne-list">${filas}</div>`
       :'<div class="ne-vacio">Esta orden no tiene piezas en la lista: se registra como entrega de toda la orden.</div>'}
     <div class="ne-g2">
@@ -11888,8 +11918,13 @@ function neAbrir(completarId){
   c.classList.add('show');
   neTot();
   const fR=document.getElementById('neRecibe'),fC=document.getElementById('neCedula');
+  /* 9ge: la cédula autocompletada se cambia si cambia el nombre (antes quedaba la de
+     la persona anterior en la remisión firmada); la que escribió la persona no se toca */
+  let neAuto='';
   if(fR)fR.oninput=()=>{const q=fR.value.trim().toLowerCase(),p=neConocidos.find(x=>x.nombre.toLowerCase()===q);
-    if(p&&p.cedula&&fC&&!fC.value)fC.value=p.cedula;};
+    if(!fC)return;const mia=!fC.value||fC.value===neAuto;
+    if(p&&p.cedula&&mia){fC.value=p.cedula;neAuto=p.cedula;}
+    else if(!p&&neAuto&&fC.value===neAuto){fC.value='';neAuto='';}};
   /* en el teléfono el teclado tapaba la lista de piezas: solo se enfoca en el PC */
   if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>{if(fR)fR.focus();},60);
 }
@@ -12055,12 +12090,19 @@ function neGuardar(){
        Antes había que volver al ROP, tocar el camión, elegir la entrega y firmar:
        ~8 pasos para despachar. La firma se puede saltar («Seguir sin firma»). */
     const n=g?g.n:'',ropId=String(editing.id||'');
+    /* 9ge: mientras se guarda sola, los botones del pie quedan bloqueados (antes un
+       segundo «Guardar» corría dos guardados a la vez) */
+    const pie=[...document.querySelectorAll('#mFoot button')];
+    pie.forEach(b=>{b.dataset.neDis=b.disabled?'1':'';b.disabled=true;});
+    const soltar=()=>pie.forEach(b=>{if(b.isConnected&&!b.dataset.neDis)b.disabled=false;});
     Promise.resolve(saveForm()).then(async()=>{
+      soltar();
       const rr=(CACHE.rop||[]).find(x=>String(x.id)===ropId);
       if(!rr||!entregasDe(rr).some(x=>x.id===id)){neAvisoGuardar('Entrega '+n+' registrada pero NO se guardó: dale Guardar a la orden antes de firmar');return;}
       toast('Entrega '+n+' guardada · ahora la firma de quien recibe');
-      imprimirEntrega(ropId,id);
-    }).catch(()=>neAvisoGuardar('Entrega '+n+' registrada pero NO se guardó: dale Guardar a la orden'));
+      try{await imprimirEntrega(ropId,id);}
+      catch(e){alert('La entrega '+n+' quedó guardada, pero no se pudo abrir la firma. Ábrela desde la tarjeta: «✍ sin firmar».');}
+    },()=>{soltar();neAvisoGuardar('Entrega '+n+' registrada pero NO se guardó: dale Guardar a la orden');});
     return;
   }
   toast('Entrega '+(g?g.n:'')+(completando?' completada':' registrada')+' — recuerda Guardar la orden');
@@ -12070,7 +12112,7 @@ function neGuardar(){
    y el botón Guardar de la orden queda resaltado. */
 function neAvisoGuardar(msg){
   alert(msg);
-  const b=[...document.querySelectorAll('.modal .btn, .overlay .btn')].find(x=>/^\s*Guardar/.test(x.textContent));
+  const b=[...document.querySelectorAll('#mFoot .btn')].find(x=>/^\s*Guardar/.test(x.textContent)&&x.offsetParent);
   if(b){b.classList.add('pulso-guardar');b.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>b.classList.remove('pulso-guardar'),8000);}
 }
 /* ---- remisión de UNA entrega ---- */
@@ -14182,8 +14224,11 @@ function abrirFirma(titulo,resumen,onListo,opts){
   const conocidos=firmaConocidos(opts.cliente);
   const dl=document.getElementById('firmaNombres');
   if(dl)dl.innerHTML=conocidos.map(p=>`<option value="${esc(p.nombre)}">${p.cedula?'C.C. '+esc(p.cedula):''}</option>`).join('');
+  let fAuto='';   /* 9ge: igual que en Nueva entrega */
   if(n)n.oninput=()=>{const p=conocidos.find(x=>x.nombre.toLowerCase()===n.value.trim().toLowerCase());
-    if(p&&p.cedula&&ce&&!ce.value)ce.value=p.cedula;};
+    if(!ce)return;const mia=!ce.value||ce.value===fAuto;
+    if(p&&p.cedula&&mia){ce.value=p.cedula;fAuto=p.cedula;}
+    else if(!p&&fAuto&&ce.value===fAuto){ce.value='';fAuto='';}};
   /* al guardar la firma propia del equipo no se piden nombre ni cédula:
      ya se sabe quién es, y no se está imprimiendo nada */
   const quien=document.querySelector('.firma-quien');
@@ -14660,7 +14705,8 @@ function zoomPaso(d){ZOOM.z=Math.round(Math.max(ZOOM.min,Math.min(ZOOM.max,ZOOM.
   /* 05/12/2026: en el teléfono el zoom propio se apaga. Quedaba guardado (db_zoom) y la
      página abría agrandada, más ancha que la pantalla y desordenada. Ahí manda el
      pellizco normal del navegador, que no cambia el orden de nada. */
-  const TEL=Math.min(screen.width||9999,innerWidth)<=760&&!document.documentElement.classList.contains('vpc');
+  /* 9ge: lado corto de la pantalla, para que un teléfono que abre acostado también cuente */
+  const TEL=Math.min(screen.width||9999,screen.height||9999,innerWidth)<=760&&!document.documentElement.classList.contains('vpc');
   try{ZOOM.z=TEL?1:(+localStorage.getItem('db_zoom')||1);
     const so=localStorage.getItem('db_sideOff');
     /* en tablet (tactil y pantalla mediana) el menu arranca oculto, salvo que la persona lo haya dejado abierto */
