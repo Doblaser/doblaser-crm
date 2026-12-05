@@ -14222,17 +14222,25 @@ const AUTH_MIGRAR=true; /* encendido el 16/11/2026: «Confirm email» ya está a
 const AUTH_DOMINIO='usuarios.doblaser.com';
 let _sbTok='';
 function authCorreo(n){return 'crm.'+String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'')+'@'+AUTH_DOMINIO;}
+/* Devuelve true si quedó una sesión real de Supabase para esa persona.
+   05/12/2026: el registro público está apagado (LEEME §9fj); las cuentas se crean desde
+   el servidor, así que aquí ya no se intenta crear ninguna. */
 async function authAsegurar(name,pass){
-  if(!AUTH_MIGRAR||!USING_SB||!sb||!sb.auth)return;
+  if(!AUTH_MIGRAR||!USING_SB||!sb||!sb.auth)return true;
   try{
-    const email=authCorreo(name),password='crm-'+pass;
-    let r=await sb.auth.signInWithPassword({email,password});
-    if(!r.error)return;
-    if(!/invalid login credentials/i.test(r.error.message||'')){console.warn('Auth:',r.error.message);return;}
-    r=await sb.auth.signUp({email,password,options:{data:{nombre:name}}});
-    if(r.error)console.warn('Auth (crear cuenta):',r.error.message);
-    else if(!r.data||!r.data.session)console.warn('Auth: la cuenta quedó esperando confirmación de correo; desactivar «Confirm email».');
+    const r=await sb.auth.signInWithPassword({email:authCorreo(name),password:'crm-'+pass});
+    if(!r.error)return true;
+    console.warn('Auth:',r.error.message,'— la cuenta de '+name+' no coincide; créala o actualízala desde el servidor (LEEME §9fi).');
   }catch(e){console.warn('Auth:',e&&e.message);}
+  return false;
+}
+/* ¿Hay sesión real guardada y es de esta persona? (no va a la red: la lee del navegador) */
+async function authSesionDe(name){
+  if(!AUTH_MIGRAR||!USING_SB||!sb||!sb.auth)return true;
+  try{
+    const r=await sb.auth.getSession(),s=r&&r.data&&r.data.session;
+    return !!(s&&s.user&&String(s.user.email||'').toLowerCase()===authCorreo(name));
+  }catch(e){return true;}
 }
 const fmtDateTime=s=>{try{return new Date(s).toLocaleString('es-CO',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
 function currentUser(){return LS.get('user',null)}
@@ -14325,12 +14333,12 @@ function auditBanner(row){
 }
 /* ---- login ---- */
 let _loginName=null;
-function showLogin(){
+function showLogin(aviso){
   const el=document.getElementById('loginScreen');
   el.innerHTML=`<div class="login-card">
     <img src="${LOGO_POS}" class="login-logo" alt="Doblaser">
     <div class="login-h">CRM Comercial y Producción</div>
-    <div class="login-sub">Elige tu perfil para continuar</div>
+    <div class="login-sub">${aviso?`<strong>${esc(aviso)}</strong><br>`:''}Elige tu perfil para continuar</div>
     <div class="login-profiles">${PERFILES.map(p=>`<button class="login-prof" onclick="pickProfile('${escJs(p.name)}')">${avatarHTML(p.name,'lg')}<span class="lp-name">${esc(p.name)}</span><span class="lp-role">${esc(p.role)}</span></button>`).join('')}</div>
     <div id="loginPass" class="login-pass" style="display:none">
       <label id="loginPassLbl">Contraseña</label>
@@ -14345,7 +14353,12 @@ function cancelLogin(){_loginName=null;document.getElementById('loginPass').styl
 function doLogin(){
   const p=PERFILES.find(x=>x.name===_loginName);if(!p){toast('Elige un perfil');return}
   const v=document.getElementById('loginPassInput').value;
-  if(p.pass&&v===p.pass){LS.set('user',{name:p.name,role:p.role});authAsegurar(p.name,v);startApp()}
+  if(p.pass&&v===p.pass){
+    /* se espera a la cuenta real antes de abrir: así el CRM ya lee con ella. Mientras la
+       base siga abierta se deja entrar aunque falle, para no dejar a nadie por fuera. */
+    document.getElementById('loginErr').textContent='Entrando…';
+    authAsegurar(p.name,v).then(ok=>{if(!ok)console.warn('Entró sin cuenta real: '+p.name);LS.set('user',{name:p.name,role:p.role});startApp();});
+  }
   /* con la base cerrada la tabla de perfiles ya no trae la contraseña: entonces la prueba es la cuenta real */
   else if(AUTH_MIGRAR&&USING_SB&&sb&&sb.auth){
     document.getElementById('loginErr').textContent='Verificando…';
@@ -14554,7 +14567,11 @@ async function startApp(){
   initSupabase();
   if(!USING_SB)seedData();
   PERFILES=await getPerfiles();
-  if(currentUser())startApp();else showLogin();
+  /* 05/12/2026: quien quedó adentro solo con la contraseña de pantalla (sin cuenta real
+     de Supabase, o con la de otra persona) vuelve a entrar. Cuando se cierre la base, sin
+     esa cuenta el CRM se le vería vacío sin avisar. */
+  if(currentUser()&&!(await authSesionDe(currentUser().name))){localStorage.removeItem('db_user');showLogin('Por seguridad, vuelve a entrar con tu contraseña.');}
+  else if(currentUser())startApp();else showLogin();
 })();
 </script>
 </body>
