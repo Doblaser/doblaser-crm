@@ -1401,6 +1401,11 @@ html.side-off .menu-btn{display:grid !important}
 .firma-exp.sal{display:none;background:var(--wine,#7b1e2b);color:#fff;border-color:var(--wine,#7b1e2b)}
 .firma-max .firma-exp{display:none}
 .firma-max .firma-exp.sal{display:block}
+/* 05/12/2026: en pantalla completa también se puede borrar, y los botones son de dedo */
+.firma-exp.bor{display:none;right:auto;left:7px}
+.firma-max .firma-exp.bor{display:block}
+.firma-max .firma-exp{font-size:14px;padding:9px 16px;top:10px}
+.firma-max .firma-exp.sal{right:10px}.firma-max .firma-exp.bor{left:10px}
 /* en pantalla completa solo quedan el lienzo y el botón de salir */
 .firma-max .firma-box{padding:0;gap:0}
 .firma-max .firma-title,.firma-max #firmaResumen,.firma-max .firma-quien,
@@ -9791,8 +9796,10 @@ function vpAbrir(o){
     </div>
   </div>`;
   c.classList.add('show');
-  if(!esImg)vpPintarDoc();
+  if(!esImg){vpPintarDoc();vpPrepararPDF();}
 }
+/* aviso bajo el título de la vista (p. ej. si la firma ya quedó en la nube) */
+function vpEstado(txt,v){if(v&&VP!==v)return;const s=document.querySelector('#vpLayer .vp-s');if(s)s.textContent=txt;}
 function vpPintarDoc(){
   const cont=document.getElementById('vpEsc');if(!cont)return;
   const f=document.createElement('iframe');
@@ -9831,8 +9838,16 @@ function vpCerrar(){
 function vpImprimir(){if(VP.html)printDoc(VP.html,VP.nombre||'Documento');}
 async function vpArchivo(){
   if(VP.tipo==='img')return {blob:VP.blob,nombre:(VP.nombre||'documento')+'.png',mime:'image/png'};
-  if(!VP._pdf)VP._pdf=await docPDF(VP.html);
+  if(!VP._pdf){const v=VP;if(!v._pdfP)v._pdfP=docPDF(v.html);v._pdf=await v._pdfP;}
   return {blob:VP._pdf,nombre:(VP.nombre||'documento')+'.pdf',mime:'application/pdf'};
+}
+/* 05/12/2026: el PDF se arma apenas se abre la vista, en el teléfono. Así
+   Compartir abre el menú en el mismo toque (iPhone solo lo deja dentro del
+   toque; si hay que esperar a armar el PDF, el permiso se vence). */
+function vpPrepararPDF(){
+  const v=VP;if(v.tipo==='img'||!v.html||v._pdfP||!navigator.canShare)return;
+  setTimeout(()=>{if(VP!==v||v._pdfP)return;
+    v._pdfP=docPDF(v.html);v._pdfP.then(b=>{v._pdf=b;}).catch(()=>{v._pdfP=null;});},700);
 }
 async function vpGuardar(){
   let a;
@@ -9842,12 +9857,23 @@ async function vpGuardar(){
 }
 async function vpCompartir(){
   let a;
-  try{toast('Preparando el archivo…');a=await vpArchivo();}catch(e){toast('No se pudo armar el archivo');return;}
+  const listo=VP.tipo==='img'||!!VP._pdf;
+  try{if(!listo)toast('Preparando el archivo…');a=await vpArchivo();}catch(e){toast('No se pudo armar el archivo');return;}
   if(!a.blob){toast('No se pudo armar el archivo');return;}
   const file=new File([a.blob],a.nombre,{type:a.mime});
   if(navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({title:VP.titulo||'Doblaser S.A.S.',files:[file]});}
-    catch(e){if(e&&e.name!=='AbortError')toast('No se pudo compartir. Descárgalo y adjúntalo.');}
+    const titulo=VP.titulo||'Doblaser S.A.S.';
+    const enviar=async()=>{
+      try{await navigator.share({title:titulo,text:titulo+' · Doblaser S.A.S.',files:[file]});cerrarCompartir();return true;}
+      catch(e){if(e&&e.name==='AbortError'){cerrarCompartir();return true;}return false;}
+    };
+    /* si el archivo ya estaba listo se abre el menú de una; si hubo que
+       esperarlo (o el teléfono no lo dejó), un segundo toque lo abre */
+    if(listo&&await enviar())return;
+    dialogoCompartir({titulo:'Archivo listo',detalle:a.nombre+' · '+Math.round(a.blob.size/1024)+' KB',
+      acciones:[{txt:'Compartir',fn:async()=>{if(!await enviar())toast('No se pudo compartir. Descárgalo y adjúntalo.');}},
+        {txt:'Descargar',ghost:true,fn:()=>{descargarBlob(a.blob,a.nombre);cerrarCompartir();toast('Descargado');}},
+        {txt:'Cerrar',ghost:true,fn:cerrarCompartir}]});
     return;
   }
   /* en el computador no existe el menú de compartir del celular: se baja el
@@ -10032,7 +10058,7 @@ function _remisionImprimir(r,fecha){
     /* en vez de mandar directo a imprimir: se abre la vista previa, donde
        est\u00e1n Compartir, Imprimir, Descargar y Salir */
     vpRemisionDoc({...r,...cambios},fecha,firma,quien);
-  });
+  },{cliente:r.cliente});
 }
 /* Resumen profesional de avance, al costado del cuadro de la remision: dos
    graficos (dona entregado/pendiente, barras del ritmo de entrega por fecha)
@@ -10288,10 +10314,14 @@ async function imprimirEntrega(id,entregaId){
   abrirFirma('Firma de recibido \u2014 '+(r.rop||'')+' \u00b7 '+(r.cliente||'')+' \u00b7 entrega '+g.n+' del '+fmtDate(g.fecha),
     resumenEntrega(r,g),(firma,quien)=>{
     const cambios=cambiosFirmaEntrega(r,g,firma,quien);
-    guardarFirmaYa(Object.assign({},r,cambios),r);
+    const guardando=guardarFirmaYa(Object.assign({},r,cambios),r);
     /* 05/12/2026: se muestra la remisión firmada; desde ahí se sale o se comparte */
     vpRemisionDoc(Object.assign({},r,cambios),g,firma,(quien&&(quien.nombre||quien.cedula))?quien:rec);
-  },{nombre:(rec&&rec.nombre)||'',cedula:(rec&&rec.cedula)||''});
+    /* bajo el título se ve si la firma ya quedó guardada */
+    const v=VP,cli=r.cliente||'';
+    vpEstado(cli+(firma?' · firmada':' · sin firma')+' · guardando…',v);
+    guardando.then(ok=>vpEstado(cli+(firma?' · firmada':' · sin firma')+(ok?' · ✓ guardada':' · ⚠ NO se guardó'),v));
+  },{nombre:(rec&&rec.nombre)||'',cedula:(rec&&rec.cedula)||'',cliente:r.cliente});
 }
 /* cuenta de cobro para ventas sin cotizaci\u00f3n (material del cliente) \u2014
    lo que necesita la contable: procesos que llev\u00f3 la orden (corte, doblez,
@@ -11934,7 +11964,7 @@ function printRemisionDeEntrega(entregaId){
        tal como queda, y desde ah\u00ed se decide si se comparte, se imprime o se
        sale sin m\u00e1s */
     vpRemisionDoc(Object.assign({},r,cambios),g,firma,(quien&&(quien.nombre||quien.cedula))?quien:rec);
-  },{nombre:(rec&&rec.nombre)||'',cedula:(rec&&rec.cedula)||''});
+  },{nombre:(rec&&rec.nombre)||'',cedula:(rec&&rec.cedula)||'',cliente:r.cliente});
 }
 function renderRopBitacora(){
   const box=document.getElementById('ropBitRows');if(!box)return;
@@ -13149,6 +13179,7 @@ function dialogoCompartir({titulo,detalle,estado,acciones}){
     document.body.appendChild(c);
     c.addEventListener('click',e=>{if(e.target===c)cerrarCompartir();});
   }
+  document.body.appendChild(c);   /* siempre encima de la vista previa */
   document.getElementById('shTit').textContent=titulo||'';
   document.getElementById('shDet').textContent=detalle||'';
   document.getElementById('shEstado').innerHTML=estado||'';
@@ -13976,12 +14007,13 @@ function abrirFirma(titulo,resumen,onListo,opts){
       <div class="firma-title" id="firmaTitulo"></div>
       <div id="firmaResumen"></div>
       <div class="firma-quien">
-        <div><label>Nombre de quien recibe</label><input id="firmaNombre" type="text" autocomplete="off" placeholder="Nombre y apellido"></div>
+        <div><label>Nombre de quien recibe</label><input id="firmaNombre" type="text" autocomplete="off" list="firmaNombres" placeholder="Nombre y apellido"><datalist id="firmaNombres"></datalist></div>
         <div><label>Cédula</label><input id="firmaCedula" type="text" inputmode="numeric" autocomplete="off" placeholder="Opcional"></div>
       </div>
       <div class="firma-canvas-wrap"><canvas id="firmaCanvas"></canvas>
         <button type="button" class="firma-exp" id="firmaExp" onclick="firmaMax()" title="Firmar a pantalla completa">⤢ Pantalla completa</button>
-        <button type="button" class="firma-exp sal" id="firmaSal" onclick="firmaMax(false)">Listo ✓</button></div>
+        <button type="button" class="firma-exp sal" id="firmaSal" onclick="firmaMax(false)">Listo ✓</button>
+        <button type="button" class="firma-exp bor" id="firmaBor" onclick="firmaLimpiar()">Borrar</button></div>
       <div class="firma-hint" id="firmaHint">El cliente firma aquí con el dedo o el lápiz de la tablet</div>
       <div class="firma-obs"><label>Observaciones (opcional)</label><textarea id="firmaObs" rows="2" placeholder="Ej: se entrega además 40 kg de lámina sobrante del corte"></textarea></div>
       <div class="firma-actions">
@@ -13998,6 +14030,13 @@ function abrirFirma(titulo,resumen,onListo,opts){
   document.getElementById('firmaResumen').innerHTML=resumenEntregaHTML(resumen);
   const n=document.getElementById('firmaNombre'),ce=document.getElementById('firmaCedula'),ob=document.getElementById('firmaObs');
   if(n)n.value=opts.nombre||'';if(ce)ce.value=opts.cedula||'';if(ob)ob.value='';
+  /* 05/12/2026: quienes ya han recibido de ese cliente salen como sugerencia;
+     al elegir uno se llena su cédula */
+  const conocidos=firmaConocidos(opts.cliente);
+  const dl=document.getElementById('firmaNombres');
+  if(dl)dl.innerHTML=conocidos.map(p=>`<option value="${esc(p.nombre)}">${p.cedula?'C.C. '+esc(p.cedula):''}</option>`).join('');
+  if(n)n.oninput=()=>{const p=conocidos.find(x=>x.nombre.toLowerCase()===n.value.trim().toLowerCase());
+    if(p&&p.cedula&&ce&&!ce.value)ce.value=p.cedula;};
   /* al guardar la firma propia del equipo no se piden nombre ni cédula:
      ya se sabe quién es, y no se está imprimiendo nada */
   const quien=document.querySelector('.firma-quien');
@@ -14032,6 +14071,20 @@ function abrirFirma(titulo,resumen,onListo,opts){
    y deja el lienzo ocupando todo. (Daniel, 30/10/2026.)
    Lo ya dibujado se conserva: se copia el lienzo, se cambia de tamaño y se
    vuelve a pintar escalado — si no, al agrandar se perdía la firma. */
+function firmaConocidos(cliente){
+  const k=String(cliente||'').trim().toLowerCase();if(!k)return[];
+  const m={};
+  const add=(nombre,cedula,ts)=>{nombre=String(nombre||'').trim();if(!nombre)return;
+    const id=nombre.toLowerCase(),p=m[id];
+    if(!p||String(ts||'')>p.ts)m[id]={nombre,cedula:String(cedula||'').trim()||(p&&p.cedula)||'',ts:String(ts||''),n:(p?p.n:0)+1};
+    else{p.n++;if(!p.cedula&&cedula)p.cedula=String(cedula).trim();}};
+  (CACHE.rop||[]).forEach(r=>{
+    if(String(r.cliente||'').trim().toLowerCase()!==k)return;
+    (Array.isArray(r.entregas)?r.entregas:[]).forEach(e=>{if(e)add(e.recibeNombre,e.recibeCedula,e.firmaTs||e.fecha);});
+    add(r.firmaClienteNombre,r.firmaClienteCedula,r.firmaClienteFecha);
+  });
+  return Object.values(m).sort((a,b)=>b.n-a.n||b.ts.localeCompare(a.ts)).slice(0,8);
+}
 function firmaMax(on){
   const c=document.getElementById('firmaLayer');if(!c)return;
   const poner=(on===undefined)?!c.classList.contains('firma-max'):!!on;
