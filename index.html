@@ -2131,6 +2131,19 @@ tr.rop-tr-color .rop-sub{color:var(--n-600);font-size:12.5px}
   .kcard-foot .ic-btn svg{width:17px;height:17px}
 }
 </style>
+<style id="despachar-9fw">
+/* 9fw: despachar y firmar desde la tarjeta */
+.kdesp-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.kdesp{flex:1 1 auto;justify-content:center;font-weight:700}
+.kfirma{font-size:11.5px;font-weight:700;color:#b91c1c;background:var(--bad-bg);border:1px solid var(--bad-line,#fecaca);border-radius:999px;padding:4px 10px;cursor:pointer}
+.kfirma:hover{filter:brightness(.97)}
+@media(max-width:760px){.kdesp{padding:11px 12px;font-size:14px}.kfirma{padding:7px 12px;font-size:12.5px}}
+/* lista del ROP en el teléfono: el color de la orden pinta la tarjeta entera, no celda por celda */
+@media(max-width:760px){
+  #content .tbl-wrap>table>tbody>tr.rop-tr-color{background:color-mix(in srgb,var(--rc) 10%,var(--card,#fff));box-shadow:inset 5px 0 0 var(--rc)}
+  #content .tbl-wrap>table>tbody>tr.rop-tr-color>td{background:transparent!important;box-shadow:none!important}
+}
+</style>
 <style id="movil-9fu">
 /* 9fu (05/12/2026): el CRM en el teléfono.
    La barra de arriba tenía 6 botones + buscador y medía ~460 px en una pantalla de 375:
@@ -2909,7 +2922,7 @@ async function saveRow(t,row){
     }
     toast('No se pudo guardar en la nube');return false;
   }
-  const list=LS.get(t,[]);const i=list.findIndex(x=>x.id===row.id);if(i>=0)list[i]=row;else list.unshift(row);LS.set(t,list);return true;
+  const list=LS.get(t,[]);const i=list.findIndex(x=>x.id===row.id);if(i>=0)list[i]=row;else list.unshift(row);LS.set(t,list);if(t==='rop')ropEntregaSinGuardar=false;return true;
 }
 /* =========================================================
    Papelera: nada se borra sin dejar copia. Antes de eliminar
@@ -6010,6 +6023,14 @@ function ropNovedadAbierta(x){
   const abiertas=bit.filter(b=>b.tipo==='novedad'&&!b.resuelta);
   return abiertas.length?abiertas[0]:null;   /* se guardan con lo más nuevo primero */
 }
+/* entregas de la orden que todavía no tienen la firma del cliente (sin bajar las firmas:
+   se mira firmaTs; las órdenes viejas firmaban la orden entera con firmaClienteFecha) */
+function ropSinFirmar(x){
+  const gs=entregasDe(x);if(!gs.length)return 0;
+  const vieja=!!x.firmaClienteFecha&&!(Array.isArray(x.entregas)?x.entregas:[]).some(e=>e&&e.firmaTs);
+  return gs.filter((g,i)=>!g.firmaTs&&!(vieja&&i===gs.length-1)).length;
+}
+function ropDespachar(id){NE_RAPIDA=true;erElegir(String(id));}
 function ropParciales(x){return (Array.isArray(x.bitacora)?x.bitacora:[]).filter(b=>b.tipo==='parcial'||b.tipo==='total').length;}
 function ropCard(x,col){
   const al=ropAlert(x),pr=ropProgress(x),stages=ropStages(x),done=ropFasesDone(x);
@@ -6029,6 +6050,9 @@ function ropCard(x,col){
     <div class="kcard-stages">${dots}<div class="kbar"><div class="pbar-f ${pr.pct>=100?'done':''}" style="width:${pr.pct}%"></div></div><span class="kprog">${pr.pct}%</span></div>
     ${(()=>{const t=x.tiempos||{};const p=TIEMPO_PROC.filter(([k])=>+t[k]>0);return p.length?`<div class="kcard-tiempos">⏱ ${p.map(([k,l])=>`${esc(l)} ${fmtMin(t[k])}`).join(' · ')}</div>`:'';})()}
     ${pzChip}
+    ${(()=>{if(!col)return '';const sf=ropSinFirmar(x),pend=pz?pz.tot-pz.ent:(ROP_DONE.includes(x.estado)&&!entregasDe(x).length?1:0);
+      const desp=['En proceso','Procesado','Entregado'].includes(x.estado)&&pend>0;
+      return (desp||sf)?`<div class="kdesp-row" onclick="event.stopPropagation()">${desp?`<button type="button" class="btn sm kdesp" onclick="ropDespachar('${x.id}')" title="Marcar lo que sale, firma del cliente y remisión en PDF">🚚 Despachar${pz?' · faltan '+pend:''}</button>`:''}${sf?`<button type="button" class="kfirma" onclick="printRemision('${x.id}')" title="Hacer firmar las remisiones pendientes">✍ ${sf} sin firmar</button>`:''}</div>`:'';})()}
     ${nov?`<div class="kcard-novedad" title="${esc(nov.texto)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>${esc(nov.texto)}</span></div>`:''}
     <div class="kcard-foot" onclick="event.stopPropagation()">
       ${(x.corteUrl||x.doblezUrl||x.planosUrl)?`<div class="kcard-files">${files}</div>`:'<span></span>'}
@@ -11697,7 +11721,7 @@ function neAbrir(completarId){
     <div class="ne-tot" id="neTotTxt"></div>
     <div class="confirm-btns">
       <button type="button" class="btn ghost" onclick="neCerrar()">Cancelar</button>
-      <button type="button" class="btn confirm-si" onclick="neGuardar()">${mCompl?'Guardar el detalle':'Registrar entrega'}</button>
+      <button type="button" class="btn confirm-si" onclick="neGuardar()">${mCompl?'Guardar el detalle':(NE_RAPIDA?'Registrar y firmar remisión':'Registrar entrega')}</button>
     </div></div>`;
   c.classList.add('show');
   neTot();
@@ -11848,9 +11872,16 @@ function neGuardar(){
   if(rapida){
     /* vino del botón del inicio: quien despacha no entró a editar la orden,
        así que se guarda sola y se cierra */
-    const n=g?g.n:'';
-    Promise.resolve(saveForm()).then(()=>toast('Entrega '+n+' registrada y guardada'))
-      .catch(()=>toast('Entrega '+n+' registrada — revisa la orden, no se pudo guardar sola'));
+    /* 9fw (05/12/2026): de una a la firma del cliente y a la remisión de ESTA entrega.
+       Antes había que volver al ROP, tocar el camión, elegir la entrega y firmar:
+       ~8 pasos para despachar. La firma se puede saltar («Seguir sin firma»). */
+    const n=g?g.n:'',ropId=String(editing.id||'');
+    Promise.resolve(saveForm()).then(async()=>{
+      const rr=(CACHE.rop||[]).find(x=>String(x.id)===ropId);
+      if(!rr||!entregasDe(rr).some(x=>x.id===id)){toast('Entrega '+n+' registrada — revisa la orden y dale Guardar antes de firmar');return;}
+      toast('Entrega '+n+' guardada · ahora la firma de quien recibe');
+      imprimirEntrega(ropId,id);
+    }).catch(()=>toast('Entrega '+n+' registrada — revisa la orden, no se pudo guardar sola'));
     return;
   }
   toast('Entrega '+(g?g.n:'')+(completando?' completada':' registrada')+' — recuerda Guardar la orden');
