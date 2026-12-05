@@ -1545,6 +1545,15 @@ html.side-off .menu-btn{display:grid !important}
 .firma-rot .firma-canvas-wrap::after{display:none}
 #firmaLayer:fullscreen{background:var(--card)}
 .firma-canvas-wrap canvas{display:block;width:100%;height:220px;touch-action:none;cursor:crosshair}
+/* 05/12/2026: teléfono acostado (pantalla baja y ancha). La pantalla completa
+   solo se armaba con ancho ≤620: acostado quedaba una cajita de 520 px con
+   barra de desplazamiento y el lienzo tomaba el alto viejo (812 px). */
+@media(max-width:620px),(max-height:520px){
+  #firmaLayer.firma-max{padding:0;align-items:stretch;justify-content:stretch;overflow:hidden}
+  #firmaLayer.firma-max .confirm-box{max-width:none;width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;display:flex;flex-direction:column;overflow:hidden}
+  #firmaLayer.firma-max .firma-canvas-wrap{flex:1;display:flex;min-height:0}
+  #firmaLayer.firma-max .firma-canvas-wrap canvas{flex:1;height:auto!important;min-height:0}
+}
 .firma-hint{font-size:11px;color:var(--ink-3);margin:8px 0 12px}
 .firma-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .firma-actions .btn{flex:0 0 auto}
@@ -10275,12 +10284,13 @@ async function imprimirEntrega(id,entregaId){
   const gs=entregasDe(r),g=gs.find(x=>x.id===entregaId);
   if(!g){toast('Entrega no encontrada');return;}
   const rec=recibeDeEntrega(r,g,gs),ya=firmaDeEntrega(r,g,gs);
-  if(ya){_compartirRemisionDoc(r,g,ya,rec);return;}
+  if(ya){vpRemisionDoc(r,g,ya,rec);return;}
   abrirFirma('Firma de recibido \u2014 '+(r.rop||'')+' \u00b7 '+(r.cliente||'')+' \u00b7 entrega '+g.n+' del '+fmtDate(g.fecha),
     resumenEntrega(r,g),(firma,quien)=>{
     const cambios=cambiosFirmaEntrega(r,g,firma,quien);
     guardarFirmaYa(Object.assign({},r,cambios),r);
-    _compartirRemisionDoc(Object.assign({},r,cambios),g,firma,(quien&&(quien.nombre||quien.cedula))?quien:rec);
+    /* 05/12/2026: se muestra la remisión firmada; desde ahí se sale o se comparte */
+    vpRemisionDoc(Object.assign({},r,cambios),g,firma,(quien&&(quien.nombre||quien.cedula))?quien:rec);
   },{nombre:(rec&&rec.nombre)||'',cedula:(rec&&rec.cedula)||''});
 }
 /* cuenta de cobro para ventas sin cotizaci\u00f3n (material del cliente) \u2014
@@ -11902,7 +11912,7 @@ function printRemisionDeEntrega(entregaId){
   if(!g){toast('Entrega no encontrada');return;}
   const rec=recibeDeEntrega(r,g,gs);
   const yaFirmada=firmaDeEntrega(r,g,gs);
-  if(yaFirmada){_compartirRemisionDoc(r,g,yaFirmada,rec);return;}
+  if(yaFirmada){vpRemisionDoc(r,g,yaFirmada,rec);return;}
   abrirFirma('Firma de recibido — '+(r.rop||'')+' · '+(r.cliente||'')+' · entrega '+g.n+' del '+fmtDate(g.fecha),
     resumenEntrega(r,g),(firma,quien)=>{
     const cambios=cambiosFirmaEntrega(r,g,firma,quien);
@@ -13978,7 +13988,7 @@ function abrirFirma(titulo,resumen,onListo,opts){
         <button type="button" class="btn ghost" onclick="firmaCancelar()">Cancelar</button>
         <button type="button" class="btn ghost" onclick="firmaLimpiar()">Limpiar</button>
         <button type="button" class="btn ghost" onclick="firmaOmitir()">Seguir sin firma</button>
-        <button type="button" class="btn" onclick="firmaConfirmar()">Confirmar y compartir</button>
+        <button type="button" class="btn" onclick="firmaConfirmar()">Confirmar firma</button>
       </div>
     </div>`;
     document.body.appendChild(c);
@@ -13997,7 +14007,7 @@ function abrirFirma(titulo,resumen,onListo,opts){
   const bOm=document.querySelector('#firmaLayer .firma-actions button[onclick="firmaOmitir()"]');
   if(bOm)bOm.style.display=opts.sinOmitir?'none':'';
   const bOk=document.querySelector('#firmaLayer .firma-actions button[onclick="firmaConfirmar()"]');
-  if(bOk)bOk.textContent=opts.textoOk||'Confirmar y compartir';
+  if(bOk)bOk.textContent=opts.textoOk||'Confirmar firma';
   FIRMA.sinQuien=!!opts.sinQuien;
   FIRMA.onListo=onListo;
   FIRMA.strokes=[];
@@ -14011,6 +14021,11 @@ function abrirFirma(titulo,resumen,onListo,opts){
     const l=document.getElementById('firmaLayer');
     if(l&&l.classList.contains('show'))firmaInitCanvas();},200);};
   addEventListener('resize',FIRMA._onResize);
+  /* al girar, se vuelve a medir varias veces: el tamaño nuevo no siempre está listo al primer aviso */
+  if(FIRMA._onGiro){removeEventListener('orientationchange',FIRMA._onGiro);if(screen.orientation)screen.orientation.removeEventListener('change',FIRMA._onGiro);}
+  FIRMA._onGiro=()=>[150,450,900].forEach(ms=>setTimeout(()=>{const l=document.getElementById('firmaLayer');if(l&&l.classList.contains('show'))firmaInitCanvas();},ms));
+  addEventListener('orientationchange',FIRMA._onGiro);
+  try{if(screen.orientation)screen.orientation.addEventListener('change',FIRMA._onGiro);}catch(e){}
 }
 /* Pantalla completa para firmar: en el celular el recuadro quedaba muy chico
    para una firma de verdad. Esconde el resumen, los campos y las observaciones
@@ -14057,10 +14072,17 @@ function firmaInitCanvas(){
   const max=!!(capa&&capa.classList.contains('firma-max'));
   /* en el teléfono y la tablet el lienzo se hace más alto: es donde de verdad
      se firma, y 220 px fijos dejaban media pantalla vacía debajo */
-  const w=wrap.clientWidth||420;
-  const h=max?Math.max(220,wrap.clientHeight||Math.round(innerHeight*0.72))
+  /* 05/12/2026: medidas del recuadro tal como está pintado ahora (getBoundingClientRect).
+     Al girar el teléfono, iPhone avisa el cambio antes de actualizar clientWidth/innerHeight:
+     se quedaba en «modo girado» con la pantalla ya horizontal, y la firma hecha a lo ancho
+     se guardaba de lado (vertical). */
+  const wr=wrap.getBoundingClientRect();
+  const w=Math.round(wr.width)||wrap.clientWidth||420;
+  const h=max?Math.max(220,Math.round(wr.height)||wrap.clientHeight||Math.round(innerHeight*0.72))
     :(innerWidth<=620?Math.round(Math.min(300,Math.max(200,innerHeight*0.32))):220);
-  const rot=max&&w<600&&h>w*1.15;
+  /* girado solo si la pantalla de verdad está vertical (alto > ancho) */
+  const vert=(screen.orientation&&screen.orientation.type)?/portrait/.test(screen.orientation.type):(matchMedia('(orientation: portrait)').matches);
+  const rot=max&&w<600&&h>w*1.15&&vert;
   if(capa)capa.classList.toggle('firma-rot',rot);
   const LW=rot?h:w,LH=rot?w:h;
   /* lo ya firmado se acomoda al tamaño nuevo: misma escala en X y en Y, centrado */
@@ -14077,7 +14099,12 @@ function firmaInitCanvas(){
   let cur=null;
   const pos=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
     return FIRMA.rot?{x:y,y:FIRMA.w-x}:{x,y};};
-  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);FIRMA.drawing=true;FIRMA.hasStroke=true;cur=[pos(e)];FIRMA.strokes.push(cur);};
+  cv.onpointerdown=e=>{
+    /* antes de cada trazo: si el recuadro ya no mide lo que se calculó (el teléfono giró
+       y el aviso llegó tarde o no llegó), se rearma primero con el tamaño real */
+    const r=wrap.getBoundingClientRect();
+    if(Math.abs(r.width-FIRMA.w)>24||(max&&Math.abs(r.height-FIRMA.h)>24)){firmaInitCanvas();return cv.onpointerdown(e);}
+    cv.setPointerCapture(e.pointerId);FIRMA.drawing=true;FIRMA.hasStroke=true;cur=[pos(e)];FIRMA.strokes.push(cur);};
   cv.onpointermove=e=>{if(!FIRMA.drawing||!cur)return;const p=pos(e),l=cur[cur.length-1];
     ctx.beginPath();ctx.moveTo(l.x,l.y);ctx.lineTo(p.x,p.y);ctx.stroke();cur.push(p);};
   const end=()=>{FIRMA.drawing=false;};
@@ -14111,6 +14138,7 @@ function cerrarFirma(){
   const c=document.getElementById('firmaLayer');
   if(c){firmaPantalla(c,false);c.classList.remove('show');c.classList.remove('firma-max');c.classList.remove('firma-rot');}
   if(FIRMA._onResize){removeEventListener('resize',FIRMA._onResize);FIRMA._onResize=null;}
+  if(FIRMA._onGiro){removeEventListener('orientationchange',FIRMA._onGiro);try{if(screen.orientation)screen.orientation.removeEventListener('change',FIRMA._onGiro);}catch(e){}FIRMA._onGiro=null;}
 }
 function firmaOmitir(){const d=firmaDatosQuien();cerrarFirma();if(FIRMA.onListo)FIRMA.onListo(null,d);}
 /* salir sin firmar y sin imprimir — antes la única salida era imprimir igual */
