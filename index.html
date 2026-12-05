@@ -670,6 +670,8 @@ tr.inv-grp td{background:var(--bg);border-top:1px solid var(--line);padding-top:
 .red-acc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
 .red-texto{white-space:pre-wrap;font-size:13px;line-height:1.45}
 .red-err{color:#e11d48;font-size:12px}
+.red-rev{display:grid;gap:3px;font-size:12px;margin:2px 0 4px}
+.red-ojo{color:#c2410c;font-size:12px}.red-ok{color:#15803d;font-size:12px}
 .red-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px 20px}
 .red-kpi{border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:10px 12px}
 .red-kpi b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -8733,8 +8735,48 @@ function redLeer(id){
   if(f&&f.value)out.programadaPara=new Date(f.value+':00-05:00').toISOString();
   return out;
 }
+/* ── Revisión del texto antes de aprobar (05/12/2026) ──
+   Reglas fijas, sin IA y sin costo: se recalcula mientras se escribe. «mal» pide
+   confirmación al aprobar; «ojo» solo avisa. Misma lista de frases que la VOZ de la función. */
+const RED_PROHIBIDAS=['revolucionari','revoluciona','game changer','de otro nivel','siguiente nivel','calidad inigualable','somos los mejores','líderes en','lideres en','soluciones integrales','no te lo pierdas','increíble','increible','innovador','desbloquea','transforma','en un mundo donde'];
+function redRevision(texto,tipo){
+  const t=String(texto||''),bajo=t.toLowerCase(),av=[];
+  if(!t.trim())return{av:[['mal','Sin texto']],ant:''};
+  const primera=(t.split('\n').map(s=>s.trim()).filter(Boolean)[0])||'';
+  if(/^[¡!]?\s*(hola|buen[oa]s|saludos)/i.test(primera))av.push(['mal','La primera línea saluda, y en el feed casi solo se ve esa línea. Empieza con lo que se hizo o con un dato.']);
+  if(/^[¿]?\s*sab[ií]as que/i.test(primera))av.push(['mal','«¿Sabías que…?» de primera línea suena a plantilla.']);
+  if(/^(en |nosotros |somos )?doblaser/i.test(primera))av.push(['ojo','La primera línea habla de la empresa; engancha más la pieza o el problema del cliente.']);
+  if(primera.length>125)av.push(['ojo','La primera línea pasa de 125 caracteres: Instagram la corta con «más».']);
+  const prohib=RED_PROHIBIDAS.filter(f=>bajo.includes(f));
+  if(prohib.length)av.push(['mal','Frases de anuncio genérico: '+prohib.join(', ')+'.']);
+  const tags=t.match(/#[\p{L}\p{N}_]+/gu)||[];
+  if(tags.length>5)av.push(['ojo',tags.length+' hashtags: deja 3 a 5, los más precisos.']);
+  if(t.length>2200)av.push(['mal',t.length+' caracteres: Instagram no deja publicar más de 2.200.']);
+  else if(tipo==='video'&&t.length>500)av.push(['ojo','Reel con '+t.length+' caracteres: déjalo en 500 o menos.']);
+  else if(t.length>900)av.push(['ojo',t.length+' caracteres: la regla es máximo 900.']);
+  if(!/\d/.test(t.replace(/#\S+/g,'')))av.push(['ojo','No hay ningún dato concreto (espesor, calibre, cantidad, medida).']);
+  if(!/cotizar|whatsapp|escr[ií]benos|mensaje/i.test(t))av.push(['ojo','No invita a cotizar: cierra con «Comenta COTIZAR y te escribimos».']);
+  if(t.includes('—'))av.push(['ojo','Tiene rayas largas (—), que delatan texto de IA: cámbialas por coma o punto.']);
+  const emo=(t.match(/\p{Extended_Pictographic}/gu)||[]).length;
+  if(emo>3)av.push(['ojo',emo+' emojis: máximo 3.']);
+  const plano=t.replace(/\s+/g,' ').trim();
+  return{av,ant:plano.slice(0,125)+(plano.length>125?'…':'')};
+}
+function redRevHTML(texto,tipo){
+  const{av,ant}=redRevision(texto,tipo);
+  return `<div class="muted">Lo que se ve antes de «más»: <i>${esc(ant)}</i></div>`+
+    (av.length?av.map(([n,m])=>`<div class="${n==='mal'?'red-err':'red-ojo'}">${n==='mal'?'✗':'!'} ${esc(m)}</div>`).join(''):'<div class="red-ok">✓ Sin avisos</div>');
+}
+function redRevPintar(id){
+  const t=document.getElementById('redT_'+id),d=document.getElementById('redRev_'+id);if(!t||!d)return;
+  const p=(CACHE.redes||[]).find(x=>String(x.id)===String(id));
+  d.innerHTML=redRevHTML(t.value,p&&p.tipo);
+}
 async function redAprobar(id){
   const c=redLeer(id);if(!c.texto||!c.texto.trim()){toast('La publicación no tiene texto');return}
+  const p=(CACHE.redes||[]).find(x=>String(x.id)===String(id));
+  const graves=redRevision(c.texto,p&&p.tipo).av.filter(a=>a[0]==='mal');
+  if(graves.length&&!confirm('La revisión encontró:\n\n'+graves.map(a=>'• '+a[1]).join('\n')+'\n\n¿Aprobar igual?'))return;
   await redGuardar(id,{...c,estado:'Aprobada'},'Aprobada: sale sola '+redFechaTxt(c.programadaPara));
 }
 async function redReescribir(id){
@@ -8767,7 +8809,8 @@ function redCard(p){
       <div class="red-cab"><span class="pill ${RED_CLASE[p.estado]||'st-sin'}"><span class="d"></span>${esc(p.estado)}</span>
         <span class="muted">${p.origen==='ia'?'Imagen IA':'Foto real'} · ${esc(p.createdBy||'')}</span><div class="spacer"></div>
         <button class="ic-btn del" title="Eliminar" onclick="redBorrar('${p.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button></div>
-      ${ed?`<textarea id="redT_${p.id}" rows="8">${esc(p.texto||'')}</textarea>
+      ${ed?`<textarea id="redT_${p.id}" rows="8" oninput="redRevPintar('${p.id}')">${esc(p.texto||'')}</textarea>
+        <div class="red-rev" id="redRev_${p.id}">${redRevHTML(p.texto,p.tipo)}</div>
         <div class="red-acc"><label>Sale el <input type="datetime-local" id="redF_${p.id}" value="${redFechaLocal(p.programadaPara)}"></label>
           <div class="spacer"></div>
           <button class="btn ghost sm" onclick="redReescribir('${p.id}')">Reescribir con IA</button>
@@ -8856,6 +8899,50 @@ async function redPiloto(){
   }catch(e){toast('Error: '+(e.message||e));}
   bt.disabled=false;redMsg('');render();updateCounts();
 }
+/* ── Guion de grabación del mes (05/12/2026) ──
+   Lo que más funciona en redes de empresas industriales son videos reales del taller.
+   La función arma la lista de tomas (agrupadas por máquina para grabar en una mañana)
+   y aquí se vuelve una hoja imprimible con casillas «grabada / subida». */
+function redGuionHTML(tomas,tema){
+  const grupos={};tomas.forEach((t,i)=>{const k=t.maquina||'Otras';(grupos[k]=grupos[k]||[]).push({...t,i:i+1});});
+  const mes=new Date().toLocaleDateString('es-CO',{month:'long',year:'numeric'});
+  const e=s=>esc(s||'').replace(/\(dato de la planta\)/g,'<mark>(dato de la planta)</mark>');
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:28px 32px;color:#111;font-size:12.5px;line-height:1.4}
+    h1{font-size:20px;margin:0}.sub{color:#555;margin:3px 0 12px}
+    ul{margin:0 0 6px 18px;padding:0;color:#333}
+    h2{font-size:14.5px;border-bottom:2px solid #f97316;padding-bottom:3px;margin:18px 0 8px}
+    .t{border:1px solid #d4d4d4;border-radius:6px;padding:9px 11px;margin-bottom:9px;page-break-inside:avoid}
+    .n{background:#111;color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px}
+    .k{color:#555;font-weight:bold}.pant{font-weight:bold;background:#fff7ed;padding:1px 6px}
+    .chk{margin-top:5px;color:#555}mark{background:#fde68a}</style></head><body>
+    <h1>Guion de grabación · ${esc(mes)}</h1>
+    <div class="sub">Doblaser · ${tomas.length} tomas para una mañana con el celular, en orden de máquina${tema?' · enfoque: '+esc(tema):''}</div>
+    <ul><li>Celular vertical, lente limpio, exposición fija (tocar y sostener sobre la pieza).</li>
+      <li>Desde el primer segundo ya pasa algo. Nada de saludos ni logos quietos.</li>
+      <li>Sin clientes, marcas ni planos con nombre a la vista. Donde dice <mark>(dato de la planta)</mark>, anotar el dato real.</li>
+      <li>Cada video se sube en Redes → «Subir y escribir textos», con una nota: material, espesor y proceso.</li></ul>
+    ${Object.entries(grupos).map(([m,ts])=>`<h2>${esc(m)}</h2>`+ts.map(t=>`<div class="t">
+      <div><span class="n">${t.i}</span><b>${e(t.titulo)}</b> <span style="color:#777">· ${e(t.pilar)} · ${e(t.duracion)}</span></div>
+      <div><span class="k">Toma:</span> ${e(t.toma)}</div>
+      <div><span class="k">Segundos 0 a 2:</span> ${e(t.gancho)}</div>
+      <div><span class="k">Texto en pantalla:</span> <span class="pant">${e(t.texto_pantalla)}</span></div>
+      <div><span class="k">Hacia el segundo 15:</span> ${e(t.seg15)}</div>
+      <div><span class="k">Ojo:</span> ${e(t.consejo)}</div>
+      <div class="chk">☐ grabada &nbsp;&nbsp; ☐ subida al CRM</div></div>`).join('')).join('')}
+    </body></html>`;
+}
+async function redGuion(){
+  const n=+document.getElementById('redGuiN').value||8,tema=(document.getElementById('redPilTema').value||'').trim();
+  const bt=document.getElementById('redBtnGui');bt.disabled=true;
+  redMsg('La IA está armando el guion de '+n+' tomas (tarda cerca de un minuto)…');
+  try{
+    const{tomas}=await redesFn({accion:'guion',n,tema});
+    if(!tomas||!tomas.length)throw new Error('La IA no devolvió tomas');
+    vpAbrir({tipo:'doc',html:redGuionHTML(tomas,tema),titulo:'Guion de grabación',sub:tomas.length+' tomas reales para grabar en el taller'});
+  }catch(e){toast('Error: '+(e.message||e));}
+  bt.disabled=false;redMsg('');
+}
 function renderRedes(){
   if(!REDES_EST){REDES_EST={cargando:true};redesEstado();}
   const E=REDES_EST,ok=(b,si,no)=>`<span class="pill ${b?'st-proc':'st-lost'}"><span class="d"></span>${b?si:no}</span>`;
@@ -8876,6 +8963,9 @@ function renderRedes(){
         <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="redPilN" style="width:auto"><option>3</option><option>6</option></select>
         <input id="redPilTema" style="flex:1;min-width:200px" placeholder="Enfoque opcional: ej. puertas cortafuego, temporada navideña…">
         <button class="btn" id="redBtnPil" onclick="redPiloto()" ${E.imagenesIA?'':'disabled title="Falta activar la IA de imágenes"'}>Llenar la semana con IA</button></div></div>
+      <div style="grid-column:1/-1"><label class="muted">Lo que más funciona son videos reales del taller. La IA arma la lista de tomas para grabar en una mañana con el celular (usa el mismo enfoque de arriba)</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="redGuiN" style="width:auto"><option>6</option><option selected>8</option><option>12</option></select>
+        <button class="btn" id="redBtnGui" onclick="redGuion()" ${E.textoIA?'':'disabled title="Falta la IA de textos"'}>Guion de grabación del mes</button></div></div>
     </div><div id="redMsg" class="muted" style="padding:0 20px 14px"></div></div>
     <div class="panel"><div style="padding:12px 20px">Próximas en salir: ${cola.length?cola.slice(0,5).map(p=>`<b>${redFechaTxt(p.programadaPara)}</b>`).join(' · '):'<span class="muted">nada aprobado todavía — aprueba borradores para llenar la semana (lun, mié y vie a las 12:00)</span>'}</div></div>`;
   const chips=`<div class="toolbar"><div class="seg">${['Todas',...RED_ESTADOS].map(e=>{const n=todos.filter(p=>p.estado===e).length;return `<button class="${e===redFiltro?'on':''}" onclick="redFiltro='${e}';render()">${e}${e!=='Todas'&&n?` (${n})`:''}</button>`}).join('')}</div></div>`;
