@@ -2259,6 +2259,55 @@ html.sin-sortable .kmover{display:inline-block}
   .ne-box .confirm-btns{position:sticky;bottom:-12px;background:var(--card,#fff);padding:10px 0 12px;margin-bottom:-12px;z-index:2}
 }
 </style>
+<style id="sin-ocultos-9ge">
+/* 9ge (07/12/2026): «no pueden quedar botones ocultos». En Android los botones de
+   Firmar / Registrar quedaban debajo de la barra del sistema o por fuera de la pantalla:
+   · los cuadros de firma y entrega tenían overflow:hidden: si el contenido no cabía,
+     los botones de abajo quedaban cortados sin forma de desplazarse
+   · la capa centraba el cuadro: si era más alto que la pantalla, se cortaba arriba y abajo
+   · no se dejaba el espacio de la barra de navegación de Android (abajo en vertical,
+     a un lado con el teléfono acostado) */
+.confirm-layer{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  align-items:safe center;
+  padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom));
+  padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.confirm-box{max-height:none;margin:auto 0}
+.ne-box,.firma-box{max-height:none}
+@media(max-width:620px){
+  /* con align-items:stretch el cuadro medía justo la pantalla y lo de abajo se salía */
+  #remiLayer,#neLayer,#firmaLayer{padding:0!important;align-items:flex-start!important}
+  #firmaLayer.firma-max{align-items:stretch!important}
+  #remiLayer .confirm-box,#neLayer .confirm-box,#firmaLayer:not(.firma-max) .confirm-box{
+    height:auto!important;min-height:100dvh;margin:0}
+  /* se desplaza el cuadro entero; los botones quedan siempre alcanzables */
+  .ne-box,#firmaLayer:not(.firma-max) .firma-box{overflow:visible!important;display:block!important;max-height:none!important;
+    padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;
+    padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important}
+  .ne-list{max-height:45dvh}
+  #firmaLayer:not(.firma-max) .firma-canvas-wrap{flex:0 0 auto;height:min(300px,40dvh)}
+}
+/* teléfono acostado: poca altura, la barra de Android va a un lado */
+@media(max-height:520px){
+  #neLayer,#firmaLayer:not(.firma-max),#remiLayer{padding:0!important;align-items:flex-start}
+  #neLayer .confirm-box,#firmaLayer:not(.firma-max) .confirm-box{max-width:none;width:100%;border-radius:0;margin:0;
+    padding-bottom:calc(14px + env(safe-area-inset-bottom));
+    padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .ne-list{max-height:none}
+}
+/* firma en pantalla completa: los botones flotantes no van debajo de la barra del sistema */
+/* Atlas flotaba encima de Cancelar en la firma y la entrega */
+body:has(#firmaLayer.show) #atlasBtn,body:has(#neLayer.show) #atlasBtn,body:has(#remiLayer.show) #atlasBtn{display:none!important}
+#firmaLayer.firma-max .firma-box{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important}
+#firmaLayer.firma-max .firma-exp{top:calc(10px + env(safe-area-inset-top))}
+#firmaLayer.firma-max .firma-exp.sal{right:calc(10px + env(safe-area-inset-right))}
+#firmaLayer.firma-max .firma-exp.bor{left:calc(10px + env(safe-area-inset-left))}
+#firmaLayer.firma-max .firma-exp.des{left:calc(108px + env(safe-area-inset-left))}
+/* vista de la remisión firmada: Compartir / Imprimir / Salir siempre a la vista */
+.vp-box{max-height:calc(100dvh - 16px)}
+.vp-acc{flex-wrap:wrap;padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.remi-box{max-height:calc(100dvh - 16px)}
+</style>
 <style id="tactil-9ga">
 /* 9ga (05/12/2026): teléfono y tablet menos toscos.
    · tarjetas de lista sin renglones vacíos («VALOR —», «ENTREGA —», «AVANCE 0%»)
