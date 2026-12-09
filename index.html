@@ -6251,7 +6251,7 @@ function ropCard(x,col){
     ${x.subtitulo?`<div class="rop-sub-top">${esc(x.subtitulo)}</div>`:''}
     <div class="kcard-top"><span class="code">${esc(x.rop)}</span>${al?`<span class="due ${al.level}">${al.label}</span>`:''}</div>
     <div class="kcard-cli">${esc(x.cliente)}</div>
-    <div class="kcard-meta">${cotLinkCell(x)}${x.entrega?`<span class="muted"> · ${fmtDate(x.entrega)}</span>`:''}</div>
+    <div class="kcard-meta">${cotLinkCell(x)}${(x.aprobacion||'').trim()?`<span class="kcard-oc" title="Orden de compra"> · ${/^\s*oc\b/i.test(x.aprobacion)?'':'OC '}${esc(x.aprobacion.trim())}</span>`:''}${x.entrega?`<span class="muted"> · ${fmtDate(x.entrega)}</span>`:''}</div>
     ${(()=>{const v=ropValor(x);return v?`<div class="kcard-valor" title="Valor con IVA — ${{venta:'tomado de la venta',cot:'tomado de la cotización',orden:'sumado de los precios de las piezas'}[v.fuente]}">${COP(v.total)}</div>`:'';})()}
     <div class="kcard-stages">${dots}<div class="kbar"><div class="pbar-f ${pr.pct>=100?'done':''}" style="width:${pr.pct}%"></div></div><span class="kprog">${pr.pct}%</span></div>
     ${(()=>{const t=x.tiempos||{};const p=TIEMPO_PROC.filter(([k])=>+t[k]>0);return p.length?`<div class="kcard-tiempos">⏱ ${p.map(([k,l])=>`${esc(l)} ${fmtMin(t[k])}`).join(' · ')}</div>`:'';})()}
