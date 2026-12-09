@@ -10584,6 +10584,8 @@ function facturaHTML(v){
   <div class="note">Documento interno para trazabilidad de cobro \u2014 no constituye factura electr\u00f3nica DIAN.</div>
 </body></html>`;
 }
+/* OC de la orden para remisiones: la aprobación si no es el mismo número de la cotización; si no, la OC de la venta */
+function remOC(r,c){const a=(r.aprobacion||'').trim();if(a&&!(c&&c.numero===a))return a;let v=null;try{v=(CACHE.ventas||[]).find(v=>String(v.ropId)===String(r.id))}catch(e){}return ((v&&v.ordenCompra)||'').trim()&&(v.ordenCompra.trim()!==(c&&c.numero))?v.ordenCompra.trim():'';}
 function remisionHTML(r,fechaFiltro,firmaDataUrl,recibe){
   const c=ropCotOf(r);
   /* la firma de quien entrega sale del perfil, guardada una sola vez */
@@ -10698,7 +10700,7 @@ function remisionHTML(r,fechaFiltro,firmaDataUrl,recibe){
     <div class="doc"><div class="lbl">${tituloDoc}</div><div class="num">${esc(r.rop)}</div>
       ${subtituloFecha}
       <div class="row"><span>Fecha de entrega:</span> <b>${fmtDate(_fFiltro||r.entrega||today())}</b></div>
-      ${(c&&c.numero)||r.aprobacion?`<div class="row"><span>Cotizaci\u00f3n / OC:</span> <b>${esc((c&&c.numero)||r.aprobacion)}</b></div>`:''}
+      ${(c&&c.numero)?`<div class="row"><span>Cotizaci\u00f3n:</span> <b>${esc(c.numero)}</b></div>`:''}${remOC(r,c)?`<div class="row"><span>Orden de compra:</span> <b>${esc(remOC(r,c))}</b></div>`:''}
       <div class="row"><span>Asesor:</span> <b>${esc(r.asesor)||'—'}</b></div></div>
   </div>
   <div class="cli">
@@ -10833,7 +10835,7 @@ function remisionAcumHTML(r){
     <div class="doc"><div class="lbl">REMISIÓN ACUMULADA</div><div class="num">${esc(r.rop)}</div>
       <div class="row"><span>Entregas realizadas:</span> <b>${gs.length}</b></div>
       <div class="row"><span>Estado a:</span> <b>${fmtDate(today())}</b></div>
-      ${(c&&c.numero)||r.aprobacion?`<div class="row"><span>Cotización / OC:</span> <b>${esc((c&&c.numero)||r.aprobacion)}</b></div>`:''}
+      ${(c&&c.numero)?`<div class="row"><span>Cotización:</span> <b>${esc(c.numero)}</b></div>`:''}${remOC(r,c)?`<div class="row"><span>Orden de compra:</span> <b>${esc(remOC(r,c))}</b></div>`:''}
       <div class="row"><span>Asesor:</span> <b>${esc(r.asesor)||'—'}</b></div></div>
   </div>
   <div class="cli">
