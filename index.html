@@ -2052,6 +2052,23 @@ tr.rop-tr-color .rop-sub{color:var(--n-600);font-size:12.5px}
 .empty svg{width:36px;height:36px;opacity:1;color:var(--n-300);margin-bottom:12px}
 
 /* ---- ETAPA 4: fondos de estado como variables (los colores fijos del estilo principal ya apuntan aquí) ---- */
+/* seguimiento de clientes */
+.seg-mal{background:var(--bad-bg);color:#b42318}.seg-mal .d{background:#b42318}.seg-rojo{color:#b42318!important}
+.seg-sub{font-size:12px;margin-top:2px;max-width:420px;white-space:normal}.seg-n{opacity:.6;font-variant-numeric:tabular-nums}.seg-urg{background:var(--bad-bg);color:#b42318}
+.seg-fila{cursor:pointer}.seg-tab td{vertical-align:top}.seg-det>td{background:var(--n-25);padding:16px!important;white-space:normal}.seg-det:hover>td{background:var(--n-25)!important}
+.seg-cab{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.seg-h{font-size:14px;font-weight:600;margin:18px 0 8px}.seg-vacio,.seg-nota{padding:8px 0;font-size:12.5px}.panel>.seg-nota{padding:0 18px 16px}
+.seg-int{background:var(--n-0);border:1px solid var(--n-200);border-radius:8px}
+.seg-prog{background:var(--n-0);border:1px solid var(--n-200);border-radius:8px;padding:14px;margin-bottom:10px}.seg-prog-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.seg-lams{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0}.seg-lams figure{margin:0;border:1px solid var(--n-200);border-radius:8px;background:#fff;overflow:hidden;cursor:zoom-in}
+.seg-lams img{display:block;width:100%;height:150px;object-fit:contain;background:#fff;padding:6px}.seg-lams figcaption{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:space-between;padding:8px 10px;border-top:1px solid var(--n-100);font-size:12px}.seg-lams em{font-style:normal;color:#b42318;width:100%}.seg-pg{display:flex;gap:4px;width:100%}
+.seg-sinimg{height:150px;display:grid;place-items:center;color:var(--n-500);font-size:12.5px;cursor:default}
+.seg-pzs{display:flex;flex-wrap:wrap;gap:6px}.seg-pzs span{background:var(--n-50);border-radius:6px;padding:3px 8px;font-size:12px}.seg-pzs .mal{background:var(--bad-bg);color:#b42318}
+.seg-al{margin-top:8px;padding:8px 10px;border-radius:6px;background:var(--warn-bg);color:#6b4600;font-size:12.5px}
+.seg-bars{padding:6px 18px 14px;display:grid;gap:8px}.seg-bars>div{display:grid;grid-template-columns:130px 1fr 170px;gap:12px;align-items:center;font-size:13px}.seg-bars i{position:relative;height:14px;background:var(--n-50);border-radius:4px;overflow:hidden}.seg-bars u,.seg-bars s{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--wine-200)}.seg-bars s{background:var(--wine-600)}.seg-bars b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.seg-fotos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.seg-fotos span{position:relative}.seg-fotos img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--n-200)}.seg-fotos button{position:absolute;top:2px;right:2px;background:#fff}
+.seg-pzrow{display:grid!important;grid-template-columns:1fr 120px!important;gap:8px;margin-bottom:6px}
+@media(max-width:700px){.seg-bars>div{grid-template-columns:80px 1fr}.seg-bars b{grid-column:1/-1;text-align:left}.seg-lams{grid-template-columns:1fr}}
+.seg-imp{font-size:12.5px;padding:4px 2px 20px}.seg-imp label{text-decoration:underline;cursor:pointer}.seg-imp input{position:absolute;opacity:0;width:1px;height:1px}
 :root{--ok-bg:#ecf7ef;--ok-line:#bfe3c9;--warn-bg:#fdf6e3;--warn-line:#f1dc9e;--bad-bg:#fdeeee;--bad-line:#f3c2c2;--info-bg:#eef4fd}
 /* ---- ETAPA 4: MODO OSCURO (data-theme="dark" en <html>; se elige con el botón de la luna) ---- */
 :root[data-theme="dark"]{
@@ -2410,6 +2427,7 @@ body:has(#firmaLayer.show) #atlasBtn,body:has(#neLayer.show) #atlasBtn,body:has(
       <a data-view="precios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Lista de precios</a>
       <a data-view="papelera" data-vista-propia="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>Papelera <span class="count" id="c-papelera">0</span></a>
       <a data-view="sugerencias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Sugerencias <span class="count" id="c-sugerencias">0</span></a>
+      <a data-view="seguimiento" data-vista-propia="1" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M8 12l3 3 5-6"/></svg>Seguimiento de clientes</a>
       <a data-view="piezascli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Piezas por cliente <span class="count" id="c-piezascli">0</span></a>
       <a data-view="facturacion" id="navFact" data-vista-propia="1" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Facturación</a>
       <a data-view="taller" id="navTaller" data-vista-propia="1" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Taller</a>
@@ -2483,7 +2501,7 @@ const ASESOR_OPC=['Daniel','Susana','Esteban','Sin asignar'];
 function asesorActual(){const u=(typeof currentUser==='function')?currentUser():null;return (u&&ASESOR_OPC.includes(u.name))?u.name:'Sin asignar';}
 const ALL_VIEWS=['resumen','ventas','rop','ropHistorial','inventario','cotizaciones','leads','estadisticas','precios','papelera','sugerencias','piezascli'];
 const DEV_VIEW='taller';
-const VIEW_LBL={redes:'Redes sociales',taller:'Taller',facturacion:'Facturación',resumen:'Resumen',ventas:'Ventas',rop:'ROP',ropHistorial:'Historial de órdenes',inventario:'Inventario',cotizaciones:'Cotizaciones',leads:'Clientes / Leads',estadisticas:'Estadísticas',precios:'Lista de precios',papelera:'Papelera',sugerencias:'Sugerencias',piezascli:'Piezas por cliente'};
+const VIEW_LBL={seguimiento:'Seguimiento de clientes',redes:'Redes sociales',taller:'Taller',facturacion:'Facturación',resumen:'Resumen',ventas:'Ventas',rop:'ROP',ropHistorial:'Historial de órdenes',inventario:'Inventario',cotizaciones:'Cotizaciones',leads:'Clientes / Leads',estadisticas:'Estadísticas',precios:'Lista de precios',papelera:'Papelera',sugerencias:'Sugerencias',piezascli:'Piezas por cliente'};
 const PERFILES_DEF=[
   {name:'Susana',role:'Gerente',views:ALL_VIEWS.slice()},
   {name:'Esteban',role:'Director operativo',views:['rop','inventario','cotizaciones','precios']},
@@ -3249,6 +3267,7 @@ const META={
   precios:{title:'Lista de precios',sub:'Tarifas de servicio y materia prima',add:false,search:false},
   papelera:{title:'Papelera',sub:'Todo lo que se elimina queda aquí · se puede restaurar',add:false,search:true},
   sugerencias:{title:'Sugerencias',sub:'Ideas y mejoras que deja el equipo · las tratamos aquí',add:false,search:true},
+  seguimiento:{title:'Seguimiento de clientes',sub:'Defender: órdenes, material, devoluciones, transportes y planos',search:true},
   piezascli:{title:'Piezas por cliente',sub:'Historial de piezas que ha comprado cada cliente, con el costo de cada compra',add:'Nueva pieza',search:true},
 };
 function updateCounts(){
@@ -3317,6 +3336,7 @@ function setView(v){
     };
     (window.requestIdleCallback||(f=>setTimeout(f,1500)))(pre);
   }
+  if(v==='seguimiento')segRefrescar();
   if(v==='precios'){cargarHistorialPrecios().then(()=>{if(VIEW==='precios')render();});}
 }
 let HIST_PRECIOS=[];
@@ -3415,11 +3435,12 @@ function etiquetarTablas(raiz){
 function render(){
   if(window._charts){window._charts.forEach(c=>{try{c.destroy()}catch(e){}});window._charts=[];}
   const c=document.getElementById('content');
-  const VISTAS={resumen:renderResumen,ventas:renderVentas,rop:renderRop,ropHistorial:renderRopHistorial,leads:renderLeads,cotizaciones:renderCot,precios:renderPrecios,estadisticas:renderStats,inventario:renderInventario,papelera:renderPapelera,sugerencias:renderSugerencias,piezascli:renderPiezasCli,taller:renderDev,facturacion:renderFacturacion,redes:renderRedes};
+  const VISTAS={resumen:renderResumen,ventas:renderVentas,rop:renderRop,ropHistorial:renderRopHistorial,leads:renderLeads,cotizaciones:renderCot,precios:renderPrecios,estadisticas:renderStats,inventario:renderInventario,papelera:renderPapelera,sugerencias:renderSugerencias,piezascli:renderPiezasCli,taller:renderDev,facturacion:renderFacturacion,redes:renderRedes,seguimiento:renderSeguimiento};
   if(VISTAS[VIEW])c.innerHTML=VISTAS[VIEW]();
   try{atlasBoton();}catch(e){}
   etiquetarTablas(c);
   if(VIEW==='leads')setTimeout(leadsMapaPintar,0);
+  if(VIEW==='seguimiento')setTimeout(segPintarImgs,0);
   if(VIEW==='estadisticas')drawStats();
 }
 
@@ -6699,6 +6720,265 @@ function pzcTotales(r){
   const c=Array.isArray(r.compras)?r.compras:[];
   return {veces:c.length,unidades:c.reduce((a,x)=>a+(+x.cantidad||0),0)};
 }
+/* =========================================================
+   SEGUIMIENTO DE CLIENTES (24/12/2026) — por ahora solo Daniel
+   Órdenes que llegan por correo, material programado, devoluciones,
+   transportes y cambios de planos. Tablas cli_* y bucket privado 'clientes'.
+   El candado de la pantalla está en canView; el de los datos, en la base
+   (es_seguimiento()).
+========================================================= */
+const SEG_T={ord:'cli_ordenes',prog:'cli_programas',act:'cli_actualizaciones',dev:'cli_devoluciones',tra:'cli_transportes'};
+const SEG_CLIENTES={DEFENDER:/defender|partes y accesorios|maquilas y servicios/};
+let SEG={listo:false,error:'',ord:[],prog:[],act:[],dev:[],tra:[]};
+let segCli='DEFENDER',segTab='ordenes',segFil='Todas',segAbierta=null;
+const SEG_EST=['Reportada','Recibida en planta','En reproceso','Lista para llevar','Repuesta','Nota crédito','Rechazada'];
+const SEG_CERR=['Repuesta','Nota crédito','Rechazada'];
+const SEG_MOT=['Por definir','Doblez','Corte','Medida','Espesor o material','Plano desactualizado','Marcación','Acabado','Faltante','Otro'];
+const SEG_SENT=['Llevar producción','Recoger devolución','Llevar reposición','Traer material','Otro'];
+async function segCargar(){
+  if(!USING_SB||!sb)return;
+  try{
+    const ks=Object.keys(SEG_T);
+    const rs=await Promise.all(ks.map(k=>sb.from(SEG_T[k]).select('*').order('fecha',{ascending:false}).limit(1000)));
+    const mal=rs.find(r=>r.error);if(mal)throw mal.error;
+    ks.forEach((k,i)=>SEG[k]=rs[i].data||[]);SEG.error='';SEG.listo=true;
+  }catch(e){SEG.error=e&&(e.code==='PGRST205'||e.code==='42P01')?'falta crear las tablas en Supabase (migracion_seguimiento_clientes.sql)':(e&&e.message)||'sin conexión';}
+}
+const segDia=iso=>{if(!iso)return '';const s=String(iso);return s.length<=10?s:new Date(s).toLocaleDateString('en-CA',{timeZone:'America/Bogota'});};
+const segDias=(a,b)=>(!a||!b)?null:Math.round((new Date(segDia(b)+'T00:00:00')-new Date(segDia(a)+'T00:00:00'))/864e5);
+const segNum=n=>(+n||0).toLocaleString('es-CO',{maximumFractionDigits:0});
+const segPill=(t,c)=>`<span class="pill ${c}"><span class="d"></span>${esc(t)}</span>`;
+function segOcs(x){
+  const s=((x.aprobacion||'')+' '+(x.subtitulo||'')).replace(/[_/]/g,' ');
+  const o=new Set((s.match(/(?<!\d)\d{3}(?!\d)/g)||[]).map(Number));
+  (s.match(/OC\D{0,3}\d{1,3}(?!\d)/gi)||[]).forEach(t=>o.add(+t.replace(/\D/g,'')));
+  return [...o].filter(n=>n>0);
+}
+const segRops=()=>(CACHE.rop||[]).filter(r=>SEG_CLIENTES[segCli].test(normTxt(r.cliente)));
+const segDe=k=>SEG[k].filter(r=>r.cliente===segCli);
+const segAbiertaDev=d=>d.confirmada!==false&&!SEG_CERR.includes(d.estado);
+/* Estado REAL de cada orden: lo entregado menos lo que está devuelto sin reponer */
+function segOrdenes(){
+  const rops=segRops().map(r=>({r,ocs:segOcs(r)})),dev=segDe('dev'),prog=segDe('prog').filter(p=>!p.duplicado_de);
+  const base=segDe('ord').slice();
+  const con=new Set(base.map(o=>o.oc));
+  rops.forEach(({r,ocs})=>ocs.forEach(n=>{if(!con.has(n)){con.add(n);base.push({id:'rop-'+n,oc:n,fecha:null,cliente:segCli,sinCorreo:true});}}));
+  return base.map(o=>{
+    const mios=rops.filter(x=>x.ocs.includes(o.oc)).map(x=>x.r);
+    const compartida=rops.some(x=>x.ocs.includes(o.oc)&&x.ocs.length>1);
+    let tot=0,ent=0;mios.forEach(r=>{const s=ropPiezasResumen(r);if(s){tot+=s.tot;ent+=s.ent;}});
+    const fe=mios.flatMap(r=>(Array.isArray(r.entregas)?r.entregas:[]).map(e=>e.fecha).concat((Array.isArray(r.bitacora)?r.bitacora:[]).filter(b=>b.tipo==='parcial'||b.tipo==='total').map(b=>b.fecha))).filter(Boolean).sort();
+    const aten=mios.map(r=>segDia(r.ingreso||r.createdAt||r.created_at)).filter(Boolean).sort()[0]||'';
+    const prom=mios.map(r=>r.entrega).filter(Boolean).sort().pop()||'';
+    const dv=dev.filter(d=>d.oc===o.oc&&d.confirmada!==false),ab=dv.filter(segAbiertaDev).reduce((a,d)=>a+(+d.cantidad||0),0);
+    const entregada=mios.length>0&&mios.every(r=>r.estado==='Entregado');
+    const completa=mios.length>0&&(tot?ent>=tot:entregada);
+    const pr=prog.filter(p=>(p.ocs||[]).includes(o.oc));
+    const est=!mios.length?(pr.length?'Programada, sin ROP':'Sin ROP'):ab?'Con devolución':completa?'Completa':(ent||entregada)?'Parcial':'En proceso';
+    const tarde=!completa&&prom&&prom<today();
+    return {...o,mios,compartida,tot,ent,ab,dev:dv.reduce((a,d)=>a+(+d.cantidad||0),0),aten,prom,ult:fe.pop()||'',est,tarde,prog:pr};
+  }).sort((a,b)=>(b.oc||0)-(a.oc||0));
+}
+const SEG_CLS={'Completa':'st-proc','Con devolución':'seg-mal','Parcial':'st-proceso','En proceso':'st-prog','Sin ROP':'st-sin','Programada, sin ROP':'st-sin'};
+function segKpi(l,v,m,mal){return `<div class="kpi"><div class="k-lbl">${l}</div><div class="k-val tnum${mal?' seg-rojo':''}">${v}</div><div class="k-meta">${m}</div></div>`;}
+function renderSeguimiento(){
+  if(!SEG.listo)return SEG.error
+    ?`<div class="panel"><div class="empty"><div>No se pudo abrir el seguimiento: ${esc(SEG.error)}</div><button class="btn ghost sm" style="margin-top:10px" onclick="segRefrescar()">Reintentar</button></div></div>`
+    :'<div class="panel"><div class="empty"><div>Cargando el seguimiento…</div></div></div>';
+  const O=segOrdenes(),dev=segDe('dev'),ab=dev.filter(segAbiertaDev),porConf=dev.filter(d=>d.confirmada===false).length;
+  const lim=addDays(today(),-90),R=O.filter(o=>o.fecha&&segDia(o.fecha)>=lim);
+  const at=R.filter(o=>o.aten).map(o=>Math.max(0,segDias(o.fecha,o.aten))),prom=at.length?at.reduce((a,b)=>a+b,0)/at.length:null;
+  const el=R.filter(o=>o.est==='Completa'&&o.ult).map(o=>Math.max(0,segDias(o.fecha,o.ult))),pe=el.length?el.reduce((a,b)=>a+b,0)/el.length:null;
+  const abiertas=O.filter(o=>o.mios.length&&o.est!=='Completa'),ent=O.reduce((a,o)=>a+(o.compartida?0:o.ent),0);
+  const mes=today().slice(0,7),tr=segDe('tra'),gasto=tr.filter(t=>(t.fecha||'').startsWith(mes)).reduce((a,t)=>a+(+t.costo||0),0);
+  const T=[['ordenes','Órdenes',O.length],['devoluciones','Devoluciones',dev.length],['transportes','Transportes',tr.length],['material','Material',segDe('prog').length],['planos','Planos',segDe('act').length]];
+  const cuerpo={ordenes:segVOrdenes,devoluciones:segVDev,transportes:segVTra,material:segVMat,planos:segVAct}[segTab](O);
+  return `<div class="kpis">
+    ${segKpi('Órdenes abiertas',abiertas.length,`${abiertas.filter(o=>o.tarde).length} pasadas de la fecha prometida`,abiertas.some(o=>o.tarde))}
+    ${segKpi('De la llegada al ROP',prom==null?'—':prom.toFixed(1).replace('.',',')+' días',pe==null?'Sin entregas completas':`${pe.toFixed(1).replace('.',',')} días hasta la última entrega · 90 días`)}
+    ${segKpi('Piezas devueltas sin reponer',segNum(ab.reduce((a,d)=>a+(+d.cantidad||0),0)),porConf?`${porConf} registros por confirmar`:`${ab.length} devoluciones abiertas`,ab.length>0)}
+    ${segKpi('Transporte del mes',COP(gasto),`${tr.filter(t=>(t.fecha||'').startsWith(mes)).length} viajes · ${segNum(ent)} piezas entregadas en total`)}
+  </div>
+  <div class="toolbar"><div class="seg">${T.map(([k,l,n])=>`<button class="${segTab===k?'on':''}" onclick="segTab='${k}';segFil='Todas';segAbierta=null;render()">${l} <span class="seg-n">${n}</span></button>`).join('')}</div><span class="spacer" style="flex:1"></span>
+    <button class="btn ghost sm" onclick="segFormTra()">Registrar transporte</button><button class="btn sm" onclick="segFormDev()">Registrar devolución</button></div>${cuerpo}
+  <div class="seg-imp muted">Datos del correo y de CypCut hasta el ${fmtDate(segDia([...segDe('ord'),...segDe('prog'),...segDe('act')].map(x=>x.fecha).filter(Boolean).sort().pop()))}. <label>Actualizar con un archivo<input type="file" id="segImp" accept=".json" multiple onchange="segImportar(this.files)"></label></div>`;
+}
+function segFiltro(ops){return `<div class="toolbar seg-fil"><div class="seg">${ops.map(o=>`<button class="${segFil===o?'on':''}" onclick="segFil='${o}';render()">${o}</button>`).join('')}</div></div>`;}
+function segAlternar(id){segAbierta=segAbierta===id?null:id;render();}
+function segVOrdenes(O){
+  const F={'Todas':()=>1,'Abiertas':o=>o.mios.length&&o.est!=='Completa','Tarde':o=>o.tarde,'Con devolución':o=>o.dev>0,'Sin ROP':o=>!o.mios.length};
+  const L=O.filter(o=>match({oc:'OC '+o.oc,a:o.asunto,r:o.mios.map(r=>r.rop),p:o.mios.map(r=>r.piezas)})).filter(F[segFil]||F.Todas);
+  return segFiltro(Object.keys(F))+panel('Órdenes de compra',`${L.length} de ${O.length}`,`<table class="seg-tab"><thead><tr><th>OC</th><th>Llegó</th><th>Se atendió</th><th>Prometida</th><th>Última entrega</th><th class="num">Entregadas</th><th class="num">Devueltas</th><th>Estado real</th></tr></thead><tbody>${L.map(o=>{
+    const d=segDias(o.fecha,o.aten),d2=segDias(o.fecha,o.ult);
+    return `<tr class="seg-fila" onclick="segAlternar('${esc(o.id)}')"><td><strong>OC ${o.oc??'—'}</strong>${o.urgente?' <span class="tag seg-urg">Urgente</span>':''}<div class="muted seg-sub">${o.mios.map(r=>esc(r.rop)).join(', ')||'sin ROP'}</div></td>
+    <td>${o.fecha?fmtDate(segDia(o.fecha)):'<span class="muted">sin correo</span>'}</td><td>${o.aten?fmtDate(o.aten):'—'}${d!=null?`<div class="muted seg-sub">${d<=0?'el mismo día':d+(d===1?' día':' días')}</div>`:''}</td>
+    <td class="${o.tarde?'seg-rojo':''}">${o.prom?fmtDate(o.prom):'—'}${o.tarde?'<div class="seg-sub">vencida</div>':''}</td><td>${o.ult?fmtDate(o.ult):'—'}${d2!=null&&d2>=0?`<div class="muted seg-sub">${d2} días en total</div>`:''}</td>
+    <td class="num tnum">${o.tot?`${segNum(o.ent)} de ${segNum(o.tot)}`:'—'}${o.compartida?'<div class="muted seg-sub">ROP compartida</div>':''}</td><td class="num tnum">${o.dev?`<strong class="${o.ab?'seg-rojo':''}">${segNum(o.dev)}</strong>${o.ab?`<div class="seg-sub seg-rojo">${segNum(o.ab)} sin reponer</div>`:''}`:'<span class="muted">0</span>'}</td><td>${segPill(o.est,SEG_CLS[o.est])}</td></tr>
+    ${segAbierta===o.id?`<tr class="seg-det"><td colspan="8">${segDetOrden(o)}</td></tr>`:''}`;}).join('')||emptyRow(8)}</tbody></table>`);
+}
+function segDetOrden(o){
+  const dv=segDe('dev').filter(d=>d.oc===o.oc);
+  const filas=o.mios.flatMap(r=>(Array.isArray(r.piezas)?r.piezas:[]).filter(p=>+p.cant>0).map(p=>{
+    const e=Math.min(+p.cant,_entregadoDe(r.bitacora,p.desc,+p.cant)),k=segClave(p.desc),x=dv.filter(d=>segClave(d.pieza)===k&&d.confirmada!==false),n=x.reduce((a,d)=>a+(+d.cantidad||0),0),ab=x.filter(segAbiertaDev).reduce((a,d)=>a+(+d.cantidad||0),0);
+    return `<tr><td><strong>${esc(p.desc)}</strong></td><td class="muted">${esc(p.mat)||'—'}</td><td class="num tnum">${segNum(p.cant)}</td><td class="num tnum">${segNum(e)}</td><td class="num tnum ${ab?'seg-rojo':''}">${segNum(n)}</td><td class="num tnum"><strong>${segNum(Math.max(0,e-ab))}</strong></td><td class="num"><button class="btn ghost sm" onclick="segFormDev(null,${+o.oc||0},'${escJs(p.desc)}')">Devolver</button></td></tr>`;}));
+  return `<div class="seg-cab">${o.correo?`<a class="btn ghost sm" href="${esc(o.correo)}" target="_blank" rel="noopener">Ver el correo</a>`:''}${o.mios.map(r=>`<button class="btn ghost sm" onclick="openForm('rop','${esc(r.id)}')">Abrir ${esc(r.rop)}</button>`).join('')}${o.ajustada?`<span class="muted">El cliente la ajustó el ${fmtDate(segDia(o.ajustada))}</span>`:''}${o.compartida?'<span class="muted">Esta ROP agrupa varias OC: las cantidades son de toda la ROP</span>':''}</div>
+  ${filas.length?`<table class="seg-int"><thead><tr><th>Pieza</th><th>Material</th><th class="num">Pedidas</th><th class="num">Entregadas</th><th class="num">Devueltas</th><th class="num">Buenas en el cliente</th><th></th></tr></thead><tbody>${filas.join('')}</tbody></table>`:'<div class="muted seg-vacio">La ROP no tiene lista de piezas.</div>'}
+  <h4 class="seg-h">Material programado</h4>${o.prog.length?o.prog.map(segProg).join(''):'<div class="muted seg-vacio">No hay programa de corte con esta OC en el nombre.</div>'}`;
+}
+const segClave=s=>normTxt(s).toUpperCase().replace(/[\s._-]+/g,'');
+function segProg(p){
+  const comp=(p.ocs||[]).length>1;
+  return `<div class="seg-prog"><div class="seg-prog-h"><strong>${esc(p.archivo.replace(/\.lxds$/i,''))}</strong><span class="muted">${fmtDate(segDia(p.fecha))}${p.mm?` · ${String(+p.mm).replace('.',',')} mm`:''} · ${segNum(p.n_laminas)} ${+p.n_laminas===1?'lámina':'láminas'}${p.kg_lamina?` · ${segNum(p.kg_lamina)} kg de lámina, ${segNum(p.kg_piezas)} kg en piezas`:''}</span>${comp?`<span class="tag">Compartido: OC ${p.ocs.join(', ')}</span>`:''}${p.duplicado_de?'<span class="tag">Copia, no suma</span>':''}</div>
+  ${p.notas?`<div class="muted seg-sub">${esc(p.notas)}</div>`:''}
+  <div class="seg-lams">${(p.laminas||[]).map((l,i)=>`<figure ${l.k?`onclick="segVer('defender/nest/${esc(l.k)}.webp','${escJs(p.archivo.replace(/\.lxds$/i,'')+' · lámina '+(i+1))}')"`:''}>${l.k?`<img data-seg="defender/nest/${esc(l.k)}.webp" alt="Anidación de la lámina ${i+1}">`:'<div class="seg-sinimg">Sin dibujo</div>'}<figcaption>${segNum(Math.max(l.w,l.h))} × ${segNum(Math.min(l.w,l.h))} mm${+l.n>1?` · ×${l.n}`:''}<b>${l.util?Math.round(l.util)+' % usado':''}</b></figcaption></figure>`).join('')}</div>
+  <div class="seg-pzs">${(p.piezas||[]).map(q=>`<span class="${q.al?'mal':''}">${esc(q.n)} <b>${segNum(q.c)}</b></span>`).join('')}</div>
+  ${(p.piezas||[]).filter(q=>q.al).map(q=>`<div class="seg-al"><b>${esc(q.n)}</b> ${esc(q.al)}</div>`).join('')}</div>`;
+}
+function segVMat(){
+  const P=segDe('prog'),F={'Todas':()=>1,'Con alerta':p=>(p.piezas||[]).some(q=>q.al),'Sin orden':p=>!(p.ocs||[]).length,'Copias':p=>p.duplicado_de};
+  const L=P.filter(match).filter(F[segFil]||F.Todas),S=L.filter(p=>!p.duplicado_de),g={};
+  S.forEach(p=>{const k=p.mm?+p.mm:0;(g[k]=g[k]||{n:0,kl:0,kp:0});g[k].n+=+p.n_laminas||0;g[k].kl+=+p.kg_lamina||0;g[k].kp+=+p.kg_piezas||0;});
+  const mx=Math.max(1,...Object.values(g).map(x=>x.kl)),tl=S.reduce((a,p)=>a+(+p.kg_lamina||0),0),tp=S.reduce((a,p)=>a+(+p.kg_piezas||0),0);
+  return segFiltro(Object.keys(F))+`<div class="panel"><div class="panel-h"><h3>Material por espesor</h3><div class="spacer"></div><span class="hint">${segNum(tl)} kg de lámina · ${segNum(tp)} kg en piezas${tl?` · ${Math.round(tp/tl*100)} %`:''}</span></div><div class="seg-bars">${Object.keys(g).map(Number).sort((a,b)=>a-b).map(k=>`<div><span>${k?String(k).replace('.',',')+' mm':'Sin dato'}</span><i><u style="width:${g[k].kl/mx*100}%"></u><s style="width:${g[k].kp/mx*100}%"></s></i><b>${segNum(g[k].kl)} kg · ${segNum(g[k].n)} lám.</b></div>`).join('')}</div><div class="muted seg-nota">Barra clara: lámina programada. Barra oscura: lo que quedó en piezas. El resto es retal, que puede reutilizarse. Sale de los programas de CypCut; no descuenta inventario.</div></div>`
+  +panel('Programas de corte',`${L.length} de ${P.length}`,`<table class="seg-tab"><thead><tr><th>Programa</th><th>Fecha</th><th>OC</th><th class="num">Espesor</th><th class="num">Láminas</th><th class="num">Lámina</th><th class="num">En piezas</th></tr></thead><tbody>${L.map(p=>`<tr class="seg-fila" onclick="segAlternar('${esc(p.id)}')"><td><strong>${esc(p.archivo.replace(/\.lxds$/i,''))}</strong>${(p.piezas||[]).some(q=>q.al)?' <span class="tag seg-urg">Revisar</span>':''}</td><td>${fmtDate(segDia(p.fecha))}</td><td>${(p.ocs||[]).join(', ')||'<span class="muted">sin orden</span>'}</td><td class="num tnum">${p.mm?String(+p.mm).replace('.',',')+' mm':'—'}</td><td class="num tnum">${segNum(p.n_laminas)}</td><td class="num tnum">${segNum(p.kg_lamina)} kg</td><td class="num tnum">${segNum(p.kg_piezas)} kg</td></tr>${segAbierta===p.id?`<tr class="seg-det"><td colspan="7">${segProg(p)}</td></tr>`:''}`).join('')||emptyRow(7)}</tbody></table>`);
+}
+function segVAct(){
+  const A=segDe('act'),pz=a=>a.piezas||[],F={'Todas':()=>1,'Desactualizadas':a=>pz(a).some(p=>p.st==='Desactualizado'||p.st==='Sin ubicar'),'DXF sin limpiar':a=>pz(a).some(p=>p.dxf==='Sin limpiar'),'Nuevas':a=>a.tipo==='Nueva'};
+  const L=A.filter(match).filter(F[segFil]||F.Todas),c={'Al día':'st-proc','Reemplazada':'st-sin','Desactualizado':'seg-mal','Sin ubicar':'seg-mal'};
+  return segFiltro(Object.keys(F))+panel('Planos que envió el cliente',`${L.length} de ${A.length}`,`<table class="seg-tab"><thead><tr><th>Fecha</th><th>Referencia</th><th>Piezas</th><th>Tipo</th><th>En INDUSTRIALES</th></tr></thead><tbody>${L.map(a=>{
+    const mal=pz(a).filter(p=>p.st==='Desactualizado'||p.st==='Sin ubicar').length,old=pz(a).length&&pz(a).every(p=>p.st==='Reemplazada');
+    return `<tr class="seg-fila" onclick="segAlternar('${esc(a.id)}')"><td>${fmtDate(segDia(a.fecha))}</td><td><strong>${esc(a.ref)}</strong><div class="muted seg-sub">${esc(a.vehiculo)}</div></td><td>${pz(a).map(p=>esc(p.n)).join(', ')}</td><td>${esc(a.tipo)}</td><td>${mal?segPill(mal===1?'1 por revisar':mal+' por revisar','seg-mal'):old?segPill('Reemplazada después','st-sin'):segPill('Al día','st-proc')}</td></tr>
+    ${segAbierta===a.id?`<tr class="seg-det"><td colspan="5"><div class="seg-cab">${a.correo?`<a class="btn ghost sm" href="${esc(a.correo)}" target="_blank" rel="noopener">Ver el correo</a>`:''}<span class="muted">${esc(a.nota)}</span></div><div class="seg-lams">${pz(a).map(p=>`<figure ${p.k?`onclick="segVer('defender/planos/${esc(p.k)}_1.webp','${escJs(p.n)}')"`:''}>${p.k?`<img data-seg="defender/planos/${esc(p.k)}_1.webp" alt="Plano ${esc(p.n)}">`:'<div class="seg-sinimg">Sin plano en PDF</div>'}<figcaption><strong>${esc(p.n)}</strong> ${segPill(p.st,c[p.st]||'st-sin')}${p.dxf?`<span class="muted">DXF ${p.dxf.toLowerCase()}</span>`:''}${p.nota?`<em>${esc(p.nota)}</em>`:''}${+p.pg>1?`<span class="seg-pg">${Array.from({length:p.pg},(_,i)=>`<button class="btn ghost sm" onclick="event.stopPropagation();segVer('defender/planos/${esc(p.k)}_${i+1}.webp','${escJs(p.n)} · hoja ${i+1}')">Hoja ${i+1}</button>`).join('')}</span>`:''}</figcaption></figure>`).join('')}</div><div class="muted seg-nota">El plano que se ve es el vigente de esa pieza, no necesariamente el que venía en este correo.</div></td></tr>`:''}`;}).join('')||emptyRow(5)}</tbody></table>`);
+}
+function segVDev(){
+  const D=segDe('dev'),F={'Todas':()=>1,'Abiertas':segAbiertaDev,'Por confirmar':d=>d.confirmada===false,'Cerradas':d=>SEG_CERR.includes(d.estado)};
+  const L=D.filter(match).filter(F[segFil]||F.Todas),m={};
+  D.filter(d=>d.confirmada!==false&&d.estado!=='Rechazada').forEach(d=>m[d.motivo]=(m[d.motivo]||0)+(+d.cantidad||0));
+  const mk=Object.keys(m).sort((a,b)=>m[b]-m[a]),mx=Math.max(1,...Object.values(m));
+  return segFiltro(Object.keys(F))+(mk.length?`<div class="panel"><div class="panel-h"><h3>Por qué devuelven</h3><div class="spacer"></div><span class="hint">piezas confirmadas</span></div><div class="seg-bars">${mk.map(k=>`<div><span>${esc(k)}</span><i><s style="width:${m[k]/mx*100}%"></s></i><b>${segNum(m[k])}</b></div>`).join('')}</div></div>`:'')
+  +panel('Piezas devueltas',`${L.length} de ${D.length}`,`<table class="seg-tab"><thead><tr><th>Fecha</th><th>OC</th><th>Pieza</th><th class="num">Cantidad</th><th>Motivo</th><th>Responsable</th><th>Días</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(d=>{
+    const dias=segDias(d.fecha,SEG_CERR.includes(d.estado)?d.solucion:today());
+    return `<tr class="seg-fila" onclick="segFormDev('${esc(d.id)}')"><td>${fmtDate(d.fecha)}</td><td>${d.oc?'OC '+d.oc:'<span class="muted">sin OC</span>'}</td><td><strong>${esc(d.pieza)}</strong><div class="muted seg-sub">${esc(d.detalle)}</div></td><td class="num tnum">${segNum(d.cantidad)}</td><td>${esc(d.motivo)}</td><td>${esc(d.responsable)}</td><td class="tnum">${d.confirmada===false||dias==null?'—':dias}</td><td>${d.confirmada===false?segPill('Por confirmar','st-proceso'):segPill(d.estado,SEG_CERR.includes(d.estado)?'st-proc':'seg-mal')}</td><td class="num">${(d.fotos||[]).length?`<span class="muted">${d.fotos.length} foto${d.fotos.length>1?'s':''}</span>`:''}</td></tr>`;}).join('')||emptyRow(9)}</tbody></table>`);
+}
+function segVTra(){
+  const T=segDe('tra').filter(match),E=segRops().flatMap(r=>{const v={};(Array.isArray(r.bitacora)?r.bitacora:[]).filter(b=>b.tipo==='parcial'||b.tipo==='total').forEach(b=>{const k=b.fecha||'';(v[k]=v[k]||{fecha:k,rop:r.rop,ocs:segOcs(r),n:0,quien:b.quien});v[k].n+=+b.cantEntregada||0;});return Object.values(v);}).filter(e=>e.fecha).filter(match).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  const dias={};E.forEach(e=>{(dias[e.fecha]=dias[e.fecha]||{f:e.fecha,n:0,r:[],q:new Set()});const d=dias[e.fecha];d.n+=e.n;d.r.push(e.rop);if(e.quien)d.q.add(e.quien);});
+  const DD=Object.values(dias),reg=new Set(segDe('tra').filter(t=>/^Llevar/.test(t.sentido)).map(t=>t.fecha));
+  return panel('Viajes registrados',`${T.length} · ${COP(T.reduce((a,t)=>a+(+t.costo||0),0))}`,`<table class="seg-tab"><thead><tr><th>Fecha</th><th>Viaje</th><th>OC</th><th>Qué llevaba</th><th>Transportador</th><th>Paga</th><th class="num">Costo</th></tr></thead><tbody>${T.map(t=>`<tr class="seg-fila" onclick="segFormTra('${esc(t.id)}')"><td>${fmtDate(t.fecha)}</td><td><strong>${esc(t.sentido)}</strong></td><td>${(t.ocs||[]).join(', ')||'—'}</td><td>${esc(t.bultos)||'—'}${t.kg?` · ${segNum(t.kg)} kg`:''}</td><td>${esc(t.transportador)||'—'}<div class="muted seg-sub">${esc(t.placa)}</div></td><td>${esc(t.paga)||'—'}</td><td class="num tnum">${COP(t.costo)}</td></tr>`).join('')||'<tr><td colspan="7"><div class="empty"><div>Todavía no hay viajes registrados.</div></div></td></tr>'}</tbody></table>`)
+  +panel('Entregas anotadas en las ROP',`${DD.length} días con entrega`,`<table class="seg-tab"><thead><tr><th>Fecha</th><th>ROP</th><th class="num">Piezas</th><th>Anotó</th><th></th></tr></thead><tbody>${DD.map(d=>`<tr><td>${fmtDate(d.f)}</td><td>${d.r.map(esc).join(', ')}</td><td class="num tnum">${segNum(d.n)}</td><td>${esc([...d.q].join(', '))}</td><td class="num">${reg.has(d.f)?'<span class="muted">con viaje</span>':`<button class="btn ghost sm" onclick="segFormTra(null,'${esc(d.f)}')">Agregar viaje</button>`}</td></tr>`).join('')||emptyRow(5)}</tbody></table>`);
+}
+/* ---- imágenes privadas: se firman al abrir el detalle, nunca en la lista ---- */
+const SEG_URL={};
+async function segFirmar(rutas){
+  const f=rutas.filter(r=>!SEG_URL[r]||SEG_URL[r].t<Date.now());
+  if(f.length){const{data,error}=await sb.storage.from('clientes').createSignedUrls(f,3600);if(error)throw error;(data||[]).forEach(d=>{if(d.signedUrl)SEG_URL[d.path]={u:d.signedUrl,t:Date.now()+3300e3};});}
+}
+async function segPintarImgs(){
+  const im=[...document.querySelectorAll('img[data-seg]:not([src])')];if(!im.length)return;
+  try{await segFirmar([...new Set(im.map(i=>i.dataset.seg))]);}catch(e){toast('No se pudieron abrir las imágenes');return;}
+  im.forEach(i=>{const u=SEG_URL[i.dataset.seg];if(u){i.loading='lazy';i.src=u.u;}else i.replaceWith(Object.assign(document.createElement('div'),{className:'seg-sinimg',textContent:'Imagen no disponible'}));});
+}
+async function segVer(ruta,nombre){try{await segFirmar([ruta]);if(!SEG_URL[ruta])throw 0;verFotoGrande(SEG_URL[ruta].u,nombre);}catch(e){toast('No se pudo abrir la imagen');}}
+async function segRefrescar(){await segCargar();if(VIEW==='seguimiento'){render();segPintarImgs();}}
+/* ---- formularios ---- */
+let SEG_F=null;
+const segId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const segOp=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+function segAbrir(tit,cuerpo,pie){
+  editing={t:null,id:null};document.getElementById('mTitle').textContent=tit;document.getElementById('modal').classList.remove('wide');
+  document.getElementById('mBody').innerHTML=cuerpo;document.getElementById('mFoot').innerHTML=pie;document.getElementById('overlay').classList.add('show');segPintarImgs();
+}
+function segFotosHtml(){return `<div class="field full"><label>Fotos</label><div class="seg-fotos">${(SEG_F.fotos||[]).map((r,i)=>`<span><img data-seg="${esc(r)}" alt="Foto ${i+1}" onclick="segVer('${escJs(r)}','Foto ${i+1}')"><button type="button" class="ic-btn del" title="Quitar foto" onclick="SEG_F.fotos.splice(${i},1);segRefFotos()">×</button></span>`).join('')}</div><input type="file" accept="image/*" multiple onchange="segSubirFotos(this)"></div>`;}
+function segRefFotos(){const c=document.getElementById('segFotos');if(c){c.innerHTML=segFotosHtml();segPintarImgs();}}
+async function segSubirFotos(inp){
+  for(const f of [...inp.files]){try{const b=await redImgJpeg(f),r='defender/fotos/'+segId('f')+'.jpg';const{error}=await sb.storage.from('clientes').upload(r,b,{contentType:'image/jpeg'});if(error)throw error;SEG_F.fotos.push(r);}catch(e){toast('No se subió una foto: '+((e&&e.message)||'error'));}}
+  segRefFotos();
+}
+function segPiezasOc(oc){const s=new Set();segRops().filter(r=>!oc||segOcs(r).includes(oc)).forEach(r=>(r.piezas||[]).forEach(p=>p.desc&&s.add(p.desc)));return [...s];}
+function segListaPz(){const d=document.getElementById('segPzLista');if(d)d.innerHTML=segPiezasOc(+document.getElementById('sg_oc').value||0).map(p=>`<option value="${esc(p)}">`).join('');}
+function segFilaPz(p,c){return `<div class="rm-row seg-pzrow"><input list="segPzLista" class="sg-pz" value="${esc(p)}" placeholder="Pieza, ej. T219-C"><input type="number" min="1" step="1" inputmode="numeric" class="sg-ct" value="${c||''}" placeholder="Cantidad"></div>`;}
+function segFormDev(id,oc,pz){
+  const d=id?SEG.dev.find(x=>x.id===id):null;SEG_F={t:'dev',id:d?d.id:null,fotos:((d&&d.fotos)||[]).slice()};
+  const v=d||{fecha:today(),oc:oc||'',motivo:'Por definir',responsable:'Por definir',accion:'Por definir',estado:'Reportada',pieza:pz||''};
+  const tra=segDe('tra').map(t=>[t.id,fmtDate(t.fecha)+' · '+t.sentido]),sel=(n,x)=>`<select id="${n}"><option value="">Sin viaje asociado</option>${tra.map(([i,l])=>`<option value="${esc(i)}"${i===x?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+  segAbrir(d?'Devolución de '+d.pieza:'Registrar devolución',`<datalist id="segPzLista"></datalist><div class="fgrid">
+    ${d&&d.confirmada===false?`<div class="field full"><div class="seg-al">Este registro se dedujo de un ${esc(d.origen)}. Revisa los datos y guarda para confirmarlo.</div></div>`:''}
+    <div class="field"><label>Fecha en que la reportaron o devolvieron</label><input type="date" id="sg_fecha" value="${esc(v.fecha)}"></div>
+    <div class="field"><label>OC</label><input type="number" id="sg_oc" value="${v.oc||''}" placeholder="Ej. 316" onchange="segListaPz()"></div>
+    <div class="field full"><label>${d?'Pieza y cantidad':'Piezas devueltas'}</label><div id="segPzs">${segFilaPz(v.pieza,v.cantidad)}</div>${d?'':`<button type="button" class="btn ghost sm" onclick="document.getElementById('segPzs').insertAdjacentHTML('beforeend',segFilaPz('',''))">Agregar otra pieza</button>`}</div>
+    <div class="field"><label>Motivo</label><select id="sg_motivo">${segOp(SEG_MOT,v.motivo)}</select></div>
+    <div class="field"><label>Responsable del error</label><select id="sg_resp">${segOp(['Por definir','Doblaser','Cliente','Transporte'],v.responsable)}</select></div>
+    <div class="field full"><label>Qué pasó</label><textarea id="sg_det" rows="2" placeholder="Ej. Dobladas a 90° y el plano pide 52°">${esc(v.detalle)}</textarea></div>
+    <div class="field"><label>Qué se va a hacer</label><select id="sg_acc">${segOp(['Por definir','Reponer','Reparar','Nota crédito','Nada'],v.accion)}</select></div>
+    <div class="field"><label>Estado</label><select id="sg_est">${segOp(SEG_EST,v.estado)}</select></div>
+    <div class="field"><label>Llegó a planta</label><input type="date" id="sg_rec" value="${esc(v.recibida)}"></div>
+    <div class="field"><label>Se resolvió</label><input type="date" id="sg_sol" value="${esc(v.solucion)}"></div>
+    <div class="field"><label>Viaje que la trajo</label>${sel('sg_ida',v.transporte_ida)}</div>
+    <div class="field"><label>Viaje que la repuso</label>${sel('sg_vta',v.transporte_vuelta)}</div>
+    <div class="field"><label>Costo del reproceso</label><input type="number" min="0" id="sg_costo" value="${+v.costo||''}" placeholder="Material y trabajo"></div>
+    <div class="field full" id="segFotos">${segFotosHtml()}</div>
+    ${d&&(d.historial||[]).length?`<div class="field full"><label>Historial</label>${d.historial.map(h=>`<div class="muted seg-sub">${fmtDateTime(h.f)} · ${esc(h.q)} · ${esc(h.t)}</div>`).join('')}</div>`:''}</div>`,
+  `${d?`<button class="btn ghost" onclick="segBorrar('dev','${esc(d.id)}')">Eliminar</button>`:''}<button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" id="segG" onclick="segGuardarDev()">${d&&d.confirmada===false?'Guardar y confirmar':'Guardar devolución'}</button>`);
+  segListaPz();
+}
+const segV=i=>(document.getElementById(i)||{}).value||'';
+async function segGuardar(tabla,filas,msg){
+  const b=document.getElementById('segG');if(b)b.disabled=true;
+  const{error}=await sb.from(tabla).upsert(filas);
+  if(error){if(b)b.disabled=false;toast('No se guardó: '+error.message);return;}
+  closeModal();await segRefrescar();toast(msg);
+}
+function segGuardarDev(){
+  const pz=[...document.querySelectorAll('#segPzs .seg-pzrow')].map(r=>({p:r.querySelector('.sg-pz').value.trim(),c:+r.querySelector('.sg-ct').value})).filter(x=>x.p||x.c);
+  if(!segV('sg_fecha')){toast('Falta la fecha');return;}
+  if(!pz.length||pz.some(x=>!x.p||!Number.isInteger(x.c)||x.c<1)){toast('Cada pieza necesita nombre y cantidad entera');return;}
+  const est=segV('sg_est'),d=SEG_F.id?SEG.dev.find(x=>x.id===SEG_F.id):null,ahora=new Date().toISOString(),q=(currentUser()||{}).name||'';
+  const cam=!d?'Registró la devolución':[d.confirmada===false?'Confirmó el registro':'',d.estado!==est?d.estado+' → '+est:'',+d.cantidad!==pz[0].c?`cantidad ${d.cantidad} → ${pz[0].c}`:''].filter(Boolean).join('; ')||'Editó los datos';
+  const com={cliente:segCli,fecha:segV('sg_fecha'),oc:+segV('sg_oc')||null,motivo:segV('sg_motivo'),responsable:segV('sg_resp'),detalle:segV('sg_det').trim(),accion:segV('sg_acc'),estado:est,recibida:segV('sg_rec')||null,solucion:segV('sg_sol')||(SEG_CERR.includes(est)?today():null),transporte_ida:segV('sg_ida')||null,transporte_vuelta:segV('sg_vta')||null,costo:+segV('sg_costo')||0,fotos:SEG_F.fotos,confirmada:true,updated_at:ahora};
+  segGuardar('cli_devoluciones',pz.map(x=>({...com,id:d?d.id:segId('d'),pieza:x.p,cantidad:x.c,origen:d?d.origen:'manual',programa_id:d?d.programa_id:null,creado_por:d?d.creado_por:q,historial:[...((d&&d.historial)||[]),{f:ahora,q,t:cam}]})),'Devolución guardada');
+}
+function segFormTra(id,fecha){
+  const t=id?SEG.tra.find(x=>x.id===id):null;SEG_F={t:'tra',id:t?t.id:null,fotos:((t&&t.fotos)||[]).slice()};
+  let ocs=[];if(fecha)ocs=[...new Set(segRops().filter(r=>(r.bitacora||[]).some(b=>b.fecha===fecha&&(b.tipo==='parcial'||b.tipo==='total'))).flatMap(segOcs))];
+  const v=t||{fecha:fecha||today(),sentido:'Llevar producción',paga:'Doblaser',ocs};
+  segAbrir(t?'Transporte del '+fmtDate(t.fecha):'Registrar transporte',`<div class="fgrid">
+    <div class="field"><label>Fecha</label><input type="date" id="sg_fecha" value="${esc(v.fecha)}"></div><div class="field"><label>Viaje</label><select id="sg_sent">${segOp(SEG_SENT,v.sentido)}</select></div>
+    <div class="field"><label>Transportador</label><input id="sg_trans" value="${esc(v.transportador)}" placeholder="Nombre o empresa"></div><div class="field"><label>Placa</label><input id="sg_placa" value="${esc(v.placa)}"></div>
+    <div class="field"><label>Costo</label><input type="number" min="0" id="sg_costo" value="${+v.costo||''}"></div><div class="field"><label>Quién paga</label><select id="sg_paga">${segOp(['Doblaser','Cliente','Compartido'],v.paga)}</select></div>
+    <div class="field"><label>Órdenes que llevaba</label><input id="sg_ocs" value="${esc((v.ocs||[]).join(', '))}" placeholder="Ej. 316, 320"></div><div class="field"><label>Peso en kg</label><input type="number" min="0" id="sg_kg" value="${+v.kg||''}"></div>
+    <div class="field full"><label>Qué llevaba</label><input id="sg_bul" value="${esc(v.bultos)}" placeholder="Ej. 4 estibas, 300 piezas"></div>
+    <div class="field full"><label>Notas</label><textarea id="sg_notas" rows="2">${esc(v.notas)}</textarea></div><div class="field full" id="segFotos">${segFotosHtml()}</div></div>`,
+  `${t?`<button class="btn ghost" onclick="segBorrar('tra','${esc(t.id)}')">Eliminar</button>`:''}<button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" id="segG" onclick="segGuardarTra()">Guardar transporte</button>`);
+}
+function segGuardarTra(){
+  if(!segV('sg_fecha')){toast('Falta la fecha');return;}
+  const t=SEG_F.id?SEG.tra.find(x=>x.id===SEG_F.id):null;
+  segGuardar('cli_transportes',[{id:t?t.id:segId('t'),cliente:segCli,fecha:segV('sg_fecha'),sentido:segV('sg_sent'),transportador:segV('sg_trans').trim(),placa:segV('sg_placa').trim().toUpperCase(),costo:+segV('sg_costo')||0,paga:segV('sg_paga'),ocs:[...new Set((segV('sg_ocs').match(/\d+/g)||[]).map(Number))],kg:+segV('sg_kg')||null,bultos:segV('sg_bul').trim(),notas:segV('sg_notas').trim(),fotos:SEG_F.fotos,creado_por:t?t.creado_por:(currentUser()||{}).name||'',updated_at:new Date().toISOString()}],'Transporte guardado');
+}
+function segBorrar(k,id){
+  pedirConfirmacion(k==='dev'?'¿Eliminar esta devolución?':'¿Eliminar este transporte?','No se puede deshacer.',async()=>{
+    const{error}=await sb.from(SEG_T[k]).delete().eq('id',id);if(error){toast('No se eliminó: '+error.message);return;}
+    closeModal();await segRefrescar();toast('Eliminado');},'Eliminar');
+}
+/* Carga de los paquetes que se arman desde el correo y CypCut (JSON). Las
+   devoluciones ya registradas no se pisan: solo entran las que no existan. */
+async function segImportar(files){
+  let filas=0,imgs=0,mal=0;
+  for(const f of [...files]){
+    let j;try{j=JSON.parse(await f.text());}catch(e){mal++;continue;}
+    if(j.tipo!=='seguimiento'){mal++;continue;}
+    for(const[t,rs]of Object.entries(j.tablas||{})){
+      if(!Object.values(SEG_T).includes(t))continue;
+      for(let i=0;i<rs.length;i+=100){const{error}=await sb.from(t).upsert(rs.slice(i,i+100),{ignoreDuplicates:t==='cli_devoluciones'||t==='cli_transportes'});if(error){mal++;console.error('seguimiento',t,error.message);}else filas+=Math.min(100,rs.length-i);}
+    }
+    const es=Object.entries(j.imagenes||{});let n=0;
+    const uno=async()=>{while(n<es.length){const[r,b]=es[n++];const bin=Uint8Array.from(atob(b),c=>c.charCodeAt(0));const{error}=await sb.storage.from('clientes').upload(r,new Blob([bin],{type:'image/webp'}),{contentType:'image/webp',upsert:true,cacheControl:'31536000'});if(error){mal++;console.error('seguimiento',r,error.message);}else imgs++;}};
+    await Promise.all(Array.from({length:6},uno));
+  }
+  await segRefrescar();toast(`Cargado: ${filas} registros y ${imgs} imágenes${mal?` · ${mal} errores`:''}`);
+  return{filas,imgs,mal};
+}
+
 function renderPiezasCli(){
   const clientes=['Todos',...new Set((CACHE.piezascli||[]).map(r=>(r.cliente||'').trim()).filter(Boolean))].sort((a,b)=>a==='Todos'?-1:b==='Todos'?1:a.localeCompare(b,'es'));
   const rows=CACHE.piezascli.filter(match).filter(r=>pzcCliFiltro==='Todos'||r.cliente===pzcCliFiltro)
@@ -14896,7 +15176,7 @@ function userViews(){
 /* La papelera es el registro de cambios del CRM: quien borro que y cuando.
    Por eso es de Daniel y de nadie mas, con candado por NOMBRE y no por
    permisos, para que ningun perfil de acceso total se la gane solo. */
-function canView(v){if(v===DEV_VIEW)return esDev();if(v==='redes')return isAdmin();if(v==='papelera')return esDev();if(v==='facturacion')return esContable();return userViews().includes(v);}
+function canView(v){if(v===DEV_VIEW)return esDev();if(v==='redes')return isAdmin();if(v==='papelera'||v==='seguimiento')return esDev();if(v==='facturacion')return esContable();return userViews().includes(v);}
 function firstView(){const v=userViews();return v.includes('resumen')?'resumen':(v[0]||'resumen');}
 function applyNavPerms(){
   const allowed=userViews();
