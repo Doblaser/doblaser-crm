@@ -7532,8 +7532,8 @@ const segQuien=n=>{const x=segBuscaC(segCostos().m,n);return x?'c'+x.c.id:'n'+se
 /* Planos que cambiaron después de que llegó una orden que sigue abierta */
 function segCambiosO(O){
   const A=segDe('act').filter(a=>a.tipo==='Actualización'&&a.fecha),M={};
-  A.forEach(a=>(a.piezas||[]).forEach(p=>{const k=segQuien(p.n);(M[k]=M[k]||[]).push({a,p});}));
-  O.forEach(o=>{o.cambio=[];if(!segAbiertaO(o)||!o.fecha)return;const ya=new Set();o.mios.forEach(r=>(r.piezas||[]).forEach(p=>{const k=segQuien(p.desc);if(ya.has(k))return;ya.add(k);const z=(M[k]||[]).filter(y=>segDia(y.a.fecha)>segDia(o.fecha)).sort((x,y)=>String(y.a.fecha).localeCompare(String(x.a.fecha)))[0];if(z)o.cambio.push(z);}));});
+  A.forEach(a=>(a.piezas||[]).forEach(p=>{if(segPorRop()&&!/^Cambió/.test(p.nota||''))return;const k=segQuien(p.n);(M[k]=M[k]||[]).push({a,p});}));
+  O.forEach(o=>{o.cambio=[];if(!segAbiertaO(o)||!o.fecha)return;const ya=new Set();o.mios.forEach(r=>(r.piezas||[]).forEach(p=>{const k=segQuien(p.desc);if(ya.has(k))return;ya.add(k);const z=(M[k]||[]).filter(y=>segDia(y.a.fecha)>segDia(o.fecha)&&!(segPorRop()&&String(y.a.ref).includes(o.oc))).sort((x,y)=>String(y.a.fecha).localeCompare(String(x.a.fecha)))[0];if(z)o.cambio.push(z);}));});
   return O;
 }
 const SEG_FO={
@@ -7549,7 +7549,7 @@ function segAtender(O){
   const ta=f('Tarde').sort((a,b)=>a.prom.localeCompare(b.prom)),pr=f('Vencen en 7 días').sort((a,b)=>a.prom.localeCompare(b.prom)),sf=f('Sin fecha'),am=f('A medias'),sp=f('Sin programa'),pc=f('Plano cambió');
   pon(ta.length,'Pasadas de fecha',ta.length?`${segEt(ta[0].oc)} lleva ${segPlural(segDias(ta[0].prom,today()),'día','días')}`:'','ordenes','Tarde',1);
   pon(pr.length,'Vencen en 7 días',pr.length?`${segEt(pr[0].oc)}, ${segHace(pr[0].prom)}`:'','ordenes','Vencen en 7 días');
-  pon(pc.length,'Cambió un plano',pc.length?`${pc[0].cambio[0].p.n}, después de llegar ${segEt(pc[0].oc)}`:'','ordenes','Plano cambió',1);
+  pon(pc.length,segPorRop()?'Plano distinto en otra orden':'Cambió un plano',pc.length?`${pc[0].cambio[0].p.n}, después de llegar ${segEt(pc[0].oc)}`:'','ordenes','Plano cambió',1);
   if(!segPorRop()){const s=O.filter(segSinRop);pon(s.length,'Órdenes sin ROP',et(s),'ordenes','Sin ROP reciente',1);}
   pon(sf.length,'Sin fecha prometida',et(sf),'ordenes','Sin fecha');
   pon(sp.length,'Sin programa de corte',et(sp),'ordenes','Sin programa');
@@ -7605,7 +7605,7 @@ function segTarjeta(o){
   return `<button class="sgz-tj" data-cj="orden|${esc(o.id)}"><span class="a"><b>${segEt(o.oc)}</b>${d==null?'':`<em class="${o.tarde?'seg-rojo':''}">${d>0?segPlural(d,'día','días')+' tarde':d===0?'Es hoy':segHace(o.prom)}</em>`}</span>
   ${con.length?`<span class="m">${con.map(k=>`<img data-seg="${segPre()}/planos/${esc(k)}_1.webp" alt="">`).join('')}${rf>con.length?`<i>+${rf-con.length}</i>`:''}</span>`:''}
   <span class="q">${o.tot?`Faltan ${segNum(segFalta(o))} de ${segNum(o.tot)} piezas`:'Sin lista de piezas'}</span>${o.tot?`<span class="seg-av"><i data-din="sgz-${segCli}-${o.oc}" style="width:${Math.min(100,o.ent/o.tot*100)}%"></i></span>`:''}
-  ${[o.urgente?'Urgente':'',!o.prog.length?'Sin programa de corte':'',(o.cambio||[]).length?'Cambió un plano':'',o.ab?segNum(o.ab)+' devueltas':''].filter(Boolean).map(t=>`<span class="t">${t}</span>`).join('')}</button>`;
+  ${[o.urgente?'Urgente':'',!o.prog.length?'Sin programa de corte':'',(o.cambio||[]).length?(segPorRop()?'Plano distinto en otra orden':'Cambió un plano'):'',o.ab?segNum(o.ab)+' devueltas':''].filter(Boolean).map(t=>`<span class="t">${t}</span>`).join('')}</button>`;
 }
 function segVEntregas(O){
   const A=O.filter(segAbiertaO).sort((a,b)=>(a.prom||'9').localeCompare(b.prom||'9')||a.oc-b.oc),h=today(),K=[['Más de 2 semanas tarde',o=>o.prom&&o.prom<addDays(h,-14)],['Hasta 2 semanas tarde',o=>o.prom&&o.prom<h&&o.prom>=addDays(h,-14)],['Próximos 7 días',o=>o.prom>=h&&o.prom<=addDays(h,7)],['Más adelante',o=>o.prom>addDays(h,7)],['Sin fecha prometida',o=>!o.prom]].map(([t,f])=>[t,A.filter(f)]).filter(x=>x[1].length);
@@ -7666,7 +7666,7 @@ function segPintaC(modo){
 }
 function segPasos(o){
   const pr=o.prog.map(p=>segDia(p.fecha)).filter(Boolean).sort()[0]||'',P=[['Llegó',o.fecha&&segDia(o.fecha)],...(segPorRop()?[]:[['ROP abierta',o.mios.length?o.aten:'']]),['Programada',pr],[o.est==='Completa'?'Entregada':'Última entrega',o.ult]];
-  return `<ol class="cj-pasos">${P.map(([t,f])=>`<li class="${f?'si':''}"><span>${t}</span><b>${f?fmtDate(f):'Falta'}</b></li>`).join('')}</ol><p class="cj-prom ${o.tarde?'seg-rojo':''}">${o.prom?`Prometida para el ${fmtDate(o.prom)}${o.est==='Completa'?'':`, ${segHace(o.prom)}`}.`:'Sin fecha prometida.'}${o.tot&&!(o.sinPiezas&&segPorRop())?` Van ${segNum(o.ent)} de ${segNum(o.tot)} piezas.`:''}</p>${(o.cambio||[]).map(z=>`<div class="seg-al">El plano de <b>${esc(z.p.n)}</b> cambió el ${fmtDate(segDia(z.a.fecha))}, después de llegar la orden. <button class="seg-lnk" onclick="segAbreC('act','${escJs(z.a.id)}',1)">Ver el cambio</button></div>`).join('')}`;
+  return `<ol class="cj-pasos">${P.map(([t,f])=>`<li class="${f?'si':''}"><span>${t}</span><b>${f?fmtDate(f):'Falta'}</b></li>`).join('')}</ol><p class="cj-prom ${o.tarde?'seg-rojo':''}">${o.prom?`Prometida para el ${fmtDate(o.prom)}${o.est==='Completa'?'':`, ${segHace(o.prom)}`}.`:'Sin fecha prometida.'}${o.tot&&!(o.sinPiezas&&segPorRop())?` Van ${segNum(o.ent)} de ${segNum(o.tot)} piezas.`:''}</p>${(o.cambio||[]).map(z=>`<div class="seg-al">${segPorRop()?`<b>${esc(z.p.n)}</b> tiene otro dibujo en la carpeta de ${esc(z.a.ref)}, del ${fmtDate(segDia(z.a.fecha))}. ${esc(z.p.nota)}. Confirma cuál va en esta orden.`:`El plano de <b>${esc(z.p.n)}</b> cambió el ${fmtDate(segDia(z.a.fecha))}, después de llegar la orden.`} <button class="seg-lnk" onclick="segAbreC('act','${escJs(z.a.id)}',1)">Ver el cambio</button></div>`).join('')}`;
 }
 function segFicha(n){segAbreC('pieza',n,segCj.length&&!!(window.event&&event.target&&event.target.closest&&event.target.closest('#segCajon')));}
 function segVerOrden(oc){const o=segOrdenes().find(z=>z.oc===oc);if(o)segAbreC('orden',o.id,segCj.length>0);}
