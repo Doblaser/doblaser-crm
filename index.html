@@ -2069,6 +2069,34 @@ tr.rop-tr-color .rop-sub{color:var(--n-600);font-size:12.5px}
 .seg-fotos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.seg-fotos span{position:relative}.seg-fotos img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--n-200)}.seg-fotos button{position:absolute;top:2px;right:2px;background:#fff}
 .seg-pzrow{display:grid!important;grid-template-columns:1fr 120px!important;gap:8px;margin-bottom:6px}
 @media(max-width:700px){.seg-bars>div{grid-template-columns:80px 1fr}.seg-bars b{grid-column:1/-1;text-align:left}.seg-lams{grid-template-columns:1fr}}
+.seg-hero{background:#0a0b0c;color:#fff;border-radius:10px;padding:20px 24px 16px;margin-bottom:16px;border-bottom:4px solid #ffef00}
+.seg-hero-a{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.seg-logo{height:62px;width:auto;display:block}.seg-hero h2{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.15;color:#fff}.seg-hero p{margin:3px 0 0;font-size:13px;color:#c9c7c2}
+.seg-busca{margin-left:auto;display:flex;flex:0 1 380px}.seg-hero .seg-busca input{flex:1;min-width:0;background:#1d1f21!important;color:#fff!important;border:1px solid #55585c!important;border-right:0!important;border-radius:6px 0 0 6px;padding:10px 12px;font:inherit;font-size:14px}.seg-busca input::placeholder{color:#b4b2ad;opacity:1}
+.seg-busca button{background:#ffef00;color:#0a0b0c;border:0;border-radius:0 6px 6px 0;padding:0 16px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}.seg-busca button:hover{background:#fff765}.seg-hero :focus-visible{outline:2px solid #ffef00;outline-offset:2px}
+.seg-hero-b{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid #2d2f31}
+.seg-per{display:flex;gap:4px}.seg-per button{background:none;border:0;color:#c9c7c2;font:inherit;font-size:13px;padding:6px 11px;border-radius:6px;cursor:pointer}.seg-per button:hover{background:#1d1f21;color:#fff}.seg-per .on,.seg-per .on:hover{background:#ffef00;color:#0a0b0c;font-weight:600}
+.seg-hero dl{display:flex;flex-wrap:wrap;gap:8px 30px;margin:0}.seg-hero dl div{display:flex;align-items:baseline;gap:8px}.seg-hero dt{font-size:12.5px;color:#c9c7c2}.seg-hero dd{margin:0;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.seg-ley{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12.5px;color:var(--n-600)}.seg-ley i{width:10px;height:10px;border-radius:2px;background:var(--seg-gris);margin-left:8px}.seg-ley i.a{background:var(--seg-vino);margin-left:0}.seg-ley i.d{background:#c98f00}
+:root{--seg-vino:#7b1e2b;--seg-gris:#b9b6b0}:root[data-theme="dark"]{--seg-vino:#d0566a;--seg-gris:#6f6c67}
+.seg-cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));height:176px;padding:10px 18px 12px;gap:2px}.seg-cols button{display:grid;grid-template-rows:18px 1fr 20px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;border-radius:4px;min-width:0;justify-items:center}.seg-cols button:disabled{cursor:default}
+.seg-cols button:hover:not(:disabled){background:var(--n-50)}.seg-cols b{font-size:12px;font-weight:600;align-self:end;color:var(--n-700)}.seg-cols>button>span{align-self:end;width:min(30px,76%);display:flex;flex-direction:column;justify-content:flex-end;gap:2px;transition:opacity .15s}.seg-cols u,.seg-cols s{background:var(--seg-gris);min-height:0;border-radius:4px 4px 0 0}.seg-cols u{background:var(--seg-vino)}.seg-cols u:not([style="flex:0"])+s{border-radius:0}
+.seg-cols u[style="flex:0"],.seg-cols s[style="flex:0"]{display:none}.seg-cols em{font-style:normal;font-size:11.5px;color:var(--n-500);white-space:nowrap;align-self:end}.seg-cols em.x{visibility:hidden}.seg-cols .off>span{opacity:.32}.seg-cols .on em{color:var(--n-900);font-weight:600;visibility:visible}
+.seg-entra .seg-cols>button>span{transform-origin:bottom;animation:segSube .45s cubic-bezier(.2,.8,.2,1)}.seg-entra .seg-bars u,.seg-entra .seg-bars s{transform-origin:left;animation:segAncho .5s cubic-bezier(.2,.8,.2,1)}@keyframes segSube{from{transform:scaleY(0)}}@keyframes segAncho{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.seg-entra *{animation:none!important}}
+.seg-av{display:block;height:5px;border-radius:3px;background:var(--n-100);margin-top:6px;overflow:hidden;min-width:80px}.seg-av i{display:block;height:100%;background:var(--st-proc);border-radius:3px}
+.seg-bars>button{display:grid;grid-template-columns:130px 1fr 170px;gap:12px;align-items:center;font:inherit;font-size:13px;background:none;border:0;padding:4px 0;color:inherit;text-align:left;cursor:pointer;border-radius:4px}.seg-bars>button:hover{background:var(--n-50)}.seg-bars>.off{opacity:.45}.seg-bars>.on span{font-weight:600}
+.seg-tar button{display:grid;text-align:left;background:none;border:1px solid var(--n-200);border-radius:8px;padding:9px 11px;font:inherit;font-size:13px;line-height:1.4;color:inherit;cursor:pointer;align-content:start}.seg-tar button:hover{border-color:var(--n-300);background:var(--n-25)}.seg-tar .on{border-color:var(--seg-vino);box-shadow:inset 0 0 0 1px var(--seg-vino)}
+.seg-chip{display:inline-flex;align-items:center;gap:8px;background:var(--wine-50);color:var(--n-900);border:1px solid var(--wine-200);border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.seg-disp{padding:6px 12px 0;overflow-x:auto}.seg-disp svg{display:block;width:100%;min-width:560px;height:auto}.seg-disp text,.seg-simg text{font-size:11.5px;fill:var(--n-500)}.seg-disp .g,.seg-simg .g{stroke:var(--n-200);stroke-width:1}.seg-disp .eq{stroke:var(--n-500);stroke-width:1.5}.seg-disp .eqt{fill:var(--n-700)}
+.seg-disp circle{fill:var(--seg-gris);fill-opacity:.75;stroke:var(--n-0);stroke-width:1.2}.seg-disp .m{fill:var(--seg-vino);fill-opacity:1}.seg-disp .cerca{stroke:var(--n-900);stroke-width:2.5}
+#segTip{position:fixed;z-index:9000;pointer-events:none;background:#1a1917;color:#fff;border-radius:6px;padding:8px 11px;font-size:12.5px;line-height:1.45;display:grid;opacity:0;transition:opacity .1s;max-width:260px;box-shadow:var(--shadow-md)}#segTip.v{opacity:1}#segTip b{font-size:13.5px}#segTip span{color:#d6d3ce}
+.seg-sim{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:28px;padding:16px 18px 18px}.seg-ctl{display:grid;gap:16px;align-content:start}.seg-ctl label{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:13px}.seg-ctl output{font-weight:600;font-variant-numeric:tabular-nums}.seg-ctl input{grid-column:1/-1;width:100%;accent-color:var(--seg-vino);height:24px;margin:0;padding:0;background:none!important;border:0}.seg-simb{display:flex;gap:8px}
+.seg-simg svg{display:block;width:100%;height:auto;max-height:260px}.seg-simg .ln{fill:none;stroke:var(--seg-vino);stroke-width:2}.seg-simg circle{fill:var(--seg-vino);fill-opacity:.8;stroke:var(--n-0);stroke-width:2}.seg-simg circle:hover{fill-opacity:1}.seg-simg dl{display:flex;flex-wrap:wrap;gap:10px 30px;margin:10px 0 0}.seg-simg dt{font-size:12.5px;color:var(--n-500)}.seg-simg dd{margin:2px 0 0;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}.seg-simg small{font-size:12.5px;font-weight:400;color:var(--n-500)}
+.seg-th{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;gap:4px}.seg-th:hover,.seg-th.on{color:var(--n-900)}.seg-th.on{font-weight:600}.seg-lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--n-300);text-underline-offset:3px}.seg-lnk:hover{text-decoration-color:currentColor}.seg-pzs .seg-lnk{font-weight:400}
+.seg-ficha{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}.seg-fplano img{display:block;width:100%;background:#fff;border:1px solid var(--n-200);border-radius:8px;cursor:zoom-in}.seg-fplano .seg-sinimg{height:260px;border:1px dashed var(--n-300);border-radius:8px}.seg-fnum{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:12px}.seg-fnum span{display:block;font-size:12.5px;color:var(--n-500)}.seg-fnum b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.seg-fnum.chico{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--n-200)}.seg-fnum.chico b{font-size:17px}
+.seg-part{display:flex;gap:2px;height:14px;margin-bottom:8px}.seg-part i{border-radius:3px;background:var(--seg-vino);min-width:3px}.seg-part .pD{background:#c98f00}.seg-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.seg-chips button{background:var(--n-50);border:1px solid var(--n-200);border-radius:6px;padding:5px 9px;font:inherit;font-size:12.5px;color:inherit;cursor:pointer}.seg-chips button:hover{border-color:var(--seg-vino)}.seg-fdev{display:flex;gap:12px;font-size:13px;padding:4px 0}
+@media(max-width:900px){.seg-ficha,.seg-sim{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.seg-hero{padding:16px}.seg-logo{height:46px}.seg-hero h2{font-size:21px}.seg-busca{flex:1 1 100%;margin:0}.seg-hero .seg-busca input{font-size:16px}.seg-hero dl{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:10px}.seg-hero dl div{display:block}.seg-per{width:100%}.seg-per button{flex:1;padding:8px 4px}.seg-bars>button{grid-template-columns:80px 1fr}.seg-cols{padding:10px 8px 12px}.seg-tabs .seg{overflow-x:auto;max-width:100%}}
 .seg-imp{font-size:12.5px;padding:4px 2px 20px}.seg-imp label{text-decoration:underline;cursor:pointer}.seg-imp input{position:absolute;opacity:0;width:1px;height:1px}
 :root{--ok-bg:#ecf7ef;--ok-line:#bfe3c9;--warn-bg:#fdf6e3;--warn-line:#f1dc9e;--bad-bg:#fdeeee;--bad-line:#f3c2c2;--info-bg:#eef4fd}
 /* ---- ETAPA 4: MODO OSCURO (data-theme="dark" en <html>; se elige con el botón de la luna) ---- */
@@ -2428,7 +2456,7 @@ body:has(#firmaLayer.show) #atlasBtn,body:has(#neLayer.show) #atlasBtn,body:has(
       <a data-view="precios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Lista de precios</a>
       <a data-view="papelera" data-vista-propia="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>Papelera <span class="count" id="c-papelera">0</span></a>
       <a data-view="sugerencias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Sugerencias <span class="count" id="c-sugerencias">0</span></a>
-      <a data-view="seguimiento" data-vista-propia="1" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M8 12l3 3 5-6"/></svg>Seguimiento de clientes</a>
+      <a data-view="seguimiento" data-vista-propia="1" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M8 12l3 3 5-6"/></svg>Defender</a>
       <a data-view="piezascli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Piezas por cliente <span class="count" id="c-piezascli">0</span></a>
       <a data-view="facturacion" id="navFact" data-vista-propia="1" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Facturación</a>
       <a data-view="taller" id="navTaller" data-vista-propia="1" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Taller</a>
@@ -2502,7 +2530,7 @@ const ASESOR_OPC=['Daniel','Susana','Esteban','Sin asignar'];
 function asesorActual(){const u=(typeof currentUser==='function')?currentUser():null;return (u&&ASESOR_OPC.includes(u.name))?u.name:'Sin asignar';}
 const ALL_VIEWS=['resumen','ventas','rop','ropHistorial','inventario','cotizaciones','leads','estadisticas','precios','papelera','sugerencias','piezascli'];
 const DEV_VIEW='taller';
-const VIEW_LBL={seguimiento:'Seguimiento de clientes',redes:'Redes sociales',taller:'Taller',facturacion:'Facturación',resumen:'Resumen',ventas:'Ventas',rop:'ROP',ropHistorial:'Historial de órdenes',inventario:'Inventario',cotizaciones:'Cotizaciones',leads:'Clientes / Leads',estadisticas:'Estadísticas',precios:'Lista de precios',papelera:'Papelera',sugerencias:'Sugerencias',piezascli:'Piezas por cliente'};
+const VIEW_LBL={seguimiento:'Defender',redes:'Redes sociales',taller:'Taller',facturacion:'Facturación',resumen:'Resumen',ventas:'Ventas',rop:'ROP',ropHistorial:'Historial de órdenes',inventario:'Inventario',cotizaciones:'Cotizaciones',leads:'Clientes / Leads',estadisticas:'Estadísticas',precios:'Lista de precios',papelera:'Papelera',sugerencias:'Sugerencias',piezascli:'Piezas por cliente'};
 const PERFILES_DEF=[
   {name:'Susana',role:'Gerente',views:ALL_VIEWS.slice()},
   {name:'Esteban',role:'Director operativo',views:['rop','inventario','cotizaciones','precios']},
@@ -3268,7 +3296,7 @@ const META={
   precios:{title:'Lista de precios',sub:'Tarifas de servicio y materia prima',add:false,search:false},
   papelera:{title:'Papelera',sub:'Todo lo que se elimina queda aquí · se puede restaurar',add:false,search:true},
   sugerencias:{title:'Sugerencias',sub:'Ideas y mejoras que deja el equipo · las tratamos aquí',add:false,search:true},
-  seguimiento:{title:'Seguimiento de clientes',sub:'Defender: órdenes, material, devoluciones, transportes, planos y costos',search:true},
+  seguimiento:{title:'Cliente Defender',sub:'Órdenes, devoluciones, transportes, material, planos y costos',search:true},
   piezascli:{title:'Piezas por cliente',sub:'Historial de piezas que ha comprado cada cliente, con el costo de cada compra',add:'Nueva pieza',search:true},
 };
 function updateCounts(){
@@ -3441,7 +3469,7 @@ function render(){
   try{atlasBoton();}catch(e){}
   etiquetarTablas(c);
   if(VIEW==='leads')setTimeout(leadsMapaPintar,0);
-  if(VIEW==='seguimiento')setTimeout(segPintarImgs,0);
+  if(VIEW==='seguimiento'){segTrasPintar();setTimeout(segPintarImgs,0);}
   if(VIEW==='estadisticas')drawStats();
 }
 
@@ -6781,40 +6809,36 @@ function segOrdenes(){
   }).sort((a,b)=>(b.oc||0)-(a.oc||0));
 }
 const SEG_CLS={'Completa':'st-proc','Con devolución':'seg-mal','Parcial':'st-proceso','En proceso':'st-prog','Sin ROP':'st-sin','Programada, sin ROP':'st-sin'};
-function segKpi(l,v,m,mal){return `<div class="kpi"><div class="k-lbl">${l}</div><div class="k-val tnum${mal?' seg-rojo':''}">${v}</div><div class="k-meta">${m}</div></div>`;}
 function renderSeguimiento(){
   if(!SEG.listo)return SEG.error
     ?`<div class="panel"><div class="empty"><div>No se pudo abrir el seguimiento: ${esc(SEG.error)}</div><button class="btn ghost sm" style="margin-top:10px" onclick="segRefrescar()">Reintentar</button></div></div>`
     :'<div class="panel"><div class="empty"><div>Cargando el seguimiento…</div></div></div>';
   const O=segOrdenes(),dev=segDe('dev'),ab=dev.filter(segAbiertaDev),porConf=dev.filter(d=>d.confirmada===false).length;
-  const lim=addDays(today(),-90),R=O.filter(o=>o.fecha&&segDia(o.fecha)>=lim);
-  const at=R.filter(o=>o.aten).map(o=>Math.max(0,segDias(o.fecha,o.aten))),prom=at.length?at.reduce((a,b)=>a+b,0)/at.length:null;
-  const el=R.filter(o=>o.est==='Completa'&&o.ult).map(o=>Math.max(0,segDias(o.fecha,o.ult))),pe=el.length?el.reduce((a,b)=>a+b,0)/el.length:null;
-  const abiertas=O.filter(o=>o.mios.length&&o.est!=='Completa'),ent=O.reduce((a,o)=>a+(o.compartida?0:o.ent),0);
-  const mes=today().slice(0,7),tr=segDe('tra'),gasto=tr.filter(t=>(t.fecha||'').startsWith(mes)).reduce((a,t)=>a+(+t.costo||0),0);
+  const abiertas=O.filter(o=>o.mios.length&&o.est!=='Completa'),tarde=abiertas.filter(o=>o.tarde);
+  const lim=segPer?addDays(today(),-segPer):'',tr=segDe('tra'),vj=tr.filter(t=>(t.fecha||'')>=lim),gasto=vj.reduce((a,t)=>a+(+t.costo||0),0);
   const T=[['ordenes','Órdenes',O.length],['devoluciones','Devoluciones',dev.length],['transportes','Transportes',tr.length],['material','Material',segDe('prog').length],['planos','Planos',segDe('act').length],['costos','Costos',segDe('cos').length]];
   const cuerpo={ordenes:segVOrdenes,devoluciones:segVDev,transportes:segVTra,material:segVMat,planos:segVAct,costos:segVCos}[segTab](O);
-  return `<div class="kpis">
-    ${segKpi('Órdenes abiertas',abiertas.length,`${abiertas.filter(o=>o.tarde).length} pasadas de la fecha prometida`,abiertas.some(o=>o.tarde))}
-    ${segKpi('De la llegada al ROP',prom==null?'—':prom.toFixed(1).replace('.',',')+' días',pe==null?'Sin entregas completas':`${pe.toFixed(1).replace('.',',')} días hasta la última entrega · 90 días`)}
-    ${segKpi('Piezas devueltas sin reponer',segNum(ab.reduce((a,d)=>a+(+d.cantidad||0),0)),porConf?`${porConf} registros por confirmar`:`${ab.length} devoluciones abiertas`,ab.length>0)}
-    ${segKpi('Transporte del mes',COP(gasto),`${tr.filter(t=>(t.fecha||'').startsWith(mes)).length} viajes · ${segNum(ent)} piezas entregadas en total`)}
+  return `<div class="${segEntra?'seg-entra':''}">${segHero(O)}<div class="kpis">
+    ${segKpiB('Órdenes abiertas',abiertas.length,`${segNum(abiertas.reduce((a,o)=>a+(o.compartida?0:Math.max(0,o.tot-o.ent)),0))} piezas por entregar`,false,'ordenes','Abiertas')}
+    ${segKpiB('Pasadas de la fecha prometida',tarde.length,tarde.length?`La más vieja: OC ${tarde.slice().sort((a,b)=>a.prom.localeCompare(b.prom))[0].oc}`:'Todo va a tiempo',tarde.length>0,'ordenes','Tarde')}
+    ${segKpiB('Piezas devueltas sin reponer',segNum(ab.reduce((a,d)=>a+(+d.cantidad||0),0)),porConf?`${porConf} registros por confirmar`:`${ab.length} devoluciones abiertas`,ab.length>0,'devoluciones',ab.length||!porConf?'Abiertas':'Por confirmar')}
+    ${segKpiB('Transporte del periodo',COP(gasto),`${vj.length} ${vj.length===1?'viaje registrado':'viajes registrados'}`,false,'transportes','Viajes')}
   </div>
-  <div class="toolbar"><div class="seg">${T.map(([k,l,n])=>`<button class="${segTab===k?'on':''}" onclick="segTab='${k}';segFil='Todas';segAbierta=null;render()">${l} <span class="seg-n">${n}</span></button>`).join('')}</div><span class="spacer" style="flex:1"></span>
+  <div class="toolbar seg-tabs"><div class="seg">${T.map(([k,l,n])=>`<button class="${segTab===k?'on':''}" onclick="segIr('${k}')">${l} <span class="seg-n">${n}</span></button>`).join('')}</div><span class="spacer" style="flex:1"></span>
     <button class="btn ghost sm" onclick="segFormTra()">Registrar transporte</button><button class="btn sm" onclick="segFormDev()">Registrar devolución</button></div>${cuerpo}
-  <div class="seg-imp muted">Datos del correo y de CypCut hasta el ${fmtDate(segDia([...segDe('ord'),...segDe('prog'),...segDe('act')].map(x=>x.fecha).filter(Boolean).sort().pop()))}. <label>Actualizar con un archivo<input type="file" id="segImp" accept=".json" multiple onchange="segImportar(this.files)"></label></div>`;
+  <div class="seg-imp muted">Datos del correo y de CypCut hasta el ${fmtDate(segDia([...segDe('ord'),...segDe('prog'),...segDe('act')].map(x=>x.fecha).filter(Boolean).sort().pop()))}. <label>Actualizar con un archivo<input type="file" id="segImp" accept=".json" multiple onchange="segImportar(this.files)"></label></div></div>`;
 }
-function segFiltro(ops){return `<div class="toolbar seg-fil"><div class="seg">${ops.map(o=>`<button class="${segFil===o?'on':''}" onclick="segFil='${o}';render()">${o}</button>`).join('')}</div></div>`;}
+function segFiltro(ops){return `<div class="toolbar seg-fil"><div class="seg">${ops.map(o=>`<button class="${segFil===o?'on':''}" onclick="segFil='${o}';segCosMax=100;render()">${o}</button>`).join('')}</div>${segX?`<button class="seg-chip" onclick="segX=null;render()" aria-label="Quitar filtro ${esc(segX.t)}">${esc(segX.t)} <span aria-hidden="true">×</span></button>`:''}</div>`;}
 function segAlternar(id){segAbierta=segAbierta===id?null:id;render();}
 function segVOrdenes(O){
   const F={'Todas':()=>1,'Abiertas':o=>o.mios.length&&o.est!=='Completa','Tarde':o=>o.tarde,'Con devolución':o=>o.dev>0,'Sin ROP':o=>!o.mios.length};
-  const L=O.filter(o=>match({oc:'OC '+o.oc,a:o.asunto,r:o.mios.map(r=>r.rop),p:o.mios.map(r=>r.piezas)})).filter(F[segFil]||F.Todas);
-  return segFiltro(Object.keys(F))+panel('Órdenes de compra',`${L.length} de ${O.length}`,`<table class="seg-tab"><thead><tr><th>OC</th><th>Llegó</th><th>Se atendió</th><th>Prometida</th><th>Última entrega</th><th class="num">Entregadas</th><th class="num">Devueltas</th><th>Estado real</th></tr></thead><tbody>${L.map(o=>{
+  const L=O.filter(o=>match({oc:'OC '+o.oc,a:o.asunto,r:o.mios.map(r=>r.rop),p:o.mios.map(r=>r.piezas)})).filter(F[segFil]||F.Todas).filter(segEnSem);
+  return segGraf(O)+segFiltro(Object.keys(F))+panel('Órdenes de compra',`${L.length} de ${O.length}`,`<table class="seg-tab"><thead><tr><th>OC</th><th>Llegó</th><th>Se atendió</th><th>Prometida</th><th>Última entrega</th><th class="num">Entregadas</th><th class="num">Devueltas</th><th>Estado real</th></tr></thead><tbody>${L.map(o=>{
     const d=segDias(o.fecha,o.aten),d2=segDias(o.fecha,o.ult);
     return `<tr class="seg-fila" onclick="segAlternar('${esc(o.id)}')"><td><strong>OC ${o.oc??'—'}</strong>${o.urgente?' <span class="tag seg-urg">Urgente</span>':''}<div class="muted seg-sub">${o.mios.map(r=>esc(r.rop)).join(', ')||'sin ROP'}</div></td>
     <td>${o.fecha?fmtDate(segDia(o.fecha)):'<span class="muted">sin correo</span>'}</td><td>${o.aten?fmtDate(o.aten):'—'}${d!=null?`<div class="muted seg-sub">${d<=0?'el mismo día':d+(d===1?' día':' días')}</div>`:''}</td>
     <td class="${o.tarde?'seg-rojo':''}">${o.prom?fmtDate(o.prom):'—'}${o.tarde?'<div class="seg-sub">vencida</div>':''}</td><td>${o.ult?fmtDate(o.ult):'—'}${d2!=null&&d2>=0?`<div class="muted seg-sub">${d2} días en total</div>`:''}</td>
-    <td class="num tnum">${o.tot?`${segNum(o.ent)} de ${segNum(o.tot)}`:'—'}${o.compartida?'<div class="muted seg-sub">ROP compartida</div>':''}</td><td class="num tnum">${o.dev?`<strong class="${o.ab?'seg-rojo':''}">${segNum(o.dev)}</strong>${o.ab?`<div class="seg-sub seg-rojo">${segNum(o.ab)} sin reponer</div>`:''}`:'<span class="muted">0</span>'}</td><td>${segPill(o.est,SEG_CLS[o.est])}</td></tr>
+    <td class="num tnum">${o.tot?`${segNum(o.ent)} de ${segNum(o.tot)}<span class="seg-av"><i style="width:${Math.min(100,o.ent/o.tot*100)}%"></i></span>`:'—'}${o.compartida?'<div class="muted seg-sub">ROP compartida</div>':''}</td><td class="num tnum">${o.dev?`<strong class="${o.ab?'seg-rojo':''}">${segNum(o.dev)}</strong>${o.ab?`<div class="seg-sub seg-rojo">${segNum(o.ab)} sin reponer</div>`:''}`:'<span class="muted">0</span>'}</td><td>${segPill(o.est,SEG_CLS[o.est])}</td></tr>
     ${segAbierta===o.id?`<tr class="seg-det"><td colspan="8">${segDetOrden(o)}</td></tr>`:''}`;}).join('')||emptyRow(8)}</tbody></table>`);
 }
 function segDetOrden(o){
@@ -6822,7 +6846,7 @@ function segDetOrden(o){
   const co=segCostoOrden(o);
   const filas=o.mios.flatMap(r=>(Array.isArray(r.piezas)?r.piezas:[]).filter(p=>+p.cant>0).map(p=>{
     const e=Math.min(+p.cant,_entregadoDe(r.bitacora,p.desc,+p.cant)),k=segClave(p.desc),x=dv.filter(d=>segClave(d.pieza)===k&&d.confirmada!==false),n=x.reduce((a,d)=>a+(+d.cantidad||0),0),ab=x.filter(segAbiertaDev).reduce((a,d)=>a+(+d.cantidad||0),0);
-    return `<tr><td><strong>${esc(p.desc)}</strong></td><td class="muted">${esc(p.mat)||'—'}</td><td class="num tnum">${segNum(p.cant)}</td><td class="num tnum">${segNum(e)}</td><td class="num tnum ${ab?'seg-rojo':''}">${segNum(n)}</td><td class="num tnum"><strong>${segNum(Math.max(0,e-ab))}</strong></td><td class="num tnum">${(z=>z&&z.costo!=null?COP(z.costo):'—')(segBuscaC(segCostos().m,p.desc))}</td><td class="num"><button class="btn ghost sm" onclick="segFormDev(null,${+o.oc||0},'${escJs(p.desc)}')">Devolver</button></td></tr>`;}));
+    return `<tr><td><button class="seg-lnk" onclick="segFicha('${escJs(p.desc)}')">${esc(p.desc)}</button></td><td class="muted">${esc(p.mat)||'—'}</td><td class="num tnum">${segNum(p.cant)}</td><td class="num tnum">${segNum(e)}</td><td class="num tnum ${ab?'seg-rojo':''}">${segNum(n)}</td><td class="num tnum"><strong>${segNum(Math.max(0,e-ab))}</strong></td><td class="num tnum">${(z=>z&&z.costo!=null?COP(z.costo):'—')(segBuscaC(segCostos().m,p.desc))}</td><td class="num"><button class="btn ghost sm" onclick="segFormDev(null,${+o.oc||0},'${escJs(p.desc)}')">Devolver</button></td></tr>`;}));
   return `<div class="seg-cab">${o.correo?`<a class="btn ghost sm" href="${esc(o.correo)}" target="_blank" rel="noopener">Ver el correo</a>`:''}${o.mios.map(r=>`<button class="btn ghost sm" onclick="openForm('rop','${esc(r.id)}')">Abrir ${esc(r.rop)}</button>`).join('')}${o.ajustada?`<span class="muted">El cliente la ajustó el ${fmtDate(segDia(o.ajustada))}</span>`:''}${o.compartida?'<span class="muted">Esta ROP agrupa varias OC: las cantidades son de toda la ROP</span>':''}</div>
   ${filas.length?`<table class="seg-int"><thead><tr><th>Pieza</th><th>Material</th><th class="num">Pedidas</th><th class="num">Entregadas</th><th class="num">Devueltas</th><th class="num">Buenas en el cliente</th><th class="num">Costo c/u</th><th></th></tr></thead><tbody>${filas.join('')}</tbody></table>`:'<div class="muted seg-vacio">La ROP no tiene lista de piezas.</div>'}
   ${co.n>co.f.length?`<div class="seg-costo"><span>Costo <b>${COP(co.c)}</b></span><span>Precio con utilidad <b>${COP(co.v)}</b></span>${co.f.length?`<span class="seg-rojo">Sin costo: ${co.f.map(esc).join(', ')}</span>`:''}</div>`:''}
@@ -6835,15 +6859,15 @@ function segProg(p){
   ${(t=>`<div class="seg-tiempo"><span>${+p.tiempo_seg?`Tiempo real <b>${segTiempo(+p.tiempo_seg)}</b> · calculado ${segTiempo(t.s)}`:`Tiempo calculado <b>${segTiempo(t.s)}</b>`}${t.f?` · sin contar ${t.f} ref.`:''}</span><button class="btn ghost sm" onclick="event.stopPropagation();segFormTiempo('${esc(p.id)}')">${+p.tiempo_seg?'Cambiar':'Poner'} tiempo de CypCut</button></div>`)(segTiempoProg(p))}
   ${p.notas?`<div class="muted seg-sub">${esc(p.notas)}</div>`:''}
   <div class="seg-lams">${(p.laminas||[]).map((l,i)=>`<figure ${l.k?`onclick="segVer('defender/nest/${esc(l.k)}.webp','${escJs(p.archivo.replace(/\.lxds$/i,'')+' · lámina '+(i+1))}')"`:''}>${l.k?`<img data-seg="defender/nest/${esc(l.k)}.webp" alt="Anidación de la lámina ${i+1}">`:'<div class="seg-sinimg">Sin dibujo</div>'}<figcaption>${segNum(Math.max(l.w,l.h))} × ${segNum(Math.min(l.w,l.h))} mm${+l.n>1?` · ×${l.n}`:''}<b>${l.util?Math.round(l.util)+' % usado':''}</b></figcaption></figure>`).join('')}</div>
-  <div class="seg-pzs">${(p.piezas||[]).map(q=>`<span class="${q.al?'mal':''}">${esc(q.n)} <b>${segNum(q.c)}</b></span>`).join('')}</div>
+  <div class="seg-pzs">${(p.piezas||[]).map(q=>`<span class="${q.al?'mal':''}"><button class="seg-lnk" onclick="segFicha('${escJs(q.n)}')">${esc(q.n)}</button> <b>${segNum(q.c)}</b></span>`).join('')}</div>
   ${(p.piezas||[]).filter(q=>q.al).map(q=>`<div class="seg-al"><b>${esc(q.n)}</b> ${esc(q.al)}</div>`).join('')}</div>`;
 }
 function segVMat(){
   const P=segDe('prog'),F={'Todas':()=>1,'Con alerta':p=>(p.piezas||[]).some(q=>q.al),'Sin orden':p=>!(p.ocs||[]).length,'Copias':p=>p.duplicado_de};
-  const L=P.filter(match).filter(F[segFil]||F.Todas),S=L.filter(p=>!p.duplicado_de),g={};
+  const L0=P.filter(match).filter(F[segFil]||F.Todas),S=L0.filter(p=>!p.duplicado_de),g={},L=L0.filter(p=>segEs('mm',+p.mm||0));
   S.forEach(p=>{const k=p.mm?+p.mm:0;(g[k]=g[k]||{n:0,kl:0,kp:0});g[k].n+=+p.n_laminas||0;g[k].kl+=+p.kg_lamina||0;g[k].kp+=+p.kg_piezas||0;});
   const mx=Math.max(1,...Object.values(g).map(x=>x.kl)),tl=S.reduce((a,p)=>a+(+p.kg_lamina||0),0),tp=S.reduce((a,p)=>a+(+p.kg_piezas||0),0);
-  return segFiltro(Object.keys(F))+`<div class="panel"><div class="panel-h"><h3>Material por espesor</h3><div class="spacer"></div><span class="hint">${segNum(tl)} kg de lámina · ${segNum(tp)} kg en piezas${tl?` · ${Math.round(tp/tl*100)} %`:''}</span></div><div class="seg-bars">${Object.keys(g).map(Number).sort((a,b)=>a-b).map(k=>`<div><span>${k?String(k).replace('.',',')+' mm':'Sin dato'}</span><i><u style="width:${g[k].kl/mx*100}%"></u><s style="width:${g[k].kp/mx*100}%"></s></i><b>${segNum(g[k].kl)} kg · ${segNum(g[k].n)} lám.</b></div>`).join('')}</div><div class="muted seg-nota">Barra clara: lámina programada. Barra oscura: lo que quedó en piezas. El resto es retal, que puede reutilizarse. Sale de los programas de CypCut; no descuenta inventario.</div></div>`
+  return segFiltro(Object.keys(F))+`<div class="panel"><div class="panel-h"><h3>Material por espesor</h3><div class="spacer"></div><span class="hint">${segNum(tl)} kg de lámina · ${segNum(tp)} kg en piezas${tl?` · ${Math.round(tp/tl*100)} %`:''}</span></div><div class="seg-bars">${Object.keys(g).map(Number).sort((a,b)=>a-b).map(k=>`<button class="${segX?(segX.v===String(k)?'on':'off'):''}" data-tip="${Math.round(g[k].kp/(g[k].kl||1)*100)} % aprovechado|${segNum(g[k].kp)} kg en piezas|${segNum(g[k].kl-g[k].kp)} kg de retal" onclick="segCruza('mm',${k},'${k?segMm(k):'Sin espesor'}')"><span>${k?String(k).replace('.',',')+' mm':'Sin dato'}</span><i><u style="width:${g[k].kl/mx*100}%"></u><s style="width:${g[k].kp/mx*100}%"></s></i><b>${segNum(g[k].kl)} kg · ${segNum(g[k].n)} lám.</b></button>`).join('')}</div><div class="muted seg-nota">Barra clara: lámina programada. Barra oscura: lo que quedó en piezas. El resto es retal, que puede reutilizarse. Sale de los programas de CypCut; no descuenta inventario.</div></div>`
   +panel('Programas de corte',`${L.length} de ${P.length}`,`<table class="seg-tab"><thead><tr><th>Programa</th><th>Fecha</th><th>OC</th><th class="num">Espesor</th><th class="num">Láminas</th><th class="num">Lámina</th><th class="num">En piezas</th></tr></thead><tbody>${L.map(p=>`<tr class="seg-fila" onclick="segAlternar('${esc(p.id)}')"><td><strong>${esc(p.archivo.replace(/\.lxds$/i,''))}</strong>${(p.piezas||[]).some(q=>q.al)?' <span class="tag seg-urg">Revisar</span>':''}</td><td>${fmtDate(segDia(p.fecha))}</td><td>${(p.ocs||[]).join(', ')||'<span class="muted">sin orden</span>'}</td><td class="num tnum">${p.mm?String(+p.mm).replace('.',',')+' mm':'—'}</td><td class="num tnum">${segNum(p.n_laminas)}</td><td class="num tnum">${segNum(p.kg_lamina)} kg</td><td class="num tnum">${segNum(p.kg_piezas)} kg</td></tr>${segAbierta===p.id?`<tr class="seg-det"><td colspan="7">${segProg(p)}</td></tr>`:''}`).join('')||emptyRow(7)}</tbody></table>`);
 }
 function segVAct(){
@@ -6856,10 +6880,10 @@ function segVAct(){
 }
 function segVDev(){
   const D=segDe('dev'),F={'Todas':()=>1,'Abiertas':segAbiertaDev,'Por confirmar':d=>d.confirmada===false,'Cerradas':d=>SEG_CERR.includes(d.estado)};
-  const L=D.filter(match).filter(F[segFil]||F.Todas),m={};
+  const L=D.filter(match).filter(F[segFil]||F.Todas).filter(d=>segEs('mot',d.motivo)),m={};
   D.filter(d=>d.confirmada!==false&&d.estado!=='Rechazada').forEach(d=>m[d.motivo]=(m[d.motivo]||0)+(+d.cantidad||0));
   const mk=Object.keys(m).sort((a,b)=>m[b]-m[a]),mx=Math.max(1,...Object.values(m));
-  return segFiltro(Object.keys(F))+(mk.length?`<div class="panel"><div class="panel-h"><h3>Por qué devuelven</h3><div class="spacer"></div><span class="hint">piezas confirmadas</span></div><div class="seg-bars">${mk.map(k=>`<div><span>${esc(k)}</span><i><s style="width:${m[k]/mx*100}%"></s></i><b>${segNum(m[k])}</b></div>`).join('')}</div></div>`:'')
+  return segFiltro(Object.keys(F))+(mk.length?`<div class="panel"><div class="panel-h"><h3>Por qué devuelven</h3><div class="spacer"></div><span class="hint">piezas confirmadas</span></div><div class="seg-bars">${mk.map(k=>`<button class="${segX?(segX.v===k?'on':'off'):''}" onclick="segCruza('mot','${escJs(k)}','${escJs(k)}')"><span>${esc(k)}</span><i><s style="width:${m[k]/mx*100}%"></s></i><b>${segNum(m[k])}</b></button>`).join('')}</div></div>`:'')
   +panel('Piezas devueltas',`${L.length} de ${D.length}`,`<table class="seg-tab"><thead><tr><th>Fecha</th><th>OC</th><th>Pieza</th><th class="num">Cantidad</th><th>Motivo</th><th>Responsable</th><th>Días</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(d=>{
     const dias=segDias(d.fecha,SEG_CERR.includes(d.estado)?d.solucion:today());
     return `<tr class="seg-fila" onclick="segFormDev('${esc(d.id)}')"><td>${fmtDate(d.fecha)}</td><td>${d.oc?'OC '+d.oc:'<span class="muted">sin OC</span>'}</td><td><strong>${esc(d.pieza)}</strong><div class="muted seg-sub">${esc(d.detalle)}</div></td><td class="num tnum">${segNum(d.cantidad)}</td><td>${esc(d.motivo)}</td><td>${esc(d.responsable)}</td><td class="tnum">${d.confirmada===false||dias==null?'—':dias}</td><td>${d.confirmada===false?segPill('Por confirmar','st-proceso'):segPill(d.estado,SEG_CERR.includes(d.estado)?'st-proc':'seg-mal')}</td><td class="num">${(d.fotos||[]).length?`<span class="muted">${d.fotos.length} foto${d.fotos.length>1?'s':''}</span>`:''}</td></tr>`;}).join('')||emptyRow(9)}</tbody></table>`);
@@ -6880,7 +6904,7 @@ async function segFirmar(rutas){
 async function segPintarImgs(){
   const im=[...document.querySelectorAll('img[data-seg]:not([src])')];if(!im.length)return;
   try{await segFirmar([...new Set(im.map(i=>i.dataset.seg))]);}catch(e){toast('No se pudieron abrir las imágenes');return;}
-  im.forEach(i=>{const u=SEG_URL[i.dataset.seg];if(u){i.loading='lazy';i.src=u.u;}else i.replaceWith(Object.assign(document.createElement('div'),{className:'seg-sinimg',textContent:'Imagen no disponible'}));});
+  im.forEach(i=>{const u=SEG_URL[i.dataset.seg];if(u){i.loading='lazy';i.src=u.u;}else if(i.dataset.opc)i.remove();else i.replaceWith(Object.assign(document.createElement('div'),{className:'seg-sinimg',textContent:'Imagen no disponible'}));});
 }
 async function segVer(ruta,nombre){try{await segFirmar([ruta]);if(!SEG_URL[ruta])throw 0;verFotoGrande(SEG_URL[ruta].u,nombre);}catch(e){toast('No se pudo abrir la imagen');}}
 async function segRefrescar(){await segCargar();if(VIEW==='seguimiento'){render();segPintarImgs();}}
@@ -6996,10 +7020,11 @@ function segVCos(){
   const{m,T}=segCostos(),cob={};segRops().slice().sort((a,b)=>String(a.rop).localeCompare(String(b.rop))).forEach(r=>(r.piezas||[]).forEach(p=>{if(+p.precio>0)cob[segClaveC(p.desc)]={v:+p.precio,r:r.rop};}));
   const X=Object.entries(m).map(([k,x])=>({k,...x,cob:cob[k],lista:x.a.precio_lista!=null?+x.a.precio_lista:null}));
   const F={'Todas':()=>1,'Lista por debajo del costo':x=>x.costo&&x.lista&&x.lista<x.costo,'Con tiempo real':x=>x.real,'Por revisar':x=>(x.c.alertas||[]).length||x.costo==null,'Con doblez':x=>+x.a.golpes>0};
-  const L=X.filter(x=>match({p:x.c.pieza,d:x.c.dxf,m:x.a.mm+' mm'})).filter(F[segFil]||F.Todas).sort((a,b)=>a.c.pieza.localeCompare(b.c.pieza,'es',{numeric:true}));
+  const sO=segOrd.costos,sK=[x=>x.c.pieza,x=>+x.a.mm||null,x=>+x.a.corte,x=>x.seg??null,x=>+x.a.golpes||0,x=>x.costo??null,x=>x.venta??null,x=>x.lista||null,x=>x.cob?x.cob.v:null];
+  const L0=X.filter(x=>match({p:x.c.pieza,d:x.c.dxf,m:x.a.mm+' mm'})).filter(F[segFil]||F.Todas).filter(x=>segEs('mm',+x.a.mm)),L=L0.sort((a,b)=>(sO?segComp(sK[sO.i](a),sK[sO.i](b),sO.d):0)||a.c.pieza.localeCompare(b.c.pieza,'es',{numeric:true}));
   const con=X.filter(x=>x.costo&&x.lista),bajo=con.filter(x=>x.lista<x.costo).length;
-  return segFiltro(Object.keys(F))+`<div class="panel"><div class="panel-h"><h3>Con qué se calcula</h3><div class="spacer"></div><button class="btn ghost sm" onclick="segFormTar()">Cambiar velocidades y golpe</button></div><div class="seg-tar">${Object.keys(T.mm).sort((a,b)=>a-b).map(k=>{const t=T.mm[k];return `<div><b>${segNumMm(k)} mm</b><span>${segNumMm(t.v)} mm/s, ${segNumMm(t.p)} s por pique</span><small class="muted">${esc(t.f)}</small></div>`;}).join('')}</div><div class="muted seg-nota">Costo = minutos de corte por ${COP(TARIFAS.laserOxigeno)} con oxígeno o ${COP(TARIFAS.laserAire)} con aire, más ${+T.golpeMax>+T.golpe?`${COP(T.golpe)} a ${COP(T.golpeMax)} por golpe, según el largo del doblez (${segNum(T.golpeMin1)} a ${segNum(T.golpeMax1)} mm)`:COP(T.golpe)+' por golpe'}. Las piezas marcadas Tiempo real usan el reporte de su programa; las demás, el tiempo calculado. El material lo pone el cliente. No incluye montaje, transporte ni garantías. En ${bajo} de ${con.length} piezas el precio de lista no cubre el costo calculado.</div></div>`
-  +panel('Costo por pieza',`${L.length} de ${X.length}`,`<table class="seg-tab"><thead><tr><th>Pieza</th><th class="num">Espesor</th><th class="num">Corte</th><th class="num">Tiempo</th><th class="num">Golpes</th><th class="num">Costo</th><th class="num">Precio con utilidad</th><th class="num">Lista 2026</th><th class="num">Último cobrado</th></tr></thead><tbody>${L.slice(0,segCosMax).map(x=>`<tr class="seg-fila" onclick="segFormCos('${escJs(x.c.id)}')"><td><strong>${esc(x.c.pieza)}</strong>${x.real?' <span class="tag">Tiempo real</span>':''}${(x.c.alertas||[]).length?' <span class="tag seg-urg">Revisar</span>':''}</td><td class="num tnum">${x.a.mm?segNumMm(x.a.mm)+' mm':'—'}</td><td class="num tnum">${segNum(x.a.corte)} mm<div class="muted seg-sub">${segNum(x.a.contornos)} ${+x.a.contornos===1?'pique':'piques'}</div></td><td class="num tnum">${segTiempo(x.seg)}</td><td class="num tnum">${+x.a.golpes||0}</td><td class="num tnum"><strong>${x.costo!=null?COP(x.costo):'—'}</strong></td><td class="num tnum">${x.venta!=null?COP(x.venta):'—'}</td><td class="num tnum ${x.costo&&x.lista&&x.lista<x.costo?'seg-rojo':''}">${x.lista?COP(x.lista):'—'}${x.costo&&x.lista?`<div class="seg-sub">${Math.round((1-x.costo/x.lista)*100)} % de margen</div>`:''}</td><td class="num tnum">${x.cob?COP(x.cob.v)+`<div class="muted seg-sub">${esc(x.cob.r)}</div>`:'—'}</td></tr>`).join('')||emptyRow(9)}</tbody></table>${L.length>segCosMax?`<div style="padding:12px 18px"><button class="btn ghost sm" onclick="segCosMax+=200;render()">Ver más (${L.length-segCosMax})</button></div>`:''}`);
+  return segFiltro(Object.keys(F))+segDisp(L)+segSimPanel()+`<div class="panel"><div class="panel-h"><h3>Con qué se calcula</h3><div class="spacer"></div><button class="btn ghost sm" onclick="segFormTar()">Cambiar velocidades y golpe</button></div><div class="seg-tar">${Object.keys(T.mm).sort((a,b)=>a-b).map(k=>{const t=T.mm[k];return `<button class="${segX&&segX.v===k?'on':''}" onclick="segCruza('mm','${k}','${segNumMm(k)} mm')"><b>${segNumMm(k)} mm</b><span>${segNumMm(t.v)} mm/s, ${segNumMm(t.p)} s por pique</span><small class="muted">${esc(t.f)}</small></button>`;}).join('')}</div><div class="muted seg-nota">Costo = minutos de corte por ${COP(TARIFAS.laserOxigeno)} con oxígeno o ${COP(TARIFAS.laserAire)} con aire, más ${+T.golpeMax>+T.golpe?`${COP(T.golpe)} a ${COP(T.golpeMax)} por golpe, según el largo del doblez (${segNum(T.golpeMin1)} a ${segNum(T.golpeMax1)} mm)`:COP(T.golpe)+' por golpe'}. Las piezas marcadas Tiempo real usan el reporte de su programa; las demás, el tiempo calculado. El material lo pone el cliente. No incluye montaje, transporte ni garantías. En ${bajo} de ${con.length} piezas el precio de lista no cubre el costo calculado.</div></div>`
+  +panel('Costo por pieza',`${L.length} de ${X.length}`,`<table class="seg-tab"><thead><tr><th>Pieza</th><th class="num">Espesor</th><th class="num">Corte</th><th class="num">Tiempo</th><th class="num">Golpes</th><th class="num">Costo</th><th class="num">Precio con utilidad</th><th class="num">Lista 2026</th><th class="num">Último cobrado</th></tr></thead><tbody>${L.slice(0,segCosMax).map(x=>`<tr class="seg-fila" onclick="segFicha('${escJs(x.c.pieza)}')"><td><strong>${esc(x.c.pieza)}</strong>${x.real?' <span class="tag">Tiempo real</span>':''}${(x.c.alertas||[]).length?' <span class="tag seg-urg">Revisar</span>':''}</td><td class="num tnum">${x.a.mm?segNumMm(x.a.mm)+' mm':'—'}</td><td class="num tnum">${segNum(x.a.corte)} mm<div class="muted seg-sub">${segNum(x.a.contornos)} ${+x.a.contornos===1?'pique':'piques'}</div></td><td class="num tnum">${segTiempo(x.seg)}</td><td class="num tnum">${+x.a.golpes||0}</td><td class="num tnum"><strong>${x.costo!=null?COP(x.costo):'—'}</strong></td><td class="num tnum">${x.venta!=null?COP(x.venta):'—'}</td><td class="num tnum ${x.costo&&x.lista&&x.lista<x.costo?'seg-rojo':''}">${x.lista?COP(x.lista):'—'}${x.costo&&x.lista?`<div class="seg-sub">${Math.round((1-x.costo/x.lista)*100)} % de margen</div>`:''}</td><td class="num tnum">${x.cob?COP(x.cob.v)+`<div class="muted seg-sub">${esc(x.cob.r)}</div>`:'—'}</td></tr>`).join('')||emptyRow(9)}</tbody></table>${L.length>segCosMax?`<div style="padding:12px 18px"><button class="btn ghost sm" onclick="segCosMax+=200;render()">Ver más (${L.length-segCosMax})</button></div>`:''}`);
 }
 function segFormCos(id){
   const x=Object.values(segCostos().m).find(y=>y.c.id===id);if(!x)return;const a=x.a,c=x.c;SEG_F={t:'cos',id};
@@ -7042,6 +7067,126 @@ function segGuardarTar(){
   if(T.golpeMax<T.golpe||T.golpeMax1<=T.golpeMin1){toast('El golpe más largo debe costar y medir más que el más corto');return;}
   for(const r of document.querySelectorAll('.sg-tr')){const v=+r.querySelector('.sg-v').value,p=+r.querySelector('.sg-p').value;if(!(v>0)||p<0){toast('La velocidad debe ser mayor que cero');return;}Object.assign(T.mm[r.dataset.k],{v,p,f:r.querySelector('.sg-f').value.trim()});}
   segActualiza('cli_tarifas',segCli,{datos:T,updated_at:new Date().toISOString()},'Costos recalculados');
+}
+/* ---- interfaz: encabezado del cliente, filtros cruzados, gráficas, ficha de pieza ---- */
+const SEG_NOM={DEFENDER:{n:'Defender',r:'Partes y Accesorios Global Market',logo:'defender/logo.webp'}};
+let segPer=90,segX=null,segOrd={},segEntra=true,segSim=null;
+const segMm=n=>String(+n).replace('.',',')+' mm';
+function segIr(tab,fil,x){segTab=tab;segFil=fil||'Todas';segX=x||null;segAbierta=null;segSim=null;segCosMax=100;segEntra=true;render();segEntra=false;const t=document.querySelector('.seg-tabs');if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start'});}
+function segCruza(k,v,t){segX=segX&&segX.k===k&&segX.v===String(v)?null:{k,v:String(v),t};segAbierta=null;segCosMax=100;const y=scrollY;render();scrollTo(0,y);}
+const segEs=(k,v)=>!segX||segX.k!==k||segX.v===String(v);
+const segLunes=f=>{const d=new Date(segDia(f)+'T12:00:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return d.toLocaleDateString('en-CA');};
+function segHero(O){
+  const c=SEG_NOM[segCli],lim=segPer?addDays(today(),-segPer):'',R=O.filter(o=>o.fecha&&segDia(o.fecha)>=lim),med=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1).replace('.',','):'—';
+  const at=med(R.filter(o=>o.aten).map(o=>Math.max(0,segDias(o.fecha,o.aten)))),pe=med(R.filter(o=>o.est==='Completa'&&o.ult).map(o=>Math.max(0,segDias(o.fecha,o.ult))));
+  const ent=R.reduce((a,o)=>a+(o.compartida?0:o.ent),0);
+  return `<section class="seg-hero" aria-label="Cliente ${c.n}"><div class="seg-hero-a"><img class="seg-logo" data-seg="${c.logo}" data-opc="1" alt="${c.n}"><div><h2>${c.n}</h2><p>${c.r}</p></div>
+    <form class="seg-busca" onsubmit="event.preventDefault();segBuscar(this.q)"><input name="q" list="segTodas" placeholder="Ver una pieza, ej. T251-D" aria-label="Buscar una pieza de ${c.n}" autocomplete="off" onchange="segBuscar(this)"><datalist id="segTodas">${segDe('cos').map(x=>`<option value="${esc(x.pieza)}">`).join('')}</datalist><button type="submit">Ver ficha</button></form></div>
+    <div class="seg-hero-b"><div class="seg-per" role="group" aria-label="Periodo">${[[30,'30 días'],[90,'90 días'],[365,'12 meses'],[0,'Todo']].map(([n,l])=>`<button class="${segPer===n?'on':''}" aria-pressed="${segPer===n}" onclick="segPer=${n};segX=null;render()">${l}</button>`).join('')}</div>
+    <dl><div><dt>Órdenes recibidas</dt><dd>${segNum(R.length)}</dd></div><div><dt>Piezas entregadas</dt><dd>${segNum(ent)}</dd></div><div><dt>Días hasta la ROP</dt><dd>${at}</dd></div><div><dt>Días hasta entregar</dt><dd>${pe}</dd></div></dl></div></section>`;
+}
+function segKpiB(l,v,m,mal,tab,fil){const on=segTab===tab&&segFil===fil;return `<button class="kpi kpi-btn${on?' on':''}" aria-pressed="${on}" onclick="segIr('${tab}','${on?'Todas':fil}')"><div class="k-lbl">${l}</div><div class="k-val tnum${mal?' seg-rojo':''}">${v}</div><div class="k-meta">${m}</div></button>`;}
+function segBuscar(i){const v=i.value.trim();if(!v)return;const x=segBuscaC(segCostos().m,v);if(!x){toast('No encontré la pieza '+v+' de Defender');return;}i.value='';i.blur();segFicha(x.c.pieza);}
+/* Órdenes por semana (o por mes cuando el periodo es largo) */
+function segGraf(O){
+  const mes=!segPer||segPer>120,lim=segPer?addDays(today(),-segPer):'',k=o=>mes?segDia(o.fecha).slice(0,7):segLunes(o.fecha),g={};
+  O.filter(o=>o.fecha&&segDia(o.fecha)>=lim).forEach(o=>{const x=g[k(o)]=g[k(o)]||{a:0,c:0,ta:0};if(o.est!=='Completa'&&o.mios.length)x.a++;else x.c++;if(o.tarde)x.ta++;});
+  const K=[];if(Object.keys(g).length){const ks=Object.keys(g).sort();if(mes){let[y,m]=ks[0].split('-').map(Number);const f=ks[ks.length-1];for(;;){const t=y+'-'+String(m).padStart(2,'0');K.push(t);if(t>=f)break;if(++m>12){m=1;y++;}}}else for(let d=ks[0];d<=ks[ks.length-1];d=addDays(d,7))K.push(d);}
+  if(!K.length)return '';const mx=Math.max(...K.map(x=>g[x]?g[x].a+g[x].c:0)),M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const et=x=>mes?`${M[+x.slice(5,7)-1]} ${x.slice(2,4)}`:`${+x.slice(8)} ${M[+x.slice(5,7)-1]}`,lar=x=>mes?et(x):'semana del '+et(x);
+  return `<div class="panel seg-gr"><div class="panel-h"><h3>Órdenes que llegaron por ${mes?'mes':'semana'}</h3><div class="spacer"></div><span class="seg-ley"><i class="a"></i>Abiertas <i class="c"></i>Completas o sin ROP</span></div><div class="seg-cols" style="--n:${K.length}">${K.map((x,i)=>{const v=g[x]||{a:0,c:0,ta:0},t=v.a+v.c,on=segX&&segX.k==='sem'&&segX.v===x;return `<button ${t?'':'disabled'} class="${on?'on':segX&&segX.k==='sem'?'off':''}" aria-pressed="${!!on}" aria-label="${lar(x)}: ${t} órdenes, ${v.a} abiertas" data-tip="${t} ${t===1?'orden':'órdenes'}|${lar(x)}|${v.a} abiertas${v.ta?`, ${v.ta} tarde`:''}" onclick="segCruza('sem','${x}','${lar(x)}')"><b>${t||''}</b><span style="height:${t/mx*100}%"><u style="flex:${v.a}"></u><s style="flex:${v.c}"></s></span><em class="${K.length>9&&i%Math.ceil(K.length/8)?'x':''}">${et(x)}</em></button>`;}).join('')}</div></div>`;
+}
+const segEnSem=o=>{if(!segX||segX.k!=='sem')return true;if(!o.fecha)return false;return segX.v.length===7?segDia(o.fecha).slice(0,7)===segX.v:segLunes(o.fecha)===segX.v;};
+/* Costo contra lista: cada punto es una pieza */
+function segDisp(X){
+  const P=X.filter(x=>x.costo>0&&x.lista>0);if(P.length<2)return '';
+  const W=900,H=330,l=78,b=40,t=14,r=16,lo=Math.log10(Math.min(...P.map(x=>Math.min(x.costo,x.lista)))*.85),hi=Math.log10(Math.max(...P.map(x=>Math.max(x.costo,x.lista)))*1.15);
+  const sx=v=>l+(Math.log10(v)-lo)/(hi-lo)*(W-l-r),sy=v=>H-b-(Math.log10(v)-lo)/(hi-lo)*(H-b-t),Tk=[500,1000,2000,5000,10000,20000,50000,100000,200000].filter(v=>Math.log10(v)>lo&&Math.log10(v)<hi),mil=v=>v>=1000?'$'+v/1000+' mil':'$'+v;
+  const mal=P.filter(x=>x.lista<x.costo).length;
+  return `<div class="panel"><div class="panel-h"><h3>Costo contra precio de lista</h3><div class="spacer"></div><span class="seg-ley"><i class="a"></i>Pierde: ${mal} <i class="c"></i>Cubre el costo: ${P.length-mal}</span></div><div class="seg-disp"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${mal} de ${P.length} piezas tienen el precio de lista por debajo del costo. El detalle está en la tabla." onpointermove="segCerca(event,this)" onpointerleave="segTip()" onclick="segCerca(event,this,1)">
+    ${Tk.map(v=>`<line class="g" x1="${l}" x2="${W-r}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${l-8}" y="${sy(v)+4}" text-anchor="end">${mil(v)}</text><text x="${sx(v)}" y="${H-b+18}" text-anchor="middle">${mil(v)}</text>`).join('')}
+    <line class="eq" x1="${sx(10**lo)}" y1="${sy(10**lo)}" x2="${sx(10**hi)}" y2="${sy(10**hi)}"/><text class="eqt" x="${sx(10**(lo+(hi-lo)*.8))+8}" y="${sy(10**(lo+(hi-lo)*.8))+20}">Lista igual al costo</text>
+    ${P.sort((a,z)=>(a.lista<a.costo)-(z.lista<z.costo)).map(x=>`<circle class="${x.lista<x.costo?'m':''}" cx="${sx(x.costo).toFixed(1)}" cy="${sy(x.lista).toFixed(1)}" r="4.5" data-p="${esc(x.c.pieza)}" data-c="${Math.round(x.costo)}" data-l="${Math.round(x.lista)}"/>`).join('')}
+    <text x="${(W+l)/2}" y="${H-3}" text-anchor="middle">Costo por pieza</text><text transform="translate(12 ${(H-b+t)/2}) rotate(-90)" text-anchor="middle">Precio de lista</text></svg></div><div class="muted seg-nota">Los puntos bajo la línea pierden plata con la lista 2026. Toca un punto para abrir su ficha.</div></div>`;
+}
+function segCerca(e,s,abre){
+  const m=s.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);let q=null,d=26**2;
+  s.querySelectorAll('circle').forEach(c=>{const z=(c.cx.baseVal.value-p.x)**2+(c.cy.baseVal.value-p.y)**2;if(z<=d){d=z;q=c;}});
+  s.querySelectorAll('.cerca').forEach(c=>c!==q&&c.classList.remove('cerca'));s.style.cursor=q?'pointer':'';
+  if(!q){segTip();return;}q.classList.add('cerca');if(abre){segTip();segFicha(q.dataset.p);return;}
+  const c=+q.dataset.c,l=+q.dataset.l;segTip(e,`${q.dataset.p}|Costo ${COP(c)}, lista ${COP(l)}|${l<c?'Pierde '+COP(c-l):'Deja '+COP(l-c)} por pieza`);
+}
+function segTip(e,t){
+  let d=document.getElementById('segTip');if(!t){if(d)d.classList.remove('v');return;}
+  if(!d){d=document.createElement('div');d.id='segTip';document.body.appendChild(d);}
+  d.replaceChildren(...t.split('|').map((x,i)=>Object.assign(document.createElement(i?'span':'b'),{textContent:x})));d.classList.add('v');
+  const w=d.offsetWidth,h=d.offsetHeight;d.style.left=Math.min(innerWidth-w-8,Math.max(8,e.clientX-w/2))+'px';d.style.top=(e.clientY-h-16<8?e.clientY+20:e.clientY-h-16)+'px';
+}
+document.addEventListener('pointermove',e=>{if(VIEW!=='seguimiento'||(e.target.closest&&e.target.closest('.seg-disp')))return;const t=e.target.closest&&e.target.closest('[data-tip]');segTip(e,t&&t.dataset.tip);});
+document.addEventListener('focusin',e=>{const t=VIEW==='seguimiento'&&e.target.matches&&e.target.matches('[data-tip]:focus-visible')?e.target:null;if(!t){segTip();return;}const r=t.getBoundingClientRect();segTip({clientX:r.x+r.width/2,clientY:r.y},t.dataset.tip);});
+/* Simulador del doblez: mueve la escala y muestra el efecto antes de guardar */
+const SEG_ESC=[['golpe','Golpe más corto',1000,4000,50],['golpeMax','Golpe más largo',1000,8000,50],['golpeMax1','Llega al máximo en',200,3000,1]];
+function segSimT(){const T=segCostos().T;return segSim?{...T,...segSim}:T;}
+function segSimDatos(){
+  const T=segSimT(),V=Object.values(segCostos().m),f=TARIFAS.mProcesos||.6;let bajo=0,n=0;const L=[];
+  V.forEach(x=>{const g=segLargos(x.a);g.forEach(l=>L.push(l));if(x.laser!=null&&+x.a.precio_lista>0){n++;if(+x.a.precio_lista<x.laser+g.reduce((s,l)=>s+segGolpe(T,l),0))bajo++;}});
+  let ab=0;segOrdenes().filter(o=>o.mios.length&&o.est!=='Completa'&&!o.compartida).forEach(o=>o.mios.forEach(r=>(r.piezas||[]).forEach(p=>{const x=segBuscaC(segCostos().m,p.desc);if(x)ab+=segLargos(x.a).reduce((s,l)=>s+segGolpe(T,l),0)/f*(+p.cant||0);})));
+  L.sort((a,b)=>a-b);return{T,L,bajo,n,ab,med:segGolpe(T,L[L.length>>1]||0),lm:L[L.length>>1]||0};
+}
+function segSimCuerpo(){
+  const D=segSimDatos(),T=D.T,W=560,H=210,l=58,b=34,t=12,r=14,mx=Math.max(3000,+T.golpeMax1),my=Math.max(3000,+T.golpeMax*1.1),sx=v=>l+v/mx*(W-l-r),sy=v=>H-b-v/my*(H-b-t),u={};D.L.forEach(x=>{const k=Math.round(x/40)*40;u[k]=(u[k]||0)+1;});
+  const paso=my>6000?2000:1000,Y=[];for(let v=0;v<=my;v+=paso)Y.push(v);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Costo por golpe según el largo del doblez">${Y.map(v=>`<line class="g" x1="${l}" x2="${W-r}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${l-8}" y="${sy(v)+4}" text-anchor="end">${COP(v)}</text>`).join('')}${[0,500,1000,1500,2000,2500,3000].map(v=>`<text x="${sx(v)}" y="${H-12}" text-anchor="middle">${segNum(v)}${v===3000?' mm':''}</text>`).join('')}
+  <polyline class="ln" points="${[0,+T.golpeMin1,+T.golpeMax1,mx].map(v=>sx(v)+','+sy(segGolpe(T,v||1))).join(' ')}"/>${Object.entries(u).map(([k,n])=>`<circle cx="${sx(+k||20)}" cy="${sy(segGolpe(T,+k||20))}" r="${Math.min(13,4+Math.sqrt(n)*1.3).toFixed(1)}" data-tip="${COP(segGolpe(T,+k||20))}|Doblez de unos ${segNum(+k||20)} mm|${n} ${n===1?'golpe':'golpes'} en la librería"/>`).join('')}</svg>
+  <dl><div><dt>Doblez típico (${segNum(D.lm)} mm)</dt><dd>${COP(D.med)}</dd></div><div><dt>Piezas con lista bajo el costo</dt><dd>${D.bajo} <small>de ${D.n}</small></dd></div><div><dt>Doblez en órdenes abiertas, con utilidad</dt><dd>${COP(D.ab)}</dd></div></dl>`;
+}
+function segSimPanel(){
+  const T=segSimT();return `<div class="panel"><div class="panel-h"><h3>Cuánto vale un doblez</h3><div class="spacer"></div><span class="hint" id="segSimE">${segSim?'Simulación sin guardar':'Escala vigente'}</span></div><div class="seg-sim"><div class="seg-ctl">${SEG_ESC.map(([k,n,a,z,p])=>`<label><span>${n}</span><output id="sgo_${k}">${k==='golpeMax1'?segNum(T[k])+' mm':COP(T[k])}</output><input type="range" min="${a}" max="${Math.max(z,+T[k]||0)}" step="${p}" value="${+T[k]||a}" data-k="${k}" oninput="segMueve(this)"></label>`).join('')}<div class="seg-simb"><button class="btn sm" id="segG" ${segSim?'':'disabled'} onclick="segSimGuardar()">Guardar escala</button><button class="btn ghost sm" id="segSimX" ${segSim?'':'disabled'} onclick="segSim=null;segSimPinta()">Descartar</button></div></div><div class="seg-simg" id="segSimG">${segSimCuerpo()}</div></div></div>`;
+}
+function segMueve(i){
+  const T=segSimT();segSim={golpe:+T.golpe,golpeMax:+T.golpeMax,golpeMin1:+T.golpeMin1,golpeMax1:+T.golpeMax1,[i.dataset.k]:+i.value};
+  if(segSim.golpeMax<segSim.golpe){if(i.dataset.k==='golpe')segSim.golpeMax=segSim.golpe;else segSim.golpe=segSim.golpeMax;}
+  cancelAnimationFrame(segMueve.f);segMueve.f=requestAnimationFrame(segSimPinta);
+}
+function segSimPinta(){
+  const g=document.getElementById('segSimG');if(!g)return;const T=segSimT();g.innerHTML=segSimCuerpo();
+  document.querySelectorAll('.seg-ctl input').forEach(i=>{const k=i.dataset.k;i.value=T[k];document.getElementById('sgo_'+k).textContent=k==='golpeMax1'?segNum(T[k])+' mm':COP(T[k]);});
+  document.getElementById('segG').disabled=document.getElementById('segSimX').disabled=!segSim;document.getElementById('segSimE').textContent=segSim?'Simulación sin guardar':'Escala vigente';
+}
+async function segSimGuardar(){if(!segSim)return;const d={...segCostos().T,...segSim};segSim=null;await segActualiza('cli_tarifas',segCli,{datos:d,updated_at:new Date().toISOString()},'Escala de doblez guardada');}
+/* Ficha: todo lo que se sabe de una pieza */
+function segFicha(n){
+  const x=segBuscaC(segCostos().m,n),k=segClaveC(x?x.c.pieza:n),nom=x?x.c.pieza:n,es=z=>{const q=segClaveC(z);return q===k||segBuscaC(segCostos().m,z)===x&&!!x;};
+  const pl=segDe('act').flatMap(a=>(a.piezas||[]).filter(p=>es(p.n)).map(p=>({a,p}))).sort((a,b)=>String(b.a.fecha).localeCompare(String(a.a.fecha))),con=pl.find(z=>z.p.k);
+  const ord=segOrdenes().map(o=>({o,q:o.mios.flatMap(r=>r.piezas||[]).filter(p=>es(p.desc)).reduce((a,p)=>a+(+p.cant||0),0)})).filter(z=>z.q),dv=segDe('dev').filter(d=>es(d.pieza)),pr=segDe('prog').filter(p=>!p.duplicado_de&&(p.piezas||[]).some(q=>es(q.n)));
+  const cort=pr.reduce((a,p)=>a+(p.piezas||[]).filter(q=>es(q.n)).reduce((s,q)=>s+(+q.c||0),0),0),dev=dv.filter(d=>d.confirmada!==false).reduce((a,d)=>a+(+d.cantidad||0),0),L=x&&x.a.precio_lista!=null?+x.a.precio_lista:null;
+  const tot=x&&x.costo?[['Corte',x.laser],['Doblez',x.dob]]:[];
+  segAbrir('Defender, pieza '+esc(nom),`<div class="seg-ficha"><div class="seg-fplano">${con?`<img data-seg="defender/planos/${esc(con.p.k)}_1.webp" alt="Plano de ${esc(nom)}" onclick="segVer('defender/planos/${esc(con.p.k)}_1.webp','${escJs(nom)}')">`:'<div class="seg-sinimg">Sin plano cargado</div>'}<div class="muted seg-sub">${pl.length?`Último plano: ${fmtDate(segDia(pl[0].a.fecha))}. El cliente lo ha enviado ${pl.length} ${pl.length===1?'vez':'veces'}.`:'El cliente no ha enviado cambios de esta pieza por correo.'}</div></div>
+   <div><div class="seg-fnum"><div><span>Costo</span><b>${x&&x.costo!=null?COP(x.costo):'—'}</b></div><div><span>Precio con utilidad</span><b>${x&&x.venta!=null?COP(x.venta):'—'}</b></div><div><span>Lista 2026</span><b class="${L&&x.costo>L?'seg-rojo':''}">${L?COP(L):'—'}</b></div></div>
+   ${tot.length?`<div class="seg-part" role="img" aria-label="Corte ${COP(x.laser)}, doblez ${COP(x.dob)}">${tot.filter(z=>z[1]).map(([a,v],i)=>`<i class="p${a[0]}" style="flex:${v}"></i>`).join('')}</div><div class="seg-ley"><i class="a"></i>Corte ${COP(x.laser)}, ${segTiempo(x.seg)}${x.real?' reales':''} ${x.dob?`<i class="d"></i>Doblez ${COP(x.dob)}: ${segLargos(x.a).map(l=>l?segNum(l)+' mm':'sin largo').join(', ')}`:''}</div>`:`<div class="seg-al">${x?'Falta el espesor para calcular el costo.':'Esta pieza no está en la base de costos.'}</div>`}
+   ${x?`<div class="muted seg-sub">${x.a.mm?segMm(x.a.mm)+', ':''}${segNum(x.a.largo)} × ${segNum(x.a.ancho)} mm${x.c.kg?`, ${String((+x.c.kg).toFixed(2)).replace('.',',')} kg`:''}</div>${(x.c.alertas||[]).map(t=>`<div class="seg-al">${esc(t)}</div>`).join('')}`:''}
+   <div class="seg-fnum chico"><div><span>Pedidas</span><b>${segNum(ord.reduce((a,z)=>a+z.q,0))}</b></div><div><span>En programas</span><b>${segNum(cort)}</b></div><div><span>Devueltas</span><b class="${dev?'seg-rojo':''}">${segNum(dev)}</b></div></div>
+   <h4 class="seg-h">Órdenes con esta pieza</h4>${ord.length?`<div class="seg-chips">${ord.slice(0,24).map(({o,q})=>`<button onclick="segVerOrden(${+o.oc||0})">OC ${o.oc} <b>${segNum(q)}</b></button>`).join('')}${ord.length>24?`<span class="muted">y ${ord.length-24} más</span>`:''}</div>`:'<div class="muted seg-vacio">No aparece en ninguna ROP con lista de piezas.</div>'}
+   ${dv.length?`<h4 class="seg-h">Devoluciones</h4>${dv.map(d=>`<div class="seg-fdev"><span>${fmtDate(d.fecha)}</span><b>${segNum(d.cantidad)}</b><span>${esc(d.motivo)}${d.confirmada===false?', por confirmar':''}</span></div>`).join('')}`:''}</div></div>`,
+  `<button class="btn ghost" onclick="closeModal()">Cerrar</button><button class="btn ghost" onclick="segFormDev(null,0,'${escJs(nom)}')">Registrar devolución</button>${x?`<button class="btn" onclick="segFormCos('${escJs(x.c.id)}')">Corregir costo</button>`:''}`);
+}
+function segVerOrden(oc){closeModal();const o=segOrdenes().find(z=>z.oc===oc);if(!o)return;const s=document.getElementById('searchInput');if(s)s.value='';segIr('ordenes','Todas');segAbierta=o.id;render();const f=document.querySelector('.seg-det');if(f&&f.previousElementSibling)f.previousElementSibling.scrollIntoView({block:'center'});}
+/* Columnas ordenables: toca el encabezado */
+const SEG_MES={ene:1,feb:2,mar:3,abr:4,may:5,jun:6,jul:7,ago:8,sep:9,oct:10,nov:11,dic:12};
+function segValor(td){
+  const t=((td.dataset.v??(td.firstElementChild&&td.childNodes[0].nodeType===1?td.firstElementChild.textContent:td.childNodes[0]&&td.childNodes[0].textContent))||'').trim();
+  if(!t||t==='—'||/^sin /.test(t))return null;
+  const f=t.match(/^(\d{1,2}) (?:de )?([a-z]{3,4})\.? (?:de )?(\d{2,4})$/i),mm=f&&SEG_MES[f[2].toLowerCase().slice(0,3)];if(mm)return (+f[3]%100)*10000+mm*100+ +f[1];
+  const n=t.replace(/^OC /,'').match(/^\$?\s?(-?[\d.]+(?:,\d+)?)( (kg|mm|lám\.?|de [\d.]+))?$/);return n?+n[1].replace(/\./g,'').replace(',','.'):t.toLowerCase();
+}
+const segComp=(a,b,d)=>a==null?(b==null?0:1):b==null?-1:(typeof a==='number'&&typeof b==='number'?a-b:String(a).localeCompare(String(b),'es',{numeric:true}))*d;
+function segOrdena(i){const o=segOrd[segTab];segOrd[segTab]=o&&o.i===i?(o.d===1?{i,d:-1}:null):{i,d:1};const y=scrollY;render();scrollTo(0,y);}
+function segTrasPintar(){
+  if(VIEW!=='seguimiento')return;const tb=document.querySelector('#content .seg-tab');if(!tb)return;const o=segOrd[segTab];
+  tb.querySelectorAll('thead th').forEach((th,i)=>{if(!th.textContent.trim())return;const on=o&&o.i===i;th.innerHTML=`<button class="seg-th${on?' on':''}" onclick="segOrdena(${i})">${esc(th.textContent)}<span aria-hidden="true">${on?(o.d===1?'↑':'↓'):''}</span></button>`;th.setAttribute('aria-sort',on?(o.d===1?'ascending':'descending'):'none');});
+  if(!o||segTab==='costos')return;const b=tb.tBodies[0],g=[];
+  [...b.rows].forEach(r=>{if(r.classList.contains('seg-det')&&g.length)g[g.length-1].r.push(r);else g.push({r:[r],v:r.cells[o.i]?segValor(r.cells[o.i]):null});});
+  g.sort((x,y)=>segComp(x.v,y.v,o.d)).forEach(x=>b.append(...x.r));
 }
 /* Carga de los paquetes que se arman desde el correo y CypCut (JSON). Las
    devoluciones ya registradas no se pisan: solo entran las que no existan. */
