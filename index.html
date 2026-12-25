@@ -2072,7 +2072,11 @@ tr.rop-tr-color .rop-sub{color:var(--n-600);font-size:12.5px}
 .seg-clis{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding:2px}.seg-clis button{flex:none;background:var(--n-0);border:1px solid var(--n-200);border-radius:8px;padding:9px 18px;font:inherit;font-size:14px;font-weight:600;color:var(--n-700);cursor:pointer}.seg-clis button:hover{border-color:var(--n-400)}.seg-clis .on{background:var(--sc);color:#fff;border-color:var(--sc);box-shadow:inset 0 -3px 0 var(--sa)}
 .seg-hero{background:var(--sc);color:#fff;border-radius:10px;padding:20px 24px 16px;margin-bottom:16px;border-bottom:4px solid var(--sa)}
 .seg-hero-a{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.seg-logo{height:62px;width:auto;display:block}.seg-hero h2{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.15;color:#fff}.seg-hero p{margin:3px 0 0;font-size:13px;color:#c9c7c2}
-.seg-busca{margin-left:auto;display:flex;flex:0 1 380px}.seg-hero .seg-busca input{flex:1;min-width:0;background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.34)!important;border-right:0!important;border-radius:6px 0 0 6px;padding:10px 12px;font:inherit;font-size:14px}.seg-busca input::placeholder{color:#d2d0cb;opacity:1}
+.seg-busca{margin-left:auto;display:flex;flex:0 1 460px;position:relative}.seg-busca input::-webkit-search-cancel-button{filter:invert(1)}
+#segSug{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:40;background:var(--n-0);color:var(--n-900);border:1px solid var(--n-200);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.24);max-height:min(470px,62vh);overflow:auto;padding:4px}#segSug[hidden]{display:none}#segSug p{margin:0;padding:14px;color:var(--n-600);font-size:13.5px}
+.seg-busca #segSug button{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;color:inherit;border-radius:6px;padding:7px 9px;font-weight:400;white-space:normal}.seg-busca #segSug button:hover,.seg-busca #segSug .on{background:var(--n-100);filter:none}#segSug img,#segSug .seg-sinp{width:72px;height:48px;object-fit:contain;background:#fff;border:1px solid var(--n-200);border-radius:4px}#segSug span{min-width:0}#segSug b{display:block;font-size:13.5px;font-weight:600;overflow-wrap:anywhere}#segSug small{color:var(--n-600);font-size:12.5px}#segSug em{font-style:normal;font-weight:600;font-size:13px}.seg-busca #segSug .seg-todas{display:block;text-align:center;font-weight:600;padding:10px}
+.seg-sinp{display:grid;place-items:center;font-style:normal;font-size:11px;color:#6b6963;text-align:center}.seg-pbar{display:flex;gap:10px;padding:14px 18px;flex-wrap:wrap}.seg-pbar input{flex:1 1 280px;min-width:0}.seg-pbar select{flex:0 1 190px;width:auto}.seg-pbar input,.seg-pbar select{padding:10px 12px;font:inherit;font-size:14px;border:1px solid var(--n-300);border-radius:6px;background:var(--n-0);color:inherit}.seg-pcab{padding:0 18px 10px;font-size:13px}
+.seg-pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:0 18px 18px}.seg-pgrid button{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--n-0);border:1px solid var(--n-200);border-radius:8px;padding:10px;font:inherit;color:inherit;cursor:pointer}.seg-pgrid button:hover{border-color:var(--n-400)}.seg-pimg{display:block;height:130px;background:#fff;border-radius:4px;margin-bottom:4px}.seg-pimg img,.seg-pimg .seg-sinp,.seg-pimg .seg-sinimg{width:100%;height:100%;object-fit:contain;border:0}.seg-pgrid b{font-size:13.5px;line-height:1.35;overflow-wrap:anywhere}.seg-pgrid small{font-size:12.5px;color:var(--n-600)}.seg-pgrid em{font-style:normal;font-size:13px;font-weight:600;margin-top:auto}.seg-pmas{text-align:center;padding:0 0 20px}.seg-hero .seg-busca input{flex:1;min-width:0;background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.34)!important;border-right:0!important;border-radius:6px 0 0 6px;padding:10px 12px;font:inherit;font-size:14px}.seg-busca input::placeholder{color:#d2d0cb;opacity:1}
 .seg-busca button{background:var(--sa);color:#0a0b0c;border:0;border-radius:0 6px 6px 0;padding:0 16px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}.seg-busca button:hover{filter:brightness(1.1)}.seg-hero :focus-visible{outline:2px solid var(--sa);outline-offset:2px}
 .seg-hero-b{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
 .seg-per{display:flex;gap:4px}.seg-per button{background:none;border:0;color:#c9c7c2;font:inherit;font-size:13px;padding:6px 11px;border-radius:6px;cursor:pointer}.seg-per button:hover{background:rgba(255,255,255,.12);color:#fff}.seg-per .on,.seg-per .on:hover{background:var(--sa);color:#0a0b0c;font-weight:600}
@@ -2097,7 +2101,7 @@ tr.rop-tr-color .rop-sub{color:var(--n-600);font-size:12.5px}
 .seg-ficha{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}.seg-fplano img{display:block;width:100%;background:#fff;border:1px solid var(--n-200);border-radius:8px;cursor:zoom-in}.seg-fplano .seg-sinimg{height:260px;border:1px dashed var(--n-300);border-radius:8px}.seg-fnum{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:12px}.seg-fnum span{display:block;font-size:12.5px;color:var(--n-500)}.seg-fnum b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.seg-fnum.chico{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--n-200)}.seg-fnum.chico b{font-size:17px}
 .seg-part{display:flex;gap:2px;height:14px;margin-bottom:8px}.seg-part i{border-radius:3px;background:var(--seg-vino);min-width:3px}.seg-part .pD{background:#c98f00}.seg-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.seg-chips button{background:var(--n-50);border:1px solid var(--n-200);border-radius:6px;padding:5px 9px;font:inherit;font-size:12.5px;color:inherit;cursor:pointer}.seg-chips button:hover{border-color:var(--seg-vino)}.seg-fdev{display:flex;gap:12px;font-size:13px;padding:4px 0}
 @media(max-width:900px){.seg-ficha,.seg-sim{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.seg-hero{padding:16px}.seg-logo{height:46px}.seg-hero h2{font-size:21px}.seg-busca{flex:1 1 100%;margin:0}.seg-hero .seg-busca input{font-size:16px}.seg-hero dl{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:10px}.seg-hero dl div{display:block}.seg-per{width:100%}.seg-per button{flex:1;padding:8px 4px}.seg-bars>button{grid-template-columns:80px 1fr}.seg-cols{padding:10px 8px 12px}.seg-tabs .seg{overflow-x:auto;max-width:100%}}
+@media(max-width:700px){.seg-hero{padding:16px}.seg-logo{height:46px}.seg-hero h2{font-size:21px}.seg-busca{flex:1 1 100%;margin:0}.seg-pgrid{grid-template-columns:1fr 1fr;padding:0 12px 14px;gap:8px}.seg-pbar{padding:12px}.seg-pbar input{font-size:16px;flex-basis:100%}.seg-pbar select{flex:1}.seg-pimg{height:96px}.seg-busca #segSug button{grid-template-columns:56px 1fr auto;gap:9px}#segSug img,#segSug .seg-sinp{width:56px;height:42px}.seg-hero .seg-busca input{font-size:16px}.seg-hero dl{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:10px}.seg-hero dl div{display:block}.seg-per{width:100%}.seg-per button{flex:1;padding:8px 4px}.seg-bars>button{grid-template-columns:80px 1fr}.seg-cols{padding:10px 8px 12px}.seg-tabs .seg{overflow-x:auto;max-width:100%}}
 .seg-imp{font-size:12.5px;padding:4px 2px 20px}.seg-imp label{text-decoration:underline;cursor:pointer}.seg-imp input{position:absolute;opacity:0;width:1px;height:1px}
 :root{--ok-bg:#ecf7ef;--ok-line:#bfe3c9;--warn-bg:#fdf6e3;--warn-line:#f1dc9e;--bad-bg:#fdeeee;--bad-line:#f3c2c2;--info-bg:#eef4fd}
 /* ---- ETAPA 4: MODO OSCURO (data-theme="dark" en <html>; se elige con el botón de la luna) ---- */
@@ -6819,8 +6823,8 @@ function renderSeguimiento(){
   const O=segOrdenes(),dev=segDe('dev'),ab=dev.filter(segAbiertaDev),porConf=dev.filter(d=>d.confirmada===false).length;
   const abiertas=O.filter(o=>o.mios.length&&o.est!=='Completa'),tarde=abiertas.filter(o=>o.tarde);
   const lim=segPer?addDays(today(),-segPer):'',tr=segDe('tra'),vj=tr.filter(t=>(t.fecha||'')>=lim),gasto=vj.reduce((a,t)=>a+(+t.costo||0),0);
-  const T=[['ordenes','Órdenes',O.length],['devoluciones','Devoluciones',dev.length],['transportes','Transportes',tr.length],['material','Material',segDe('prog').length],['planos','Planos',segDe('act').length],['costos','Costos',segDe('cos').length]];
-  const cuerpo={ordenes:segVOrdenes,devoluciones:segVDev,transportes:segVTra,material:segVMat,planos:segVAct,costos:segVCos}[segTab](O);
+  const T=[['ordenes','Órdenes',O.length],['piezas','Piezas',segPiezas().length],['devoluciones','Devoluciones',dev.length],['transportes','Transportes',tr.length],['material','Material',segDe('prog').length],['planos','Planos',segDe('act').length],['costos','Costos',segDe('cos').length]];
+  const cuerpo={ordenes:segVOrdenes,piezas:segVPiezas,devoluciones:segVDev,transportes:segVTra,material:segVMat,planos:segVAct,costos:segVCos}[segTab](O);
   return `<div class="${segEntra?'seg-entra':''}">${segHero(O)}<div class="kpis">
     ${segKpiB('Órdenes abiertas',abiertas.length,`${segNum(abiertas.reduce((a,o)=>a+(o.compartida?0:Math.max(0,o.tot-o.ent)),0))} piezas por entregar`,false,'ordenes','Abiertas')}
     ${segKpiB('Pasadas de la fecha prometida',tarde.length,tarde.length?`La más vieja: ${segEt(tarde.slice().sort((a,b)=>a.prom.localeCompare(b.prom))[0].oc)}`:'Todo va a tiempo',tarde.length>0,'ordenes','Tarde')}
@@ -7088,7 +7092,7 @@ const segN=()=>SEG_NOM[segCli],segPre=()=>segCli.toLowerCase(),segPorRop=()=>seg
 const segEt=n=>n==null||n===''?'—':segPorRop()?'ROP-'+n:'OC '+n;
 const segEts=a=>segPorRop()?a.map(segEt).join(', '):a.join(', ');
 const segPedido=o=>{const r=segPorRop()&&o.mios[0];if(!r)return '';const v=(CACHE.ventas||[]).find(x=>String(x.ropId)===String(r.id)),t=[v&&v.ordenCompra?'OC '+String(v.ordenCompra).replace(/^OC[\s:]*/i,''):'',String(r.subtitulo||'').trim()].filter(Boolean);return t.length===2&&normTxt(t[1]).includes(normTxt(t[0]).replace(/^oc /,''))?t[1]:t.join(' · ');};
-function segCambiar(c){segCli=c;segX=null;segOrd={};segSim=null;const b=document.getElementById('searchInput');if(b&&b.value){b.value='';b.dispatchEvent(new Event('input',{bubbles:true}));}try{localStorage.setItem('db_segcli',c);}catch(e){}segIr('ordenes');}
+function segCambiar(c){segCli=c;segQ='';segPMm='';segPMax=48;segX=null;segOrd={};segSim=null;const b=document.getElementById('searchInput');if(b&&b.value){b.value='';b.dispatchEvent(new Event('input',{bubbles:true}));}try{localStorage.setItem('db_segcli',c);}catch(e){}segIr(segTab==='piezas'?'piezas':'ordenes');}
 /* Nombre -> pieza, para los clientes que no usan referencias T###. Es la misma
    limpieza con la que se armó la base; los nombres raros van en datos.alias. */
 function segLimpia(n){return normTxt(String(n||'')).toUpperCase().replace(/\.(DXF|FS|PDF)\b/g,' ').replace(/\(\d+\)|=\s*\d+\s*UND?\.?|\bCOPIA\b|\d{1,2}[/-]\d{1,2}[/-](20)?\d\d\b|FLAT PATTERN|CHAPA DESPLEGADA|\bCHAPA\b(?= - )/g,' ').replace(/[^A-Z0-9]+/g,'');}
@@ -7110,12 +7114,68 @@ function segHero(O){
   const at=med(R.filter(o=>o.aten).map(o=>Math.max(0,segDias(o.fecha,o.aten)))),pe=med(R.filter(o=>o.est==='Completa'&&o.ult).map(o=>Math.max(0,segDias(o.fecha,o.ult))));
   const ent=R.reduce((a,o)=>a+(o.compartida?0:segPorRop()&&o.sinPiezas?o.tot:o.ent),0);
   return `<nav class="seg-clis" aria-label="Cliente">${Object.entries(SEG_NOM).map(([k,x])=>`<button class="${k===segCli?'on':''}" ${k===segCli?'aria-current="true"':''} style="--sc:${x.fondo||'#0a0b0c'};--sa:${x.tono||'#ffef00'}" onclick="segCambiar('${k}')">${esc(x.n)}</button>`).join('')}</nav><section class="seg-hero" style="--sc:${c.fondo||'#0a0b0c'};--sa:${c.tono||'#ffef00'}" aria-label="Cliente ${esc(c.n)}"><div class="seg-hero-a">${c.sinLogo?'':`<img class="seg-logo" data-seg="${segPre()}/logo.webp" data-opc="1" alt="${esc(c.n)}">`}<div><h2>${esc(c.n)}</h2><p>${c.r}</p></div>
-    <form class="seg-busca" onsubmit="event.preventDefault();segBuscar(this.q)"><input name="q" list="segTodas" placeholder="Ver una pieza, ej. ${esc(c.ej)}" aria-label="Buscar una pieza de ${esc(c.n)}" autocomplete="off" onchange="segBuscar(this)"><datalist id="segTodas">${segDe('cos').map(x=>`<option value="${esc(x.pieza)}">`).join('')}</datalist><button type="submit">Ver ficha</button></form></div>
+    <form class="seg-busca" role="search" onsubmit="event.preventDefault();segBuscar(this.q)"><input name="q" type="search" role="combobox" aria-expanded="false" aria-controls="segSug" aria-autocomplete="list" placeholder="Buscar pieza, ej. ${esc(c.ej)}" aria-label="Buscar una pieza de ${esc(c.n)}" autocomplete="off" oninput="segSugiere(this)" onfocus="segSugiere(this)" onkeydown="segTecla(event,this)" onblur="setTimeout(segCierraSug,160)"><button type="submit">Buscar</button><div id="segSug" role="listbox" aria-label="Piezas encontradas" hidden></div></form></div>
     <div class="seg-hero-b"><div class="seg-per" role="group" aria-label="Periodo">${[[30,'30 días'],[90,'90 días'],[365,'12 meses'],[0,'Todo']].map(([n,l])=>`<button class="${segPer===n?'on':''}" aria-pressed="${segPer===n}" onclick="segPer=${n};segX=null;render()">${l}</button>`).join('')}</div>
     <dl><div><dt>Órdenes recibidas</dt><dd>${segNum(R.length)}</dd></div><div><dt>Piezas entregadas</dt><dd>${segNum(ent)}</dd></div><div><dt>${segPorRop()?'Días hasta programar':'Días hasta la ROP'}</dt><dd>${at}</dd></div><div><dt>Días hasta entregar</dt><dd>${pe}</dd></div></dl></div></section>`;
 }
 function segKpiB(l,v,m,mal,tab,fil){const on=segTab===tab&&segFil===fil;return `<button class="kpi kpi-btn${on?' on':''}" aria-pressed="${on}" onclick="segIr('${tab}','${on?'Todas':fil}')"><div class="k-lbl">${l}</div><div class="k-val tnum${mal?' seg-rojo':''}">${v}</div><div class="k-meta">${m}</div></button>`;}
-function segBuscar(i){const v=i.value.trim();if(!v)return;let x=segBuscaC(segCostos().m,v);if(!x){const L=Object.values(segCostos().m).filter(z=>normTxt(z.c.pieza).includes(normTxt(v)));if(L.length===1)x=L[0];else if(L.length){i.value='';segIr('costos','Todas');const b=document.getElementById('searchInput');if(b){b.value=v;b.dispatchEvent(new Event('input',{bubbles:true}));}render();toast(L.length+' piezas con '+v);return;}}if(!x){toast('No encontré la pieza '+v+' de '+segN().n);return;}i.value='';i.blur();segFicha(x.c.pieza);}
+/* ---- buscador de piezas ----
+   Junta la base de costos, las piezas de las ROP y las de los planos. Encuentra por
+   referencia, por palabras en cualquier orden, por espesor y por medida (1200x800). */
+let SEG_P=null,segQ='',segPMm='',segPOrd='pedidas',segPMax=48;
+const segJunta=t=>normTxt(t).replace(/,/g,'.').replace(/[^a-z0-9.]+/g,'');
+function segPiezas(){
+  if(SEG_P&&SEG_P.cli===segCli&&SEG_P.cos===SEG.cos&&SEG_P.act===SEG.act&&SEG_P.rop===CACHE.rop)return SEG_P.L;
+  const m=segCostos().m,P={},de=(n,crear)=>{const x=segBuscaC(m,n),k=x?'c'+x.c.id:'n'+segClaveC(n);return P[k]||(crear?P[k]={n:x?x.c.pieza:String(n).trim(),x,ped:0,ops:new Set(),tx:new Set(),plan:null}:null);};
+  Object.values(m).forEach(x=>{P['c'+x.c.id]=P['c'+x.c.id]||{n:x.c.pieza,x,ped:0,ops:new Set(),tx:new Set([x.c.dxf||'']),plan:null};});
+  segRops().forEach(r=>(r.piezas||[]).forEach(p=>{if(!String(p.desc||'').trim())return;const z=de(p.desc,1);z.ped+=+p.cant||0;z.ops.add(r.rop);z.tx.add(p.desc);}));
+  segDe('act').slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))).forEach(a=>(a.piezas||[]).forEach(p=>{const z=de(p.n,1);z.tx.add(p.n);if(p.k&&!z.plan)z.plan=p.k;}));
+  Object.values(P).forEach(z=>{if(!z.plan&&z.x&&z.x.kit){const h=P['c'+z.x.kit[0][0].c.id];z.plan=h&&h.plan;}});
+  const L=Object.values(P);L.forEach(z=>{const a=z.x&&z.x.a,mm=a&&+a.mm?segNumMm(a.mm)+'mm':'',d=a&&+a.largo?[Math.round(a.largo),Math.round(a.ancho)]:null;z.mm=a&&+a.mm||0;z.tx=' '+[z.n,...z.tx,mm,d?d[0]+'x'+d[1]+' '+d[1]+'x'+d[0]:'',...z.ops].map(segJunta).join(' ');z.kn=segJunta(z.n);});
+  SEG_P={cli:segCli,cos:SEG.cos,act:SEG.act,rop:CACHE.rop,L};return L;
+}
+function segHalla(v){
+  const t=normTxt(v).replace(/(\d)\s*[x×*]\s*(?=\d)/g,'$1x').split(/\s+/).map(segJunta).filter(Boolean),L=segPiezas();if(!t.length)return L.slice();
+  const e=segBuscaC(segCostos().m,v),q=t.join('');
+  const pts=z=>(e&&z.x===e?8:0)+(z.kn===q?6:0)+(z.kn.startsWith(q)?3:0)+(z.kn.includes(q)?2:0)+(t.every(p=>z.kn.includes(p))?3:0)+(z.ped?1:0);
+  return L.filter(z=>(e&&z.x===e)||t.every(p=>z.tx.includes(p))).map(z=>[pts(z),z]).sort((a,b)=>b[0]-a[0]||b[1].ped-a[1].ped||a[1].n.localeCompare(b[1].n,'es',{numeric:true})).map(z=>z[1]);
+}
+const segPDat=z=>{const a=z.x&&z.x.a;return [z.mm?segNumMm(z.mm)+' mm':'',a&&+a.largo?segNum(a.largo)+' × '+segNum(a.ancho):'',z.ped?segNum(z.ped)+' pedidas':''].filter(Boolean).join(', ')||'Sin medidas en la base';};
+const segMini=z=>z.plan?`<img data-seg="${segPre()}/planos/${esc(z.plan)}_1.webp" alt="">`:'<i class="seg-sinp">Sin plano</i>';
+let segSugT=0;
+function segSugiere(i){
+  clearTimeout(segSugT);segSugT=setTimeout(()=>{
+    const c=document.getElementById('segSug'),v=i.value.trim();if(!c)return;if(!v){segCierraSug();return;}
+    const L=segHalla(v);c.innerHTML=L.slice(0,7).map((z,n)=>`<button type="button" role="option" id="segS${n}" aria-selected="false" tabindex="-1" onmousedown="event.preventDefault()" onclick="segAbreP('${escJs(z.n)}')">${segMini(z)}<span><b>${esc(z.n)}</b><small>${segPDat(z)}</small></span><em>${z.x&&z.x.costo!=null?COP(z.x.costo):''}</em></button>`).join('')+(L.length>7?`<button type="button" class="seg-todas" tabindex="-1" onmousedown="event.preventDefault()" onclick="segVerTodas(document.querySelector('.seg-busca').q.value)">Ver las ${segNum(L.length)} piezas</button>`:L.length?'':`<p>Ninguna pieza de ${esc(segN().n)} coincide con "${esc(v)}".</p>`);
+    c.hidden=false;i.setAttribute('aria-expanded','true');i.removeAttribute('aria-activedescendant');segPintarImgs();
+  },120);
+}
+function segCierraSug(){clearTimeout(segSugT);const c=document.getElementById('segSug');if(!c)return;c.hidden=true;const i=document.querySelector('.seg-busca input');if(i){i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant');}}
+function segTecla(e,i){
+  const c=document.getElementById('segSug');if(e.key==='Escape'){segCierraSug();return;}if(!c||c.hidden||!/^Arrow(Up|Down)$|^Enter$/.test(e.key))return;
+  const B=[...c.querySelectorAll('button')],n=B.findIndex(b=>b.classList.contains('on'));
+  if(e.key==='Enter'){if(n>=0){e.preventDefault();B[n].click();}return;}
+  if(!B.length)return;e.preventDefault();const k=(n<0?(e.key==='ArrowDown'?0:B.length-1):(n+(e.key==='ArrowDown'?1:-1)+B.length)%B.length);
+  B.forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-selected',j===k);});B[k].scrollIntoView({block:'nearest'});if(B[k].id)i.setAttribute('aria-activedescendant',B[k].id);
+}
+function segAbreP(n){const i=document.querySelector('.seg-busca input');if(i){i.value='';i.blur();}segCierraSug();segFicha(n);}
+function segVerTodas(v){segQ=v.trim();segPMm='';segPMax=48;segIr('piezas');}
+function segBuscar(i){
+  const v=i.value.trim();if(!v){segVerTodas('');return;}
+  const e=segBuscaC(segCostos().m,v),L=segHalla(v);if(e||L.length===1){segAbreP(e?e.c.pieza:L[0].n);return;}
+  if(!L.length){toast('No encontré "'+v+'" en las piezas de '+segN().n);return;}segCierraSug();segVerTodas(v);
+}
+function segPRes(){
+  const F={'Todas':()=>1,'Con órdenes':z=>z.ped>0,'Con plano':z=>z.plan,'Sin costo':z=>!z.x||z.x.costo==null};
+  const L=segHalla(segQ).filter(z=>match({p:z.tx,n:z.n})).filter(F[segFil]||F.Todas).filter(z=>!segPMm||z.mm===+segPMm);
+  if(segPOrd==='nombre')L.sort((a,b)=>a.n.localeCompare(b.n,'es',{numeric:true}));else if(segPOrd==='costo')L.sort((a,b)=>((b.x&&b.x.costo)||0)-((a.x&&a.x.costo)||0));else if(!segQ)L.sort((a,b)=>b.ped-a.ped||a.n.localeCompare(b.n,'es',{numeric:true}));
+  return `<div class="seg-pcab muted" role="status">${segNum(L.length)} ${L.length===1?'pieza':'piezas'}${segQ?` con "${esc(segQ)}"`:''}</div>${L.length?`<div class="seg-pgrid">${L.slice(0,segPMax).map(z=>`<button onclick="segFicha('${escJs(z.n)}')"><span class="seg-pimg">${segMini(z)}</span><b>${esc(z.n)}</b><small>${segPDat(z)}</small><em>${z.x&&z.x.costo!=null?'Costo '+COP(z.x.costo):'Sin costo calculado'}</em></button>`).join('')}</div>`:'<div class="empty"><div>Ninguna pieza coincide. Prueba con menos palabras o quita el filtro de espesor.</div></div>'}${L.length>segPMax?`<div class="seg-pmas"><button class="btn ghost" onclick="segPMax+=48;segPAct()">Ver más piezas (faltan ${segNum(L.length-segPMax)})</button></div>`:''}`;
+}
+function segPAct(){const c=document.getElementById('segPRes');if(c){c.innerHTML=segPRes();segPintarImgs();}}
+function segVPiezas(){
+  const mm=[...new Set(segPiezas().map(z=>z.mm).filter(Boolean))].sort((a,b)=>a-b);
+  return segFiltro(['Todas','Con órdenes','Con plano','Sin costo'])+`<div class="panel seg-pz"><div class="seg-pbar"><input type="search" value="${esc(segQ)}" placeholder="Referencia, nombre, medida o ROP" aria-label="Buscar en las piezas de ${esc(segN().n)}" oninput="segQ=this.value.trim();segPMax=48;clearTimeout(segSugT);segSugT=setTimeout(segPAct,140)"><select aria-label="Espesor" onchange="segPMm=this.value;segPMax=48;segPAct()"><option value="">Todos los espesores</option>${mm.map(x=>`<option value="${x}"${+segPMm===x?' selected':''}>${segNumMm(x)} mm</option>`).join('')}</select><select aria-label="Orden" onchange="segPOrd=this.value;segPAct()">${[['pedidas','Más pedidas'],['nombre','Por nombre'],['costo','Mayor costo']].map(([k,l])=>`<option value="${k}"${segPOrd===k?' selected':''}>${l}</option>`).join('')}</select></div><div id="segPRes">${segPRes()}</div></div>`;
+}
 /* Órdenes por semana (o por mes cuando el periodo es largo) */
 function segGraf(O){
   const mes=!segPer||segPer>120,lim=segPer?addDays(today(),-segPer):'',k=o=>mes?segDia(o.fecha).slice(0,7):segLunes(o.fecha),g={};
