@@ -6969,6 +6969,9 @@ const segNumMm=x=>String(+x).replace('.',',');
 const segTiempo=s=>{if(s==null)return '—';s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h} h ${m} min`:m?`${m} min ${s%60} s`:`${s} s`;};
 const segClaveC=n=>{let k=segClave(String(n||'').replace(/\.dxf$/i,'').replace(/\(\d+\)/g,''));return k;};
 let SEG_C=null;
+/* Golpe proporcional al largo de la línea de doblez, entre golpe y golpeMax */
+function segGolpe(T,l){const a=+T.golpe||0,b=+T.golpeMax||a,m=+T.golpeMin1||0,n=+T.golpeMax1||0;return !(l>0)||!(n>m)?a:a+(b-a)*Math.min(1,Math.max(0,(l-m)/(n-m)));}
+const segLargos=a=>{const l=(Array.isArray(a.golpes_largos)?a.golpes_largos:[]).map(Number);return l.length?l:Array(+a.golpes||0).fill(0);};
 function segCostos(){
   if(SEG_C&&SEG_C.de===SEG.cos&&SEG_C.pr===SEG.prog&&SEG_C.ta===SEG.tar&&SEG_C.g===TARIFAS.laserOxigeno+'|'+TARIFAS.laserAire)return SEG_C;
   const T=((SEG.tar.find(t=>t.id===segCli)||{}).datos)||{mm:{}},m={},tar=TARIFAS;
@@ -6981,7 +6984,7 @@ function segCostos(){
   });
   Object.values(m).forEach(x=>{
     if(x.s==null)return;x.seg=x.s*x.f;const gas=x.t.gas==='aire'?tar.laserAire:tar.laserOxigeno;
-    x.laser=x.seg/60*gas;x.dob=(+x.a.golpes||0)*(+T.golpe||0);x.costo=x.laser+x.dob;x.venta=x.laser/(tar.mLaser||.6)+x.dob/(tar.mProcesos||.6);
+    x.laser=x.seg/60*gas;x.dob=segLargos(x.a).reduce((s,l)=>s+segGolpe(T,l),0);x.costo=x.laser+x.dob;x.venta=x.laser/(tar.mLaser||.6)+x.dob/(tar.mProcesos||.6);
   });
   return SEG_C={de:SEG.cos,pr:SEG.prog,ta:SEG.tar,g:tar.laserOxigeno+'|'+tar.laserAire,m,T};
 }
@@ -6995,15 +6998,15 @@ function segVCos(){
   const F={'Todas':()=>1,'Lista por debajo del costo':x=>x.costo&&x.lista&&x.lista<x.costo,'Con tiempo real':x=>x.real,'Por revisar':x=>(x.c.alertas||[]).length||x.costo==null,'Con doblez':x=>+x.a.golpes>0};
   const L=X.filter(x=>match({p:x.c.pieza,d:x.c.dxf,m:x.a.mm+' mm'})).filter(F[segFil]||F.Todas).sort((a,b)=>a.c.pieza.localeCompare(b.c.pieza,'es',{numeric:true}));
   const con=X.filter(x=>x.costo&&x.lista),bajo=con.filter(x=>x.lista<x.costo).length;
-  return segFiltro(Object.keys(F))+`<div class="panel"><div class="panel-h"><h3>Con qué se calcula</h3><div class="spacer"></div><button class="btn ghost sm" onclick="segFormTar()">Cambiar velocidades y golpe</button></div><div class="seg-tar">${Object.keys(T.mm).sort((a,b)=>a-b).map(k=>{const t=T.mm[k];return `<div><b>${segNumMm(k)} mm</b><span>${segNumMm(t.v)} mm/s, ${segNumMm(t.p)} s por pique</span><small class="muted">${esc(t.f)}</small></div>`;}).join('')}</div><div class="muted seg-nota">Costo = minutos de corte por ${COP(TARIFAS.laserOxigeno)} con oxígeno o ${COP(TARIFAS.laserAire)} con aire, más ${COP(T.golpe)} por golpe. Las piezas marcadas Tiempo real usan el reporte de su programa; las demás, el tiempo calculado. El material lo pone el cliente. No incluye montaje, transporte ni garantías. En ${bajo} de ${con.length} piezas el precio de lista no cubre el costo calculado.</div></div>`
+  return segFiltro(Object.keys(F))+`<div class="panel"><div class="panel-h"><h3>Con qué se calcula</h3><div class="spacer"></div><button class="btn ghost sm" onclick="segFormTar()">Cambiar velocidades y golpe</button></div><div class="seg-tar">${Object.keys(T.mm).sort((a,b)=>a-b).map(k=>{const t=T.mm[k];return `<div><b>${segNumMm(k)} mm</b><span>${segNumMm(t.v)} mm/s, ${segNumMm(t.p)} s por pique</span><small class="muted">${esc(t.f)}</small></div>`;}).join('')}</div><div class="muted seg-nota">Costo = minutos de corte por ${COP(TARIFAS.laserOxigeno)} con oxígeno o ${COP(TARIFAS.laserAire)} con aire, más ${+T.golpeMax>+T.golpe?`${COP(T.golpe)} a ${COP(T.golpeMax)} por golpe, según el largo del doblez (${segNum(T.golpeMin1)} a ${segNum(T.golpeMax1)} mm)`:COP(T.golpe)+' por golpe'}. Las piezas marcadas Tiempo real usan el reporte de su programa; las demás, el tiempo calculado. El material lo pone el cliente. No incluye montaje, transporte ni garantías. En ${bajo} de ${con.length} piezas el precio de lista no cubre el costo calculado.</div></div>`
   +panel('Costo por pieza',`${L.length} de ${X.length}`,`<table class="seg-tab"><thead><tr><th>Pieza</th><th class="num">Espesor</th><th class="num">Corte</th><th class="num">Tiempo</th><th class="num">Golpes</th><th class="num">Costo</th><th class="num">Precio con utilidad</th><th class="num">Lista 2026</th><th class="num">Último cobrado</th></tr></thead><tbody>${L.slice(0,segCosMax).map(x=>`<tr class="seg-fila" onclick="segFormCos('${escJs(x.c.id)}')"><td><strong>${esc(x.c.pieza)}</strong>${x.real?' <span class="tag">Tiempo real</span>':''}${(x.c.alertas||[]).length?' <span class="tag seg-urg">Revisar</span>':''}</td><td class="num tnum">${x.a.mm?segNumMm(x.a.mm)+' mm':'—'}</td><td class="num tnum">${segNum(x.a.corte)} mm<div class="muted seg-sub">${segNum(x.a.contornos)} ${+x.a.contornos===1?'pique':'piques'}</div></td><td class="num tnum">${segTiempo(x.seg)}</td><td class="num tnum">${+x.a.golpes||0}</td><td class="num tnum"><strong>${x.costo!=null?COP(x.costo):'—'}</strong></td><td class="num tnum">${x.venta!=null?COP(x.venta):'—'}</td><td class="num tnum ${x.costo&&x.lista&&x.lista<x.costo?'seg-rojo':''}">${x.lista?COP(x.lista):'—'}${x.costo&&x.lista?`<div class="seg-sub">${Math.round((1-x.costo/x.lista)*100)} % de margen</div>`:''}</td><td class="num tnum">${x.cob?COP(x.cob.v)+`<div class="muted seg-sub">${esc(x.cob.r)}</div>`:'—'}</td></tr>`).join('')||emptyRow(9)}</tbody></table>${L.length>segCosMax?`<div style="padding:12px 18px"><button class="btn ghost sm" onclick="segCosMax+=200;render()">Ver más (${L.length-segCosMax})</button></div>`:''}`);
 }
 function segFormCos(id){
   const x=Object.values(segCostos().m).find(y=>y.c.id===id);if(!x)return;const a=x.a,c=x.c;SEG_F={t:'cos',id};
   const f=(k,l,v,paso)=>`<div class="field"><label>${l}</label><input type="number" min="0" step="${paso||'any'}" id="sg_${k}" value="${v??''}"></div>`;
   segAbrir('Costo de '+c.pieza,`<div class="fgrid">${(c.alertas||[]).map(t=>`<div class="field full"><div class="seg-al">${esc(t)}</div></div>`).join('')}
-    <div class="field full"><table class="seg-int"><tbody>${x.costo==null?'<tr><td>Falta el espesor o su velocidad para calcular el costo.</td></tr>':[['Tiempo de corte',segTiempo(x.seg)+(x.real?` (del programa ${esc(x.real.archivo.replace(/\.lxds$/i,''))})`:' (calculado)')],['Corte láser',COP(x.laser)],[`Doblez, ${+a.golpes||0} ${+a.golpes===1?"golpe":"golpes"}`,COP(x.dob)],['Costo',`<strong>${COP(x.costo)}</strong>`],['Precio con utilidad',`<strong>${COP(x.venta)}</strong>`]].map(r=>`<tr><td>${r[0]}</td><td class="num tnum">${r[1]}</td></tr>`).join('')}</tbody></table></div>
-    ${f('mm','Espesor en mm',a.mm)}${f('corte','Largo de corte en mm',a.corte)}${f('contornos','Piques',a.contornos,1)}${f('marcado','Marcado en mm',a.marcado)}${f('golpes','Golpes de doblez',a.golpes,1)}${f('precio_lista','Precio de lista 2026',a.precio_lista)}
+    <div class="field full"><table class="seg-int"><tbody>${x.costo==null?'<tr><td>Falta el espesor o su velocidad para calcular el costo.</td></tr>':[['Tiempo de corte',segTiempo(x.seg)+(x.real?` (del programa ${esc(x.real.archivo.replace(/\.lxds$/i,''))})`:' (calculado)')],['Corte láser',COP(x.laser)],[`Doblez, ${+a.golpes||0} ${+a.golpes===1?"golpe":"golpes"}${+a.golpes?': '+segLargos(a).map(l=>`${l?segNum(l)+' mm':'sin largo'} ${COP(segGolpe(segCostos().T,l))}`).join(', '):''}`,COP(x.dob)],['Costo',`<strong>${COP(x.costo)}</strong>`],['Precio con utilidad',`<strong>${COP(x.venta)}</strong>`]].map(r=>`<tr><td>${r[0]}</td><td class="num tnum">${r[1]}</td></tr>`).join('')}</tbody></table></div>
+    ${f('mm','Espesor en mm',a.mm)}${f('corte','Largo de corte en mm',a.corte)}${f('contornos','Piques',a.contornos,1)}${f('marcado','Marcado en mm',a.marcado)}<div class="field"><label>Largo de cada doblez en mm</label><input id="sg_largos" value="${segLargos(a).join(' + ')}" placeholder="131 + 84"></div>${f('precio_lista','Precio de lista 2026',a.precio_lista)}
     <div class="field full"><div class="muted seg-sub">${esc(c.dxf)}<br>${segNum(a.largo)} × ${segNum(a.ancho)} mm${c.kg?` · ${segNumMm((+c.kg).toFixed(2))} kg`:''}${c.golpes_fuente?` · golpes leídos del ${esc(c.golpes_fuente)}`:''}</div></div></div>`,
   `${Object.keys(c.ajuste||{}).length?`<button class="btn ghost" onclick="segGuardarCos(true)">Volver a lo medido</button>`:''}<button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" id="segG" onclick="segGuardarCos()">Guardar</button>`);
 }
@@ -7014,7 +7017,12 @@ async function segActualiza(tabla,id,datos,msg){
 }
 function segGuardarCos(quitar){
   const c=SEG.cos.find(x=>x.id===SEG_F.id),aj={};
-  if(!quitar)for(const k of ['mm','corte','contornos','marcado','golpes','precio_lista']){const t=segV('sg_'+k),v=t===''?null:+t;if(v!==(c[k]==null?null:+c[k]))aj[k]=v;}
+  if(!quitar)for(const k of ['mm','corte','contornos','marcado','precio_lista']){const t=segV('sg_'+k),v=t===''?null:+t;if(v!==(c[k]==null?null:+c[k]))aj[k]=v;}
+  if(!quitar){
+    const t=segV('sg_largos').trim(),l=t?t.split(/[+;\s]+/).filter(Boolean).map(z=>+z.replace(',','.')):[];
+    if(l.some(z=>!(z>=0))){toast('Escribe los largos separados por +, por ejemplo 131 + 84');return;}
+    if(l.join()!==segLargos(c).join()){aj.golpes_largos=l;aj.golpes=l.length;}
+  }
   segActualiza('cli_costos',c.id,{ajuste:aj,updated_at:new Date().toISOString()},'Costo actualizado');
 }
 function segFormTiempo(id){
@@ -7026,11 +7034,12 @@ function segFormTiempo(id){
 function segGuardarTiempo(){const t=(+segV('sg_h')||0)*3600+(+segV('sg_m')||0)*60+(+segV('sg_s')||0);segActualiza('cli_programas',SEG_F.id,{tiempo_seg:t||null,tiempo_fuente:t?'Reporte de CypCut':null},t?'Tiempo guardado':'Tiempo quitado');}
 function segFormTar(){
   const T=segCostos().T;SEG_F={t:'tar'};
-  segAbrir('Velocidades y golpe',`<div class="fgrid"><div class="field"><label>Costo por golpe</label><input type="number" min="0" id="sg_golpe" value="${+T.golpe||0}"></div></div><table class="seg-int"><thead><tr><th>Espesor</th><th>mm por segundo</th><th>Segundos por pique</th><th>De dónde sale</th></tr></thead><tbody>${Object.keys(T.mm).sort((a,b)=>a-b).map(k=>`<tr class="sg-tr" data-k="${k}"><td>${segNumMm(k)} mm</td><td><input type="number" step="any" min="0.1" class="sg-v" value="${T.mm[k].v}"></td><td><input type="number" step="any" min="0" class="sg-p" value="${T.mm[k].p}"></td><td><input class="sg-f" value="${esc(T.mm[k].f)}"></td></tr>`).join('')}</tbody></table>`,
+  segAbrir('Velocidades y golpe',`<div class="fgrid">${[['golpe','Golpe más corto, costo'],['golpeMin1','Largo del más corto en mm'],['golpeMax','Golpe más largo, costo'],['golpeMax1','Largo del más largo en mm']].map(([k,l])=>`<div class="field"><label>${l}</label><input type="number" min="0" id="sg_${k}" value="${+T[k]||0}"></div>`).join('')}</div><table class="seg-int"><thead><tr><th>Espesor</th><th>mm por segundo</th><th>Segundos por pique</th><th>De dónde sale</th></tr></thead><tbody>${Object.keys(T.mm).sort((a,b)=>a-b).map(k=>`<tr class="sg-tr" data-k="${k}"><td>${segNumMm(k)} mm</td><td><input type="number" step="any" min="0.1" class="sg-v" value="${T.mm[k].v}"></td><td><input type="number" step="any" min="0" class="sg-p" value="${T.mm[k].p}"></td><td><input class="sg-f" value="${esc(T.mm[k].f)}"></td></tr>`).join('')}</tbody></table>`,
   `<button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" id="segG" onclick="segGuardarTar()">Guardar</button>`);
 }
 function segGuardarTar(){
-  const T=JSON.parse(JSON.stringify(segCostos().T));T.golpe=+segV('sg_golpe')||0;
+  const T=JSON.parse(JSON.stringify(segCostos().T));for(const k of ['golpe','golpeMin1','golpeMax','golpeMax1'])T[k]=+segV('sg_'+k)||0;
+  if(T.golpeMax<T.golpe||T.golpeMax1<=T.golpeMin1){toast('El golpe más largo debe costar y medir más que el más corto');return;}
   for(const r of document.querySelectorAll('.sg-tr')){const v=+r.querySelector('.sg-v').value,p=+r.querySelector('.sg-p').value;if(!(v>0)||p<0){toast('La velocidad debe ser mayor que cero');return;}Object.assign(T.mm[r.dataset.k],{v,p,f:r.querySelector('.sg-f').value.trim()});}
   segActualiza('cli_tarifas',segCli,{datos:T,updated_at:new Date().toISOString()},'Costos recalculados');
 }
