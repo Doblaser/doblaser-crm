@@ -2429,7 +2429,7 @@ body:has(#firmaLayer.show) #atlasBtn,body:has(#neLayer.show) #atlasBtn,body:has(
 <style id="visor-9il">
 /* Visor de anidación (9il): lámina a escala, un color y un nombre por pieza */
 :root{--nv0:#f2a9a0;--nv1:#a5d6b7;--nv2:#a9cdf0;--nv3:#f3d58a;--nv4:#cdb8ec;--nv5:#9fdcdc;--nv6:#f5bf8f;--nv7:#efb0d3;--nv8:#cfdc91;--nv9:#c9bfae}
-.nv-s{display:block;width:100%;height:100%;touch-action:none;user-select:none}.nv-s .hoja{fill:#e4e6ea;stroke:#30343a;stroke-width:2;vector-effect:non-scaling-stroke}.nv-s .aprox{stroke-dasharray:7 5}.nv-s .p path{stroke:#30343a;stroke-width:1;vector-effect:non-scaling-stroke}.nv-s .p .h{fill:#e4e6ea;stroke-width:.8}.nv-s .suelto path{fill:none;stroke:#6b7078;stroke-width:1;vector-effect:non-scaling-stroke}
+.nv-s{display:block;width:100%;height:100%;touch-action:none;user-select:none}.nv-s .hoja{fill:#e4e6ea;stroke:#30343a;stroke-width:2;vector-effect:non-scaling-stroke}.nv-s .aprox{stroke-dasharray:7 5}.nv-s .p path{stroke:#30343a;stroke-width:1;vector-effect:non-scaling-stroke}.nv-s .p .h{fill:#e4e6ea;stroke-width:.8}.nv-s .p .l{fill:none;stroke-width:.7}.nv-s .suelto path{fill:none;stroke:#6b7078;stroke-width:1;vector-effect:non-scaling-stroke}
 .nv-s text{font-weight:650;fill:#16181b;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:rgba(255,255,255,.72);stroke-width:.2em;stroke-linejoin:round;pointer-events:none}.nv-s .cota{stroke:none;fill:var(--n-600);font-weight:500}.nv-s.sel .p{opacity:.2}.nv-s.sel .p.on{opacity:1}.nv-s.sel .p.on>path:first-child{stroke-width:2.2}.nv-s .p{transition:opacity .15s}
 .nv-mini{display:block;height:150px;padding:8px;background:var(--n-0)}.nv-mini svg{touch-action:auto}.nv-mini .p path{stroke-width:.6}.nv-mini img{height:134px!important;padding:0!important}.nv-mini:empty{background:linear-gradient(100deg,var(--n-100) 40%,var(--n-50) 50%,var(--n-100) 60%) 0/200% 100%}
 .seg-lams figure:focus-visible{outline:2px solid var(--n-900);outline-offset:2px}
@@ -7640,7 +7640,7 @@ document.addEventListener('dragend',()=>{prArr=null;document.querySelectorAll('.
 
 /* ---- Visor de anidación (9il) ----
    Cada lámina es un JSON privado (bucket «clientes», <cliente>/nest/<k>.json) sacado de la geometría real del .lxds.
-   Unidades de medio milímetro. p=[nombre,contorno,huecos,x,y,radio]; nombre -1 = trazos sueltos, -2 = hoja de lámina.
+   Unidades de medio milímetro. p=[nombre,contorno,huecos,x,y,radio,líneas abiertas]; nombre -1 = trazos sueltos, -2 = hoja de lámina.
    Si una lámina no tiene JSON se muestra la imagen vieja. */
 const NV_D={};let nvY=null,nvV=null,nvSel=-1;
 async function nvDatos(r){if(NV_D[r])return NV_D[r];await segFirmar([r]);if(!SEG_URL[r])throw 0;const q=await fetch(SEG_URL[r].u);if(!q.ok)throw 0;return NV_D[r]=await q.json();}
@@ -7648,9 +7648,9 @@ const nvCorto=n=>{if(!n)return'';if(n.length<=14)return n;const m=n.match(/(?:20
 const nvEn=x=>x.toLocaleString('es-CO',{maximumFractionDigits:0});
 function nvSvg(d,mini){
   const c=new Map(),nom=d.n.map((n,i)=>i),m=mini?0:Math.max(60,d.w*.035),cot=Math.max(34,d.w*.014);nom.forEach((n,i)=>c.set(i,`var(--nv${i%10})`));
-  const g=d.p.map(p=>{const[i,o,h,x,y,r]=p;if(i===-2)return `<path class="hoja" d="${o}"/>`;if(i<0)return mini?'':`<g class="suelto"><path d="${h}"/></g>`;
+  const g=d.p.map(p=>{const[i,o,h,x,y,r,l]=p;if(i===-2)return `<path class="hoja" d="${o}"/>`;if(i<0)return mini?'':`<g class="suelto"><path d="${h}"/></g>`;
     const t=mini?'':nvCorto(d.n[i]),f=Math.min(84,Math.max(9,Math.min(r*1.1,r*3.6/Math.max(3,t.length))));
-    return `<g class="p" data-r="${i}"><path d="${o}" fill="${c.get(i)}"/>${h?`<path class="h" d="${h}"/>`:''}${t?`<text x="${x}" y="${y}" font-size="${f.toFixed(1)}">${esc(t)}</text>`:''}</g>`;}).join('');
+    return `<g class="p" data-r="${i}"><path d="${o}" fill="${c.get(i)}"/>${h?`<path class="h" d="${h}"/>`:''}${l&&!mini?`<path class="l" d="${l}"/>`:''}${t?`<text x="${x}" y="${y}" font-size="${f.toFixed(1)}">${esc(t)}</text>`:''}</g>`;}).join('');
   return `<svg class="nv-s" viewBox="${-m-4} ${-m-4} ${d.w+m+8} ${d.h+m+8}" ${mini?'aria-hidden="true"':'role="img" aria-label="Lámina con sus piezas"'}>${d.a===2?'':`<rect class="hoja ${d.a?'aprox':''}" width="${d.w}" height="${d.h}"/>`}${mini||d.a===2?'':`<text class="cota" x="${d.w/2}" y="${-m/2}" font-size="${cot}">${nvEn(d.w/2)} mm</text><text class="cota" transform="translate(${-m/2} ${d.h/2}) rotate(-90)" font-size="${cot}">${nvEn(d.h/2)} mm</text>`}${g}</svg>`;
 }
 let nvObs=null;
@@ -7677,8 +7677,8 @@ async function nvPinta(p){
   if(nvY!==Y)return;
   const n={};D.p.forEach(q=>{if(q[0]>=0)n[q[0]]=(n[q[0]]||0)+1;});const R=Object.entries(n).sort((a,b)=>(!D.n[a[0]]-!D.n[b[0]])||b[1]-a[1]||D.n[a[0]].localeCompare(D.n[b[0]],'es',{numeric:true})),T=R.reduce((a,b)=>a+b[1],0),u=Math.min(100,Math.round(+l.util||0));
   const av=D.a===2?'CypCut guardó varias láminas en este mismo dibujo.':D.a?'El borde punteado es aproximado: el programa no guardó la lámina.':'';
-  document.getElementById('nvLienzo').innerHTML=nvSvg(D)+(av?`<p class="av">${av}</p>`:'')+`<div class="z bt"><button aria-label="Alejar" onclick="nvZoom(1/1.5)">−</button><button onclick="nvAjusta()">Ajustar</button><button aria-label="Acercar" onclick="nvZoom(1.5)">+</button></div>`;
-  d.querySelector('aside').innerHTML=`${u?`<div class="uso"><b style="width:${u}%"></b></div><p class="us">${u} % de la lámina usado, ${100-u} % libre</p>`:''}<h3>${segNum(T)} ${T===1?'pieza':'piezas'}, ${R.length} ${R.length===1?'referencia':'referencias'}</h3><ul>${R.map(([i,c])=>`<li><button class="r" data-r="${i}" aria-pressed="false" onclick="nvElige(${i})"><i style="background:var(--nv${i%10})"></i><span>${esc(D.n[i]||'Sin nombre en CypCut')}</span><b>${segNum(c)}</b></button></li>`).join('')}</ul>`;
+  document.getElementById('nvLienzo').innerHTML=nvSvg(D)+`<div class="z bt"><button aria-label="Alejar" onclick="nvZoom(1/1.5)">−</button><button onclick="nvAjusta()">Ajustar</button><button aria-label="Acercar" onclick="nvZoom(1.5)">+</button></div>`;
+  d.querySelector('aside').innerHTML=`${u?`<div class="uso"><b style="width:${u}%"></b></div><p class="us">${u} % de la lámina usado, ${100-u} % libre</p>`:''}${av?`<p class="us">${av}</p>`:''}<h3>${segNum(T)} ${T===1?'pieza':'piezas'}, ${R.length} ${R.length===1?'referencia':'referencias'}</h3><ul>${R.map(([i,c])=>`<li><button class="r" data-r="${i}" aria-pressed="false" onclick="nvElige(${i})"><i style="background:var(--nv${i%10})"></i><span>${esc(D.n[i]||'Sin nombre en CypCut')}</span><b>${segNum(c)}</b></button></li>`).join('')}</ul>`;
   nvV=null;nvAjusta();nvMano(document.getElementById('nvLienzo'));
 }
 function nvElige(i){
@@ -7757,7 +7757,7 @@ async function leadsMapaPintar(){
   if(!document.getElementById('leafletCss')){const l=document.createElement('link');l.id='leafletCss';l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);}
   try{await cargarLib('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');}catch(e){el.innerHTML='<div class="empty">No se pudo cargar el mapa. Revisa la conexión.</div>';mcG=mcAgrupa(false);mcPintaL();return;}
   if(!el.isConnected)return;if(window._leadsMapa){try{window._leadsMapa.remove();}catch(e){}}
-  mcM=window._leadsMapa=L.map(el,{scrollWheelZoom:false,zoomSnap:.5}).setView(mcVista?mcVista.c:[6.25,-75.55],mcVista?mcVista.z:11);
+  mcM=window._leadsMapa=L.map(el,{scrollWheelZoom:true,zoomSnap:.5,wheelPxPerZoomLevel:90}).setView(mcVista?mcVista.c:[6.25,-75.55],mcVista?mcVista.z:11);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(mcM);mcCapa=L.layerGroup().addTo(mcM);
   const vis=mcVista;mcPintaG();if(!vis)mcEncuadra();mcM.on('zoomend',mcPintaG);mcM.on('moveend',()=>{mcVista={c:mcM.getCenter(),z:mcM.getZoom()};});
 }
