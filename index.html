@@ -2485,7 +2485,7 @@ body:has(#firmaLayer.show) #atlasBtn,body:has(#neLayer.show) #atlasBtn,body:has(
 </style>
 <style id="clientes-9ik">
 /* Clientes clave (9ik): franja de clientes, inicio y panel lateral */
-.sgz{--ci:var(--sc);--ct:var(--sa)}:root[data-theme="dark"] .sgz,:root[data-theme="dark"] #segCajon{--ci:var(--sa);--ct:var(--sc)}#segCajon{--ci:var(--sc);--ct:var(--sa)}
+.sgz{--ci:var(--sc);--ct:var(--sa)}.sgz-cli [style*="#2b2e30"] .seg-logo{mix-blend-mode:lighten}:root[data-theme="dark"] .sgz,:root[data-theme="dark"] #segCajon{--ci:var(--sa);--ct:var(--sc)}#segCajon{--ci:var(--sc);--ct:var(--sa)}
 .sgz-cli{display:flex;gap:6px;margin-bottom:6px;align-items:stretch}
 .sgz-cli>*{background:var(--sc);color:#fff;border-radius:14px;min-width:0;overflow:hidden;border:0}
 :root[data-theme="dark"] .sgz-cli>*{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
@@ -7998,7 +7998,7 @@ function segCifras(O){
 function segFranja(O){
   const[a,b]=segCifras(O),dia=v=>v==null?'—':v.toFixed(1).replace('.',','),c=SEG_NOM[segCli],L=[['Órdenes',segNum(a.n),b&&segNum(b.n)],['Piezas entregadas',segNum(a.p),b&&segNum(b.p)],[segPorRop()?'Días hasta programar':'Días hasta la ROP',dia(a.at),b&&dia(b.at)],['Días hasta entregar',dia(a.pe),b&&dia(b.pe)]];
   return `<nav class="sgz-cli" aria-label="Clientes">${Object.entries(SEG_NOM).map(([k,x])=>{
-    const st=`--sc:${x.fondo||'#0a0b0c'};--sa:${x.tono||'#ffef00'}`;
+    const st=`--sc:${x.fondo||'#2b2e30'};--sa:${x.tono||'#ddd3a4'}`;
     if(k!==segCli){const r=segResumenCli(k);return `<button data-c="${k}" style="${st}" onclick="segCambiar('${k}')"><b>${esc(x.n)}</b><span class="${r.ta?'ta':''}">${r.ta?segPlural(r.ta,'vencida','vencidas'):r.ab?segPlural(r.ab,'abierta','abiertas'):'Sin abiertas'}</span></button>`;}
     return `<section data-c="${k}" class="on" style="${st}" aria-label="${esc(x.n)}, cliente abierto"><div class="sgz-id">${x.sinLogo?`<h2>${esc(x.n)}</h2>`:`<img class="seg-logo" data-seg="${segPre()}/logo.webp" data-opc="1" alt=""><h2 class="${segPre()==='defender'?'':'v'}">${esc(x.n)}</h2>`}</div><dl>${L.map(([t,v,z])=>`<div><dt>${t}</dt><dd>${v}</dd>${z!=null&&z!==false?`<small>antes ${z}</small>`:''}</div>`).join('')}</dl><div class="seg-per" role="group" aria-label="Periodo de las cifras">${[[30,'30 días'],[90,'90 días'],[365,'12 meses'],[0,'Todo']].map(([n,l])=>`<button class="${segPer===n?'on':''}" aria-pressed="${segPer===n}" onclick="segPer=${n};segX=null;dinRe()">${l}</button>`).join('')}</div></section>`;}).join('')}</nav>`;
 }
@@ -8015,7 +8015,7 @@ function renderSeguimiento(){
     :'<div class="panel"><div class="empty"><div>Cargando el seguimiento…</div></div></div>';
   const O=segCambiosO(segOrdenes()),c=SEG_NOM[segCli],nav=segNav(O);
   const cuerpo={inicio:segVInicio,ordenes:segVOrdenes,piezas:segVPiezas,devoluciones:segVDev,transportes:segVTra,material:segVMat,planos:segVAct,costos:segVCos}[segTab](O);
-  return `<div class="sgz ${segEntra?'seg-entra':''}" style="--sc:${c.fondo||'#0a0b0c'};--sa:${c.tono||'#ffef00'}">${segFranja(O)}${nav}<div class="sgz-cuerpo">${cuerpo}</div>
+  return `<div class="sgz ${segEntra?'seg-entra':''}" style="--sc:${c.fondo||'#2b2e30'};--sa:${c.tono||'#ddd3a4'}">${segFranja(O)}${nav}<div class="sgz-cuerpo">${cuerpo}</div>
   <div class="seg-imp muted">${segPorRop()?'Órdenes en vivo desde las ROP. Planos y programas':'Datos del correo y de CypCut'} hasta el ${fmtDate(segDia([...segDe('ord'),...segDe('prog'),...segDe('act')].map(x=>x.fecha).filter(Boolean).sort().pop()))}. <label>Actualizar con un archivo<input type="file" id="segImp" accept=".json" multiple onchange="segImportar(this.files)"></label></div></div>`;
 }
 /* ---- Inicio ---- */
@@ -8086,7 +8086,7 @@ function segPintaC(modo){
   if(!d){d=document.createElement('aside');d.id='segCajon';d.setAttribute('role','dialog');document.body.appendChild(d);}
   const r=segCuerpoC(y);if(!r){segCierraC();return;}
   const L=segCj.length>1?[]:segListaC(y.t),i=L.indexOf(y.t+'|'+y.id),ant=segCj[segCj.length-2],b0=d.querySelector('.cj-b'),st=modo==null&&b0?b0.scrollTop:0,c=SEG_NOM[segCli];
-  d.style.setProperty('--sc',c.fondo||'#0a0b0c');d.style.setProperty('--sa',c.tono||'#ffef00');d.setAttribute('aria-label',segN().n+', '+r.t);
+  d.style.setProperty('--sc',c.fondo||'#2b2e30');d.style.setProperty('--sa',c.tono||'#ddd3a4');d.setAttribute('aria-label',segN().n+', '+r.t);
   d.innerHTML=`<div class="cj-h">${ant?`<button class="btn ghost sm" onclick="segVuelveC()">Volver</button>`:i>=0&&L.length>1?`<span class="cj-n"><button aria-label="Anterior" ${i?'':'disabled'} onclick="segPasoC(-1)">‹</button><span>${i+1} de ${L.length}</span><button aria-label="Siguiente" ${i<L.length-1?'':'disabled'} onclick="segPasoC(1)">›</button></span>`:`<span class="muted">${esc(segN().n)}</span>`}<button class="cj-x" aria-label="Cerrar panel" onclick="segCierraC()">×</button></div><div class="cj-b" tabindex="-1"><div class="cj-t"><h2>${esc(r.t)}</h2>${r.s||''}</div>${r.b}</div>${r.p?`<div class="cj-p">${r.p}</div>`:''}`;
   d.inert=false;const nuevo=!d.classList.contains('v');if(nuevo){d.offsetWidth;d.classList.add('v');}
   const b=d.querySelector('.cj-b');b.scrollTop=st;if(modo!=null&&!d.contains(document.activeElement))b.focus({preventScroll:true});segMarcaC();segPintarImgs();
