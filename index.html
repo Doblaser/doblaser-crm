@@ -7376,11 +7376,11 @@ function segTablero(L,H){
 }
 function segFicho(o,e){
   const t=segTarjeta(o).replace(/^<button class="sgz-tj"/,`<div class="sgz-tj tb${o.tarde?' ta':''}" tabindex="0" data-o="${esc(o.id)}"`).replace(/<\/button>$/,'');
-  const mv=e==='sin'?(o.correo?`<a class="btn ghost sm" href="${esc(o.correo)}" target="_blank" rel="noopener">Ver el correo</a>`:''):`<select aria-label="Mover ${segEt(o.oc)} a otra columna" onchange="segMueve('${esc(o.id)}',this.value)"><option value="">Mover a…</option>${[...ROP_ESTADOS.filter(x=>x!==e),...(e==='parcial'||e==='Entregado'?[]:['parcial'])].map(x=>`<option value="${x}">${x==='parcial'?'Anotar lo que salió':x==='Procesado'?'Lista para entregar':x}</option>`).join('')}</select>`;
+  const mv=e==='sin'?(o.correo?`<a class="btn ghost sm" href="${esc(o.correo)}" target="_blank" rel="noopener">Ver el correo</a>`:''):`<select aria-label="Mover ${segEt(o.oc)} a otra columna" onchange="segPasa('${esc(o.id)}',this.value)"><option value="">Mover a…</option>${[...ROP_ESTADOS.filter(x=>x!==e),...(e==='parcial'||e==='Entregado'?[]:['parcial'])].map(x=>`<option value="${x}">${x==='parcial'?'Anotar lo que salió':x==='Procesado'?'Lista para entregar':x}</option>`).join('')}</select>`;
   return `${t}${o.mios.length?`<span class="q">${o.mios.map(r=>esc(r.rop)).join(', ')}</span>`:''}${mv}</div>`;
 }
 /* Mover en el tablero cambia el estado de la ROP; "Salió una parte" abre el despacho para anotar qué salió */
-async function segMueve(id,e){
+async function segPasa(id,e){
   const o=segOrdenes().find(z=>String(z.id)===String(id));if(!o||!e||e==='sin'||!o.mios.length){dinRe();return;}
   if(e==='parcial'){const r=o.mios.find(x=>x.estado!=='Entregado')||o.mios[0];dinRe();ropDespachar(r.id);return;}
   const y=scrollY,x=(document.querySelector('.sgz-kb')||{}).scrollLeft||0;
@@ -7392,7 +7392,7 @@ function segArrastra(){
   ropSortableCargar().then(()=>document.querySelectorAll('.sgz-kb .kb').forEach(el=>{if(el._sortable||el.dataset.estado==='sin')return;
     el._sortable=Sortable.create(el,{group:'segord',draggable:'.tb',delay:250,delayOnTouchOnly:true,animation:150,filter:'select,a',preventOnFilter:false,sort:false,ghostClass:'kcard-fantasma',chosenClass:'kcard-elegida',
       onStart:()=>{ropArrastrando=true;const k=el.closest('.sgz-kb');if(k)k.classList.add('mov');},
-      onEnd:v=>{const k=document.querySelector('.sgz-kb');if(k)k.classList.remove('mov');setTimeout(()=>{ropArrastrando=false;},50);if(v.to!==v.from)segMueve(v.item.dataset.o,v.to.dataset.estado);}});})).catch(()=>{});
+      onEnd:v=>{const k=document.querySelector('.sgz-kb');if(k)k.classList.remove('mov');setTimeout(()=>{ropArrastrando=false;},50);if(v.to!==v.from)segPasa(v.item.dataset.o,v.to.dataset.estado);}});})).catch(()=>{});
 }
 function segDetOrden(o){
   const dv=segDe('dev').filter(d=>d.oc===o.oc);
@@ -8133,7 +8133,7 @@ function segFranja(O){
     return `<section data-c="${k}" class="on" style="${st}" aria-label="${esc(x.n)}, cliente abierto"><div class="sgz-id">${x.sinLogo?`<h2>${esc(x.n)}</h2>`:`<img class="seg-logo" data-seg="${segPre()}/logo.webp" data-opc="1" alt=""><h2 class="${segPre()==='defender'?'':'v'}">${esc(x.n)}</h2>`}</div><dl>${L.map(([t,v,z])=>`<div><dt>${t}</dt><dd>${v}</dd>${z!=null&&z!==false?`<small>antes ${z}</small>`:''}</div>`).join('')}</dl><div class="seg-per" role="group" aria-label="Periodo de las cifras">${[[30,'30 días'],[90,'90 días'],[365,'12 meses'],[0,'Todo']].map(([n,l])=>`<button class="${segPer===n?'on':''}" aria-pressed="${segPer===n}" onclick="segPer=${n};segX=null;dinRe()">${l}</button>`).join('')}</div></section>`;}).join('')}</nav>`;
 }
 function segNav(O){
-  const nab=O.filter(segAbiertaO).length,T=[['inicio','Inicio'],['ordenes','Órdenes',nab,'abiertas'],['piezas','Piezas'],['devoluciones','Devoluciones',segDe('dev').filter(d=>segAbiertaDev(d)||segPorConf(d)).length,'por atender'],['planos','Planos'],['material','Material'],['transportes','Transportes'],...(segPrecio()?[['costos','Costos']]:[])];
+  const nab=O.filter(segEnCurso).length,T=[['inicio','Inicio'],['ordenes','Órdenes',nab,'en proceso'],['piezas','Piezas'],['devoluciones','Devoluciones',segDe('dev').filter(d=>segAbiertaDev(d)||segPorConf(d)).length,'por atender'],['planos','Planos'],['material','Material'],['transportes','Transportes'],...(segPrecio()?[['costos','Costos']]:[])];
   if(!T.some(t=>t[0]===segTab))segTab='inicio';
   return `<div class="sgz-nav"><nav aria-label="Secciones de ${esc(segN().n)}">${T.map(([k,l,n,q])=>`<button class="${segTab===k?'on':''}" ${segTab===k?'aria-current="page"':''} onclick="segIr('${k}')">${l}${n?`<i title="${n} ${q}">${n}</i>`:''}</button>`).join('')}</nav>
   <form class="seg-busca" role="search" onsubmit="event.preventDefault();segBuscar(this.q)"><input name="q" type="search" role="combobox" aria-expanded="false" aria-controls="segSug" aria-autocomplete="list" placeholder="Pieza u orden, en todos los clientes" aria-label="Buscar pieza u orden" autocomplete="off" oninput="segSugiere(this)" onfocus="segSugiere(this)" onkeydown="segTecla(event,this)" onblur="setTimeout(segCierraSug,160)"><kbd aria-hidden="true">/</kbd><div id="segSug" role="listbox" aria-label="Resultados" hidden></div></form>
@@ -8218,7 +8218,7 @@ function segVTop(){
 /* ---- filtros con su cuenta; los que están en cero no se muestran ---- */
 function segFiltro(F,L){
   const ks=Array.isArray(F)?F:Object.keys(F);if(!ks.includes(segFil))segFil='Todas';
-  return `<div class="sgz-fils" role="group" aria-label="Filtros">${ks.map(k=>{const n=L?L.filter(F[k]).length:null;return n===0&&k!==segFil&&k!=='Todas'?'':`<button class="${segFil===k?'on':''}" aria-pressed="${segFil===k}" onclick="segFil='${k}';segCosMax=100;dinRe()">${k}${n==null?'':` <i>${segNum(n)}</i>`}</button>`;}).join('')}${segX?`<button class="seg-chip" onclick="segX=null;dinRe()" aria-label="Quitar filtro ${esc(segX.t)}">${esc(segX.t)} <span aria-hidden="true">×</span></button>`:''}${/^(inicio|piezas)$/.test(segTab)?'':`<input id="sgzFl" type="search" placeholder="Filtrar esta lista" aria-label="Filtrar esta lista" autocomplete="off" value="${esc((document.getElementById('searchInput')||{}).value||'')}" oninput="segFiltra(this)">`}</div>`;
+  return `<div class="sgz-fils" role="group" aria-label="Filtros">${ks.map(k=>{const n=L?L.filter(F[k]).length:null;return n===0&&k!==segFil&&k!=='Todas'?'':`<button class="${segFil===k?'on':''}" aria-pressed="${segFil===k}" onclick="segFil='${k}';segCosMax=100;dinRe()">${k==='En proceso'||k==='Historial'?'Todas':k}${n==null?'':` <i>${segNum(n)}</i>`}</button>`;}).join('')}${segX?`<button class="seg-chip" onclick="segX=null;dinRe()" aria-label="Quitar filtro ${esc(segX.t)}">${esc(segX.t)} <span aria-hidden="true">×</span></button>`:''}${/^(inicio|piezas)$/.test(segTab)?'':`<input id="sgzFl" type="search" placeholder="Filtrar esta lista" aria-label="Filtrar esta lista" autocomplete="off" value="${esc((document.getElementById('searchInput')||{}).value||'')}" oninput="segFiltra(this)">`}</div>`;
 }
 /* ---- panel lateral: orden, pieza, programa o plano, con anterior, siguiente y volver ---- */
 let segCj=[];
