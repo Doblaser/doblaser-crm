@@ -8117,7 +8117,7 @@ function segQueHacer(O){
     const fecha=t=>`<button class="btn ghost sm" onclick="segFecha('${id}',this)">${t}</button>`;
     if(!segPorRop()&&segSinRop(o))pon(900,`Llegó ${segHace(segDia(o.fecha))} y no tiene ROP`,o.correo?`<a class="btn ghost sm" href="${esc(o.correo)}" target="_blank" rel="noopener">Ver el correo</a>`:'',1);
     if(!segAbiertaO(o)){if(m.length)L.push({o,m,p,ac,mal});return;}
-    if(!segPorRop()&&o.cambio.length){const z=o.cambio[0];pon(800,z.prog?`${z.p.n} se programó con el plano anterior`:`${z.p.n} tiene plano nuevo`,`<button class="btn ghost sm" onclick="segAbreC('act','${escJs(z.a.id)}')">Ver plano nuevo</button>`,1);}
+    if(!segPorRop()&&o.cambio.length){const z=o.cambio[0];pon(800,z.prog?`${z.p.n} se programó antes de cambiar el plano`:`${z.p.n} tiene plano nuevo`,`<button class="btn ghost sm" onclick="segAbreC('act','${escJs(z.a.id)}')">Ver plano nuevo</button>`,1);}
     if(o.tarde){const d=segDias(o.prom,h);pon(500+Math.min(200,d),`${segPlural(d,'día','días')} tarde`,fecha('Cambiar fecha'),1);}
     else if(o.prom&&o.prom<=addDays(h,7))pon(400,o.prom===h?'Se entrega hoy':`Se entrega ${segHace(o.prom)}`,fecha('Cambiar fecha'));
     if(!o.prog.length)pon(o.prom?450:200,'Sin programa de corte','');
