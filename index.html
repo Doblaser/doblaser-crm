@@ -7334,8 +7334,9 @@ function segOrdenes(){
     const pr=prog.filter(p=>(p.ocs||[]).includes(o.oc));
     /* Se atendió: para Defender, cuando se abrió la ROP; para los demás, el primer programa de corte */
     const aten=(segPorRop()?pr.map(p=>segDia(p.fecha)):mios.map(r=>segDia(r.ingreso||r.createdAt||r.created_at))).filter(Boolean).sort()[0]||'';
+    const cerrar=entregada&&!completa;
     const est=!mios.length?(pr.length?'Programada, sin ROP':'Sin ROP'):ab?'Con devolución':completa?'Completa':cerrar?'Entregada sin anotar':(ent||entregada)?'Parcial':'En proceso';
-    const cerrar=entregada&&!completa,tarde=!completa&&!cerrar&&prom&&prom<today();
+    const tarde=!completa&&!cerrar&&prom&&prom<today();
     return {...o,mios,sinPiezas:entregada&&!ent,pedido:segPedido({mios}),compartida,tot,ent,ab,dev:dv.reduce((a,d)=>a+(+d.cantidad||0),0),aten,prom,ult:fe.pop()||'',est,tarde,cerrar,prog:pr};
   }).sort((a,b)=>(b.oc||0)-(a.oc||0));
 }
