@@ -8193,14 +8193,23 @@ function mcPintaG(zoom){
     z.mk=L.marker(mcM.layerPointToLatLng([x,y]),{title:`${z.n}: ${n}`,alt:`${z.n}, ${n} contactos`,icon:L.divIcon({className:'',iconSize:[2*r,2*r],html:`<div class="mc-g" style="width:${2*r}px;height:${2*r}px;background:conic-gradient(${g})"><span style="width:${i}px;height:${i}px">${n}</span></div>`})}).on('click',()=>mcElige(z.k)).addTo(mcCapa);});
   const t=Object.values(mcG).reduce((a,z)=>a+z.L.length,0),s=mcG['']?mcG[''].L.length:0,l=document.getElementById('leadsMapaN');if(l)l.textContent=`${segNum(t-s)} en el mapa${s?`, ${segNum(s)} sin municipio`:''}`;if(!igual)mcPintaL();
 }
-/* El gris se aplica una sola vez a cada imagen al llegar; como filtro del mapa entero,
-   el navegador lo recalculaba en cada cuadro del zoom */
-function mcMosaico(){
+/* El gris se aplica una sola vez a cada imagen y queda en memoria: como filtro del mapa entero,
+   el navegador lo recalculaba en cada cuadro del zoom, y al volver a un nivel se bajaba todo otra vez.
+   Debajo va una capa de lejos que nunca se quita, para que no se vean huecos mientras carga. */
+const MC_IM=new Map();
+function mcImagen(u){
+  const o=document.documentElement.getAttribute('data-theme')==='dark',k=(o?'o':'c')+u;let p=MC_IM.get(k);
+  if(p){MC_IM.delete(k);MC_IM.set(k,p);return p;}
+  p=(async()=>{const i=new Image();i.crossOrigin='anonymous';i.referrerPolicy='strict-origin-when-cross-origin';i.decoding='async';i.src=u;await i.decode();
+    const t=document.createElement('canvas');t.width=t.height=256;const x=t.getContext('2d'),f=(m,c)=>{x.globalCompositeOperation=m;x.fillStyle=c;x.fillRect(0,0,256,256);};
+    x.drawImage(i,0,0,256,256);f('saturation','#808080');if(o){f('difference','#fff');f('multiply','#d0d0d0');f('screen','#1c1c1c');}else f('screen','#2b2b2b');return t;})();
+  MC_IM.set(k,p);p.catch(()=>MC_IM.delete(k));if(MC_IM.size>500)MC_IM.delete(MC_IM.keys().next().value);return p;
+}
+function mcMosaico(op){
   const T=L.TileLayer.extend({createTile(c,listo){
-    const t=document.createElement('canvas'),z=this.getTileSize(),i=new Image();t.width=z.x;t.height=z.y;i.crossOrigin='anonymous';i.referrerPolicy='strict-origin-when-cross-origin';
-    i.onload=()=>{const x=t.getContext('2d');x.filter=document.documentElement.getAttribute('data-theme')==='dark'?'grayscale(1) invert(1) contrast(.8) brightness(.85)':'grayscale(1) contrast(.82) brightness(1.1)';x.drawImage(i,0,0,z.x,z.y);listo(null,t);};
-    i.onerror=()=>listo(new Error('mosaico'),t);i.src=this.getTileUrl(c);return t;}});
-  return new T('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,keepBuffer:4,updateWhenZooming:false,attribution:'© OpenStreetMap'});
+    const t=document.createElement('canvas');t.width=t.height=256;
+    mcImagen(this.getTileUrl(c)).then(i=>{t.getContext('2d').drawImage(i,0,0);listo(null,t);},e=>listo(e,t));return t;}});
+  return new T('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,updateWhenZooming:false,attribution:'© OpenStreetMap',...op});
 }
 async function leadsMapaPintar(){
   const el=document.getElementById('leadsMapa');if(!el)return;mcD=null;mcPintaF();
@@ -8208,7 +8217,7 @@ async function leadsMapaPintar(){
   try{await cargarLib('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');}catch(e){el.innerHTML='<div class="empty">No se pudo cargar el mapa. Revisa la conexión.</div>';mcG=mcAgrupa(false);mcPintaL();return;}
   if(!el.isConnected)return;if(window._leadsMapa){try{window._leadsMapa.remove();}catch(e){}}
   mcM=window._leadsMapa=L.map(el,{scrollWheelZoom:true,zoomSnap:1,wheelDebounceTime:25,wheelPxPerZoomLevel:60}).setView(mcVista?mcVista.c:[6.25,-75.55],mcVista?mcVista.z:11);
-  mcMosaico().addTo(mcM);mcCapa=L.layerGroup().addTo(mcM);
+  mcMosaico({maxNativeZoom:8,zIndex:1,keepBuffer:1}).addTo(mcM);mcMosaico({zIndex:2,keepBuffer:3}).addTo(mcM);mcCapa=L.layerGroup().addTo(mcM);
   const vis=mcVista;mcPintaG();if(!vis)mcEncuadra();mcM.on('zoomend',()=>mcPintaG(true));mcM.on('moveend',()=>{mcVista={c:mcM.getCenter(),z:mcM.getZoom()};});
 }
 
