@@ -2538,6 +2538,17 @@ body:has(#firmaLayer.show) #atlasBtn,body:has(#neLayer.show) #atlasBtn,body:has(
 @media(max-width:900px){.sgz-cli{flex-wrap:wrap}.sgz-cli>.on{flex:1 1 100%;order:-1;padding:18px}.sgz-cli>button,.sgz-cli>button:hover{flex:1 1 0;padding:11px 9px}.sgz-cli>button b{font-size:14px}.sgz-cli>button span{font-size:12px}.sgz-dos{grid-template-columns:minmax(0,1fr);gap:30px}.sgz-nav nav button,.sgz .seg-busca input,.sgz-reg summary{min-height:44px}.sgz-fils>button:not(.seg-chip){min-height:40px}}
 @media(max-width:900px){.sgz-nav{top:calc(var(--sgz-top,0px) - 58px);gap:10px 12px}.sgz-nav nav{order:3}}
 @media(max-width:560px){.sgz-cli dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sgz-id .seg-logo{height:44px}.sgz-cli dd{font-size:22px}.sgz-cli .seg-per button{padding:10px}.sgz-at{grid-template-columns:1fr 1fr}.sgz-at button{grid-template-columns:1fr;gap:4px;padding:12px;align-content:start}.sgz-at b{grid-row:auto;font-size:27px}.sgz-tab>div{flex:1 1 100%}.sgz-tab>div>div{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}.sgz .seg-busca input{font-size:16px}.sgz .seg-busca kbd{display:none}.sgz #segSug{right:auto;left:0;width:calc(100vw - 32px)}.cj-b{padding:16px 16px 28px}.cj-h{padding-left:16px}.cj-x,.cj-n button{width:44px;height:44px}}
+/* 26/12: inicio por orden, franja baja y filtro junto a la lista */
+.sgz-hoy{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:36px;margin-bottom:34px;align-items:start}.sgz-hoy.una{grid-template-columns:minmax(0,1fr)}
+.sgz-q,.sgz-ot{list-style:none;margin:0 0 12px;padding:0;border-top:1px solid var(--n-200)}.sgz-q li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--n-200)}
+.sgz-q .o{flex:1 1 0;min-width:0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:1px 14px;align-items:baseline;text-align:left;background:none;border:0;border-radius:8px;padding:11px 10px;margin-left:-10px;font:inherit;color:inherit;cursor:pointer}.sgz-q .o:hover,.sgz-ot button:hover{background:var(--n-100)}
+.sgz-q b{font-size:16px;font-weight:650;white-space:nowrap}.sgz-q .o span{font-size:14.5px;font-weight:500;overflow-wrap:anywhere}.sgz-q small{grid-column:2;font-size:12.5px;color:var(--n-600)}.sgz-q .mal .o span{color:#b42318}:root[data-theme="dark"] .sgz-q .mal .o span{color:#f08078}.sgz-q li>.btn{flex:none;text-decoration:none}.sgz-q .cj-on{box-shadow:none!important;background:var(--n-100)}
+.sgz-fe{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sgz-fe input,#sgzFl{font:inherit;font-size:14px;min-height:36px;padding:0 10px;border:1px solid var(--n-300);border-radius:8px;background:var(--n-0);color:var(--n-900)}#sgzFl{margin-left:auto;width:210px;min-width:0}
+.sgz-ot li{border-bottom:1px solid var(--n-200)}.sgz-ot button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:1px 8px;align-items:baseline;width:calc(100% + 20px);margin:0 -10px;padding:11px 10px;text-align:left;background:none;border:0;border-radius:8px;font:inherit;color:inherit;cursor:pointer}.sgz-ot b{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}.sgz-ot span{font-size:14.5px;font-weight:500}.sgz-ot small{grid-column:2;font-size:12.5px;line-height:1.4;color:var(--n-600)}
+.sgz-tjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.sgz-ac{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sgz-cli.baja dl{display:none}.sgz-cli.baja>.on{padding:9px 20px;grid-template-columns:auto 1fr;gap:20px}.sgz-cli.baja .seg-logo{height:38px}.sgz-cli.baja h2{font-size:23px}.sgz-cli.baja .seg-per{grid-column:auto;margin:0}.sgz-cli.baja>button{padding:9px 14px;gap:0;justify-content:center}
+@media(max-width:900px){.sgz-hoy{grid-template-columns:minmax(0,1fr);gap:28px}.sgz-fe input,.sgz-fe .btn,.sgz-q li>.btn,.sgz-ac .btn,#sgzFl{min-height:44px}#sgzFl{flex:1 1 100%;margin:4px 0 0;font-size:16px}.sgz-fe input{font-size:16px}}
+@media(max-width:560px){.sgz-q li{flex-wrap:wrap;gap:0 8px;padding-bottom:10px}.sgz-q .o{flex:1 1 100%;grid-template-columns:minmax(0,1fr);padding-bottom:7px}.sgz-q small{grid-column:1}.sgz-tjs{grid-template-columns:repeat(auto-fill,minmax(146px,1fr))}.sgz-cli.baja .seg-per button{padding:10px 7px}.sgz-cli.baja .seg-logo{height:30px}.sgz-cli.baja>.on{padding:8px 12px;gap:8px}}
 @media(prefers-reduced-motion:reduce){#segCajon,#segCajon.v,.sgz *{transition:none!important;animation:none!important}}
 </style>
 <style id="dinamico-9ij">
@@ -7276,7 +7287,7 @@ function pzcTotales(r){
 const SEG_T={ord:'cli_ordenes',prog:'cli_programas',act:'cli_actualizaciones',dev:'cli_devoluciones',tra:'cli_transportes',cos:'cli_costos',tar:'cli_tarifas'};
 const SEG_CLIENTES={DEFENDER:/defender|partes y accesorios|maquilas y servicios/,EYD:/(^|[^a-z])(e ?& ?d|eyd)([^a-z]|$)/,ALGAMAR:/algamar/,YAMAHA:/yamaha|incolmotos/,SOMOS:/^somos( |$)/};
 let SEG={listo:false,error:'',ord:[],prog:[],act:[],dev:[],tra:[],cos:[],tar:[]};
-let segCli=(()=>{try{const c=localStorage.getItem('db_segcli');return SEG_CLIENTES[c]?c:'DEFENDER';}catch(e){return 'DEFENDER';}})(),segTab='inicio',segFil='Todas';
+let segCli=(()=>{try{const c=localStorage.getItem('db_segcli');return SEG_CLIENTES[c]?c:'DEFENDER';}catch(e){return 'DEFENDER';}})(),segTab=((history.state||{}).seg||{}).t||'inicio',segFil=((history.state||{}).seg||{}).f||'Todas';
 const SEG_EST=['Reportada','Recibida en planta','En reproceso','Lista para llevar','Repuesta','Nota crédito','Rechazada'];
 const SEG_CERR=['Repuesta','Nota crédito','Rechazada'];
 const SEG_MOT=['Por definir','Doblez','Corte','Medida','Espesor o material','Plano desactualizado','Marcación','Acabado','Faltante','Otro'];
@@ -7303,6 +7314,7 @@ function segOcs(x){
 }
 const segRops=()=>(CACHE.rop||[]).filter(r=>SEG_CLIENTES[segCli].test(normTxt(r.cliente)));
 const segDe=k=>SEG[k].filter(r=>r.cliente===segCli);
+const segPorConf=d=>d.confirmada===false&&d.estado!=='Descartada';
 const segAbiertaDev=d=>d.confirmada!==false&&!SEG_CERR.includes(d.estado);
 /* Estado REAL de cada orden: lo entregado menos lo que está devuelto sin reponer */
 function segOrdenes(){
@@ -7322,15 +7334,16 @@ function segOrdenes(){
     const pr=prog.filter(p=>(p.ocs||[]).includes(o.oc));
     /* Se atendió: para Defender, cuando se abrió la ROP; para los demás, el primer programa de corte */
     const aten=(segPorRop()?pr.map(p=>segDia(p.fecha)):mios.map(r=>segDia(r.ingreso||r.createdAt||r.created_at))).filter(Boolean).sort()[0]||'';
-    const est=!mios.length?(pr.length?'Programada, sin ROP':'Sin ROP'):ab?'Con devolución':completa?'Completa':(ent||entregada)?'Parcial':'En proceso';
-    const tarde=!completa&&prom&&prom<today();
-    return {...o,mios,sinPiezas:entregada&&!ent,pedido:segPedido({mios}),compartida,tot,ent,ab,dev:dv.reduce((a,d)=>a+(+d.cantidad||0),0),aten,prom,ult:fe.pop()||'',est,tarde,prog:pr};
+    const est=!mios.length?(pr.length?'Programada, sin ROP':'Sin ROP'):ab?'Con devolución':completa?'Completa':cerrar?'Entregada sin anotar':(ent||entregada)?'Parcial':'En proceso';
+    const cerrar=entregada&&!completa,tarde=!completa&&!cerrar&&prom&&prom<today();
+    return {...o,mios,sinPiezas:entregada&&!ent,pedido:segPedido({mios}),compartida,tot,ent,ab,dev:dv.reduce((a,d)=>a+(+d.cantidad||0),0),aten,prom,ult:fe.pop()||'',est,tarde,cerrar,prog:pr};
   }).sort((a,b)=>(b.oc||0)-(a.oc||0));
 }
-const SEG_CLS={'Completa':'st-proc','Con devolución':'seg-mal','Parcial':'st-proceso','En proceso':'st-prog','Sin ROP':'st-sin','Programada, sin ROP':'st-sin'};
+const SEG_CLS={'Completa':'st-proc','Con devolución':'seg-mal','Parcial':'st-proceso','Entregada sin anotar':'st-sin','En proceso':'st-prog','Sin ROP':'st-sin','Programada, sin ROP':'st-sin'};
 function segVOrdenes(O){
-  const F={'Todas':()=>1,...SEG_FO,...(segPorRop()?{}:{'Sin ROP reciente':segSinRop,'Sin ROP':o=>!o.mios.length})};if(!F[segFil])segFil='Todas';
+  const F={'Todas':()=>1,...SEG_FO,...(segPorRop()?{}:{'Falta abrir ROP':segSinRop,'Nunca tuvo ROP':o=>!o.mios.length})};if(!F[segFil])segFil='Todas';
   const L=O.filter(o=>match({oc:segEt(o.oc),a:o.asunto,s:o.pedido,r:o.mios.map(r=>r.rop),p:o.mios.map(r=>r.piezas)})).filter(F[segFil]||F.Todas).filter(segEnSem);
+  if(segFil!=='Todas'&&segFil!=='Nunca tuvo ROP')L.sort((a,b)=>(a.prom||'9').localeCompare(b.prom||'9')||a.oc-b.oc);
   return segFiltro(F,O)+(segFil==='Todas'||segX?segGraf(O):'')+panel(segPorRop()?'Órdenes':'Órdenes de compra',`${L.length} de ${O.length}`,`<table class="seg-tab"><thead><tr><th>${segN().c}</th><th>Llegó</th><th>${segPorRop()?'Se programó':'Se atendió'}</th><th>Prometida</th><th>Última entrega</th><th class="num">Entregadas</th><th class="num">Devueltas</th><th>Estado real</th></tr></thead><tbody>${L.map(o=>{
     const d=segDias(o.fecha,o.aten),d2=segDias(o.fecha,o.ult);
     return `<tr class="seg-fila" data-cj="orden|${esc(o.id)}"><td><strong>${segEt(o.oc)}</strong>${o.urgente?' <span class="tag seg-urg">Urgente</span>':''}<div class="muted seg-sub">${segPorRop()?(normTxt(o.pedido)===normTxt(segEt(o.oc))?'':esc(o.pedido)):o.mios.map(r=>esc(r.rop)).join(', ')||'sin ROP'}</div></td>
@@ -7376,14 +7389,14 @@ function segVAct(){
     return `<tr class="seg-fila" data-cj="act|${esc(a.id)}"><td>${fmtDate(segDia(a.fecha))}</td><td><strong>${esc(a.ref)}</strong><div class="muted seg-sub">${esc(a.vehiculo)}</div></td><td>${pz(a).slice(0,segPorRop()?6:99).map(p=>esc(p.n)).join(', ')}${segPorRop()&&pz(a).length>6?` <span class="muted">y ${pz(a).length-6} más</span>`:''}</td><td>${esc(a.tipo)}</td><td>${mal?segPill(mal===1?'1 por revisar':mal+' por revisar','seg-mal'):old?segPill('Reemplazada después','st-sin'):segPill('Al día','st-proc')}</td></tr>`;}).join('')||emptyRow(5)}</tbody></table>`);
 }
 function segVDev(){
-  const D=segDe('dev'),F={'Todas':()=>1,'Abiertas':segAbiertaDev,'Por confirmar':d=>d.confirmada===false,'Cerradas':d=>SEG_CERR.includes(d.estado)};
+  const D=segDe('dev'),F={'Todas':d=>d.estado!=='Descartada','Abiertas':segAbiertaDev,'Por confirmar':segPorConf,'Descartadas':d=>d.estado==='Descartada','Cerradas':d=>SEG_CERR.includes(d.estado)};
   const L=D.filter(match).filter(F[segFil]||F.Todas).filter(d=>segEs('mot',d.motivo)),m={};
   D.filter(d=>d.confirmada!==false&&d.estado!=='Rechazada').forEach(d=>m[d.motivo]=(m[d.motivo]||0)+(+d.cantidad||0));
   const mk=Object.keys(m).sort((a,b)=>m[b]-m[a]),mx=Math.max(1,...Object.values(m));
   return segFiltro(F,D)+(mk.length?`<div class="panel"><div class="panel-h"><h3>Por qué devuelven</h3><div class="spacer"></div><span class="hint">piezas confirmadas</span></div><div class="seg-bars">${mk.map(k=>`<button class="${segX?(segX.v===k?'on':'off'):''}" onclick="segCruza('mot','${escJs(k)}','${escJs(k)}')"><span>${esc(k)}</span><i><s style="width:${m[k]/mx*100}%"></s></i><b>${segNum(m[k])}</b></button>`).join('')}</div></div>`:'')
   +panel('Piezas devueltas',`${L.length} de ${D.length}`,`<table class="seg-tab"><thead><tr><th>Fecha</th><th>${segN().c}</th><th>Pieza</th><th class="num">Cantidad</th><th>Motivo</th><th>Responsable</th><th>Días</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(d=>{
     const dias=segDias(d.fecha,SEG_CERR.includes(d.estado)?d.solucion:today());
-    return `<tr class="seg-fila" onclick="segFormDev('${esc(d.id)}')"><td>${fmtDate(d.fecha)}</td><td>${d.oc?segEt(d.oc):`<span class="muted">sin ${segN().c}</span>`}</td><td><strong>${esc(d.pieza)}</strong><div class="muted seg-sub">${esc(d.detalle)}</div></td><td class="num tnum">${segNum(d.cantidad)}</td><td>${esc(d.motivo)}</td><td>${esc(d.responsable)}</td><td class="tnum">${d.confirmada===false||dias==null?'—':dias}</td><td>${d.confirmada===false?segPill('Por confirmar','st-proceso'):segPill(d.estado,SEG_CERR.includes(d.estado)?'st-proc':'seg-mal')}</td><td class="num">${(d.fotos||[]).length?`<span class="muted">${d.fotos.length} foto${d.fotos.length>1?'s':''}</span>`:''}</td></tr>`;}).join('')||emptyRow(9)}</tbody></table>`);
+    return `<tr class="seg-fila" onclick="segFormDev('${esc(d.id)}')"><td>${fmtDate(d.fecha)}</td><td>${d.oc?segEt(d.oc):`<span class="muted">sin ${segN().c}</span>`}</td><td><strong>${esc(d.pieza)}</strong><div class="muted seg-sub">${esc(d.detalle)}</div></td><td class="num tnum">${segNum(d.cantidad)}</td><td>${esc(d.motivo)}</td><td>${esc(d.responsable)}</td><td class="tnum">${d.confirmada===false||dias==null?'—':dias}</td><td>${d.estado==='Descartada'?segPill('Descartada','st-sin'):d.confirmada===false?segPill('Por confirmar','st-proceso'):segPill(d.estado,SEG_CERR.includes(d.estado)?'st-proc':'seg-mal')}</td><td class="num">${segPorConf(d)?`<span class="sgz-ac"><button class="btn sm" onclick="event.stopPropagation();segDevRap('${esc(d.id)}',1,this)">Sí la devolvieron</button><button class="btn ghost sm" onclick="event.stopPropagation();segDevRap('${esc(d.id)}',0,this)">No fue devolución</button></span>`:d.estado==='Descartada'?`<button class="btn ghost sm" onclick="event.stopPropagation();segDevRap('${esc(d.id)}',2,this)">Recuperar</button>`:''}${(d.fotos||[]).length?`<span class="muted">${d.fotos.length} foto${d.fotos.length>1?'s':''}</span>`:''}</td></tr>`;}).join('')||emptyRow(9)}</tbody></table>`);
 }
 function segVTra(){
   const T=segDe('tra').filter(match),E=segRops().flatMap(r=>{const v={};(Array.isArray(r.bitacora)?r.bitacora:[]).filter(b=>b.tipo==='parcial'||b.tipo==='total').forEach(b=>{const k=b.fecha||'';(v[k]=v[k]||{fecha:k,rop:r.rop,ocs:segOcs(r),n:0,quien:b.quien});v[k].n+=+b.cantEntregada||0;});return Object.values(v);}).filter(e=>e.fecha).filter(match).sort((a,b)=>b.fecha.localeCompare(a.fecha));
@@ -7461,6 +7474,13 @@ function segGuardarDev(){
   const cam=!d?'Registró la devolución':[d.confirmada===false?'Confirmó el registro':'',d.estado!==est?d.estado+' → '+est:'',+d.cantidad!==pz[0].c?`cantidad ${d.cantidad} → ${pz[0].c}`:''].filter(Boolean).join('; ')||'Editó los datos';
   const com={cliente:segCli,fecha:segV('sg_fecha'),oc:+segV('sg_oc')||null,motivo:segV('sg_motivo'),responsable:segV('sg_resp'),detalle:segV('sg_det').trim(),accion:segV('sg_acc'),estado:est,recibida:segV('sg_rec')||null,solucion:segV('sg_sol')||(SEG_CERR.includes(est)?today():null),transporte_ida:segV('sg_ida')||null,transporte_vuelta:segV('sg_vta')||null,costo:+segV('sg_costo')||0,fotos:SEG_F.fotos,confirmada:true,updated_at:ahora};
   segGuardar('cli_devoluciones',pz.map(x=>({...com,id:d?d.id:segId('d'),pieza:x.p,cantidad:x.c,origen:d?d.origen:'manual',programa_id:d?d.programa_id:null,creado_por:d?d.creado_por:q,historial:[...((d&&d.historial)||[]),{f:ahora,q,t:cam}]})),'Devolución guardada');
+}
+async function segDevRap(id,si,b){
+  const d=SEG.dev.find(x=>x.id===id);if(!d)return;b.disabled=true;
+  const f=new Date().toISOString(),t=si===1?'Confirmó el registro':si===2?'Recuperó el registro':'Descartó el registro: no fue devolución';
+  const{data,error}=await sb.from('cli_devoluciones').update({confirmada:si===1,estado:si===0?'Descartada':'Reportada',historial:[...(d.historial||[]),{f,q:(currentUser()||{}).name||'',t}],updated_at:f}).eq('id',id).select('id');
+  if(error||!(data||[]).length){b.disabled=false;toast('No se guardó'+(error?': '+error.message:''));return;}
+  const y=scrollY;await segRefrescar();scrollTo(0,y);toast(si===1?`${d.pieza}: devolución confirmada`:si===2?`${d.pieza}: otra vez por confirmar`:`${d.pieza}: descartada. Queda en "Descartadas"`);
 }
 function segFormTra(id,fecha){
   const t=id?SEG.tra.find(x=>x.id===id):null;SEG_F={t:'tra',id:t?t.id:null,fotos:((t&&t.fotos)||[]).slice()};
@@ -7646,7 +7666,7 @@ function segVPiezas(){
 /* Órdenes por semana (o por mes cuando el periodo es largo) */
 function segGraf(O){
   const mes=!segPer||segPer>120,lim=segPer?addDays(today(),-segPer):'',k=o=>mes?segDia(o.fecha).slice(0,7):segLunes(o.fecha),g={};
-  O.filter(o=>o.fecha&&segDia(o.fecha)>=lim).forEach(o=>{const x=g[k(o)]=g[k(o)]||{a:0,c:0,ta:0};if(o.est!=='Completa'&&o.mios.length)x.a++;else x.c++;if(o.tarde)x.ta++;});
+  O.filter(o=>o.fecha&&segDia(o.fecha)>=lim).forEach(o=>{const x=g[k(o)]=g[k(o)]||{a:0,c:0,ta:0};if(segAbiertaO(o))x.a++;else x.c++;if(o.tarde)x.ta++;});
   const K=[];if(Object.keys(g).length){const ks=Object.keys(g).sort();if(mes){let[y,m]=ks[0].split('-').map(Number);const f=ks[ks.length-1];for(;;){const t=y+'-'+String(m).padStart(2,'0');K.push(t);if(t>=f)break;if(++m>12){m=1;y++;}}}else for(let d=ks[0];d<=ks[ks.length-1];d=addDays(d,7))K.push(d);}
   if(!K.length)return '';const mx=Math.max(...K.map(x=>g[x]?g[x].a+g[x].c:0)),M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   const et=x=>mes?`${M[+x.slice(5,7)-1]} ${x.slice(2,4)}`:`${+x.slice(8)} ${M[+x.slice(5,7)-1]}`,lar=x=>mes?et(x):'semana del '+et(x);
@@ -8016,7 +8036,7 @@ function segEn(c,fn){
   if(c===segCli)return fn();const a=segCli,C=SEG_C,P=SEG_P,m=SEG_MEM[c]||{};segCli=c;SEG_C=m.C||null;SEG_P=m.P||null;
   try{return fn();}finally{SEG_MEM[c]={C:SEG_C,P:SEG_P};segCli=a;SEG_C=C;SEG_P=P;}
 }
-const segAbiertaO=o=>o.mios.length&&o.est!=='Completa';
+const segAbiertaO=o=>o.mios.length&&o.est!=='Completa'&&!o.cerrar;
 const segFalta=o=>Math.max(0,o.tot-o.ent);
 const segPlural=(n,a,b)=>segNum(n)+' '+(n===1?a:b);
 const segHace=d=>{const n=segDias(d,today());return n===0?'hoy':n===1?'ayer':n>1?'hace '+n+' días':n===-1?'mañana':'en '+(-n)+' días';};
@@ -8026,13 +8046,13 @@ const segQuien=n=>{const x=segBuscaC(segCostos().m,n);return x?'c'+x.c.id:'n'+se
 function segCambiosO(O){
   const A=segDe('act').filter(a=>a.tipo==='Actualización'&&a.fecha),M={};
   A.forEach(a=>(a.piezas||[]).forEach(p=>{if(segPorRop()&&!/^Cambió/.test(p.nota||''))return;const k=segQuien(p.n);(M[k]=M[k]||[]).push({a,p});}));
-  O.forEach(o=>{o.cambio=[];if(!segAbiertaO(o)||!o.fecha)return;const ya=new Set();o.mios.forEach(r=>(r.piezas||[]).forEach(p=>{const k=segQuien(p.desc);if(ya.has(k))return;ya.add(k);const z=(M[k]||[]).filter(y=>segDia(y.a.fecha)>segDia(o.fecha)&&!(segPorRop()&&String(y.a.ref).includes(o.oc))).sort((x,y)=>String(y.a.fecha).localeCompare(String(x.a.fecha)))[0];if(z)o.cambio.push(z);}));});
+  O.forEach(o=>{o.cambio=[];o.cambioYa=[];if(!segAbiertaO(o)||!o.fecha)return;const ya=new Set();o.mios.forEach(r=>(r.piezas||[]).forEach(p=>{const k=segQuien(p.desc);if(ya.has(k))return;ya.add(k);const z=(M[k]||[]).filter(y=>segDia(y.a.fecha)>segDia(o.fecha)&&!(segPorRop()&&String(y.a.ref).includes(o.oc))).sort((x,y)=>String(y.a.fecha).localeCompare(String(x.a.fecha)))[0];if(z){const con=o.prog.filter(g=>(g.piezas||[]).some(q=>segQuien(q.n||q.desc||q.pieza)===k)),g=(con.length?con:o.prog).map(x=>segDia(x.fecha)).filter(Boolean).sort();z.prog=g[g.length-1]||'';(!segPorRop()&&g.length&&g[0]>=segDia(z.a.fecha)?o.cambioYa:o.cambio).push(z);}}));});
   return O;
 }
 const SEG_FO={
   'Abiertas':o=>segAbiertaO(o),'Tarde':o=>o.tarde,'Vencen en 7 días':o=>segAbiertaO(o)&&!o.tarde&&o.prom&&o.prom<=addDays(today(),7),
   'Sin fecha':o=>segAbiertaO(o)&&!o.prom,'A medias':o=>segAbiertaO(o)&&o.ent>0,'Sin programa':o=>segAbiertaO(o)&&!o.prog.length,
-  'Plano cambió':o=>(o.cambio||[]).length>0,'Con devolución':o=>o.dev>0};
+  'Plano cambió':o=>(o.cambio||[]).length>0,'Por anotar':o=>o.cerrar,'Con devolución':o=>o.dev>0};
 const segSinRop=o=>!o.mios.length&&o.fecha&&segDia(o.fecha)>=addDays(today(),-90);
 const segAlertaAb=O=>{const s=new Set(O.filter(segAbiertaO).map(o=>o.oc));return p=>!p.duplicado_de&&(p.piezas||[]).some(q=>q.al)&&(p.ocs||[]).some(n=>s.has(n));};
 const segActMal=a=>(a.piezas||[]).some(p=>p.st==='Desactualizado'||p.st==='Sin ubicar');
@@ -8043,16 +8063,17 @@ function segAtender(O){
   pon(ta.length,'Pasadas de fecha',ta.length?`${segEt(ta[0].oc)} lleva ${segPlural(segDias(ta[0].prom,today()),'día','días')}`:'','ordenes','Tarde',1);
   pon(pr.length,'Vencen en 7 días',pr.length?`${segEt(pr[0].oc)}, ${segHace(pr[0].prom)}`:'','ordenes','Vencen en 7 días');
   pon(pc.length,segPorRop()?'Plano distinto en otra orden':'Cambió un plano',pc.length?`${pc[0].cambio[0].p.n}, después de llegar ${segEt(pc[0].oc)}`:'','ordenes','Plano cambió',1);
-  if(!segPorRop()){const s=O.filter(segSinRop);pon(s.length,'Órdenes sin ROP',et(s),'ordenes','Sin ROP reciente',1);}
+  if(!segPorRop()){const s=O.filter(segSinRop);pon(s.length,'Órdenes sin ROP',et(s),'ordenes','Falta abrir ROP',1);}
   pon(sf.length,'Sin fecha prometida',et(sf),'ordenes','Sin fecha');
   pon(sp.length,'Sin programa de corte',et(sp),'ordenes','Sin programa');
   pon(am.length,'Entregadas a medias',`Faltan ${segNum(am.reduce((a,o)=>a+(o.compartida?0:segFalta(o)),0))} piezas`,'ordenes','A medias');
-  const D=segDe('dev'),ab=D.filter(segAbiertaDev),pcf=D.filter(d=>d.confirmada===false);
+  const an=f('Por anotar');pon(an.length,'Entregadas sin anotar',`${et(an)}: la ROP dice Entregado y faltan ${segNum(an.reduce((a,o)=>a+(o.compartida?0:segFalta(o)),0))} piezas por anotar`,'ordenes','Por anotar');
+  const D=segDe('dev'),ab=D.filter(segAbiertaDev),pcf=D.filter(segPorConf);
   pon(ab.length,'Devoluciones abiertas',`${segNum(ab.reduce((a,d)=>a+(+d.cantidad||0),0))} piezas sin reponer`,'devoluciones','Abiertas',1);
-  pon(pcf.length,'Devoluciones por confirmar',`${segNum(pcf.reduce((a,d)=>a+(+d.cantidad||0),0))} piezas en total`,'devoluciones','Por confirmar');
+  pon(pcf.length,'Devoluciones por confirmar',`${segNum(pcf.reduce((a,d)=>a+(+d.cantidad||0),0))} piezas que salieron de los programas de corte`,'devoluciones','Por confirmar');
   if(!segPorRop()){const m=segDe('act').filter(segActMal);pon(m.length,'Planos por revisar',m.slice(0,3).map(a=>(a.piezas.find(p=>p.st==='Desactualizado'||p.st==='Sin ubicar')||{}).n).join(', '),'planos','Desactualizadas');}
-  const al=segDe('prog').filter(segAlertaAb(O));pon(al.length,'Cortes con alerta',al.length?`En órdenes abiertas: ${segEts([...new Set(al.flatMap(p=>p.ocs||[]))].slice(0,3))}`:'','material','Alerta en orden abierta');
-  if(segPrecio()){const b=Object.values(segCostos().m).filter(x=>x.costo&&+x.a.precio_lista&&+x.a.precio_lista<x.costo);pon(b.length,'Piezas bajo el costo','La lista 2026 no cubre corte y doblez','costos','Lista por debajo del costo');}
+  const al=segDe('prog').filter(segAlertaAb(O));pon(al.length,'Cortes por revisar',al.length?`En órdenes abiertas: ${segEts([...new Set(al.flatMap(p=>p.ocs||[]))].slice(0,3))}`:'','material','Alerta en orden abierta');
+  if(segPrecio()){const b=Object.values(segCostos().m).filter(x=>x.costo&&+x.a.precio_lista&&+x.a.precio_lista<x.costo);pon(b.length,'Piezas bajo el costo','El precio de la lista 2026 no cubre corte y doblez','costos','Lista por debajo del costo');}
   return L;
 }
 function segResumenCli(c){return segEn(c,()=>{const O=segOrdenes().filter(segAbiertaO);return{ab:O.length,ta:O.filter(o=>o.tarde).length};});}
@@ -8063,13 +8084,13 @@ function segCifras(O){
 }
 function segFranja(O){
   const[a,b]=segCifras(O),dia=v=>v==null?'—':v.toFixed(1).replace('.',','),c=SEG_NOM[segCli],L=[['Órdenes',segNum(a.n),b&&segNum(b.n)],['Piezas entregadas',segNum(a.p),b&&segNum(b.p)],[segPorRop()?'Días hasta programar':'Días hasta la ROP',dia(a.at),b&&dia(b.at)],['Días hasta entregar',dia(a.pe),b&&dia(b.pe)]];
-  return `<nav class="sgz-cli" aria-label="Clientes">${Object.entries(SEG_NOM).map(([k,x])=>{
+  return `<nav class="sgz-cli${segTab==='inicio'?'':' baja'}" aria-label="Clientes">${Object.entries(SEG_NOM).map(([k,x])=>{
     const st=`--sc:${x.fondo||'#2b2e30'};--sa:${x.tono||'#ddd3a4'}`;
     if(k!==segCli){const r=segResumenCli(k);return `<button data-c="${k}" style="${st}" onclick="segCambiar('${k}')"><b>${esc(x.n)}</b><span class="${r.ta?'ta':''}">${r.ta?segPlural(r.ta,'vencida','vencidas'):r.ab?segPlural(r.ab,'abierta','abiertas'):'Sin abiertas'}</span></button>`;}
     return `<section data-c="${k}" class="on" style="${st}" aria-label="${esc(x.n)}, cliente abierto"><div class="sgz-id">${x.sinLogo?`<h2>${esc(x.n)}</h2>`:`<img class="seg-logo" data-seg="${segPre()}/logo.webp" data-opc="1" alt=""><h2 class="${segPre()==='defender'?'':'v'}">${esc(x.n)}</h2>`}</div><dl>${L.map(([t,v,z])=>`<div><dt>${t}</dt><dd>${v}</dd>${z!=null&&z!==false?`<small>antes ${z}</small>`:''}</div>`).join('')}</dl><div class="seg-per" role="group" aria-label="Periodo de las cifras">${[[30,'30 días'],[90,'90 días'],[365,'12 meses'],[0,'Todo']].map(([n,l])=>`<button class="${segPer===n?'on':''}" aria-pressed="${segPer===n}" onclick="segPer=${n};segX=null;dinRe()">${l}</button>`).join('')}</div></section>`;}).join('')}</nav>`;
 }
 function segNav(O){
-  const nab=O.filter(segAbiertaO).length,T=[['inicio','Inicio'],['ordenes','Órdenes',nab,'abiertas'],['piezas','Piezas'],['devoluciones','Devoluciones',segDe('dev').filter(d=>segAbiertaDev(d)||d.confirmada===false).length,'por atender'],['planos','Planos'],['material','Material'],['transportes','Transportes'],...(segPrecio()?[['costos','Costos']]:[])];
+  const nab=O.filter(segAbiertaO).length,T=[['inicio','Inicio'],['ordenes','Órdenes',nab,'abiertas'],['piezas','Piezas'],['devoluciones','Devoluciones',segDe('dev').filter(d=>segAbiertaDev(d)||segPorConf(d)).length,'por atender'],['planos','Planos'],['material','Material'],['transportes','Transportes'],...(segPrecio()?[['costos','Costos']]:[])];
   if(!T.some(t=>t[0]===segTab))segTab='inicio';
   return `<div class="sgz-nav"><nav aria-label="Secciones de ${esc(segN().n)}">${T.map(([k,l,n,q])=>`<button class="${segTab===k?'on':''}" ${segTab===k?'aria-current="page"':''} onclick="segIr('${k}')">${l}${n?`<i title="${n} ${q}">${n}</i>`:''}</button>`).join('')}</nav>
   <form class="seg-busca" role="search" onsubmit="event.preventDefault();segBuscar(this.q)"><input name="q" type="search" role="combobox" aria-expanded="false" aria-controls="segSug" aria-autocomplete="list" placeholder="Pieza u orden, en todos los clientes" aria-label="Buscar pieza u orden" autocomplete="off" oninput="segSugiere(this)" onfocus="segSugiere(this)" onkeydown="segTecla(event,this)" onblur="setTimeout(segCierraSug,160)"><kbd aria-hidden="true">/</kbd><div id="segSug" role="listbox" aria-label="Resultados" hidden></div></form>
@@ -8086,10 +8107,42 @@ function renderSeguimiento(){
 }
 /* ---- Inicio ---- */
 let segFeed='Todo',segFeedN=10;
-function segVInicio(O){return `${segVAtender(O)}${segVEntregas(O)}<div class="sgz-dos">${segVFeed(O)}${segVTop()}</div>`;}
-function segVAtender(O){
-  const T=segAtender(O),L=T.filter(x=>x.n),ok=T.filter(x=>!x.n).map(x=>x.t.toLowerCase());
-  return `<section aria-labelledby="sgzA"><h3 class="sgz-h" id="sgzA">Para atender</h3>${L.length?`<div class="sgz-at">${L.map(x=>`<button class="${x.mal?'mal':''}" onclick="segIr('${x.tab}','${x.fil}')"><b>${segNum(x.n)}</b><span>${x.t}</span><small>${esc(x.d)}</small></button>`).join('')}</div>`:''}${ok.length?`<p class="sgz-ok">En cero: ${esc(ok.join(', '))}.</p>`:''}</section>`;
+function segVInicio(O){return `${segVHoy(O)}${segVEntregas(O)}<div class="sgz-dos">${segVFeed(O)}${segVTop()}</div>`;}
+/* Qué hacer con cada orden: una sola fila por orden, con todos sus motivos y el botón que la resuelve */
+function segQueHacer(O){
+  const h=today(),L=[];
+  O.forEach(o=>{
+    const m=[],id=esc(o.id);let p=0,ac='',mal=0;const pon=(x,t,b,r)=>{m.push(t);if(x>p){p=x;ac=b;}if(r)mal=1;};
+    const fecha=t=>`<button class="btn ghost sm" onclick="segFecha('${id}',this)">${t}</button>`;
+    if(!segPorRop()&&segSinRop(o))pon(900,`Llegó ${segHace(segDia(o.fecha))} y no tiene ROP`,o.correo?`<a class="btn ghost sm" href="${esc(o.correo)}" target="_blank" rel="noopener">Ver el correo</a>`:'',1);
+    if(!segAbiertaO(o)){if(m.length)L.push({o,m,p,ac,mal});return;}
+    if(!segPorRop()&&o.cambio.length){const z=o.cambio[0];pon(800,z.prog?`${z.p.n} se programó con el plano anterior`:`${z.p.n} tiene plano nuevo`,`<button class="btn ghost sm" onclick="segAbreC('act','${escJs(z.a.id)}')">Ver plano nuevo</button>`,1);}
+    if(o.tarde){const d=segDias(o.prom,h);pon(500+Math.min(200,d),`${segPlural(d,'día','días')} tarde`,fecha('Cambiar fecha'),1);}
+    else if(o.prom&&o.prom<=addDays(h,7))pon(400,o.prom===h?'Se entrega hoy':`Se entrega ${segHace(o.prom)}`,fecha('Cambiar fecha'));
+    if(!o.prog.length)pon(o.prom?450:200,'Sin programa de corte','');
+    if(!o.prom)pon(300,'Sin fecha de entrega',fecha('Poner fecha'));
+    if(o.urgente){m.push('Urgente');p+=100;}
+    if(o.ab)m.push(segNum(o.ab)+' devueltas sin reponer');
+    if(m.length)L.push({o,m,p,ac,mal});
+  });
+  return L.sort((a,b)=>b.p-a.p||segFalta(b.o)-segFalta(a.o));
+}
+let segHoyN=5;
+function segVHoy(O){
+  const L=segQueHacer(O),T=segAtender(O).filter(x=>x.n&&(x.tab!=='ordenes'||x.fil==='Por anotar'||x.fil==='Plano cambió'&&segPorRop()));
+  if(!L.length&&!T.length)return `<section><h3 class="sgz-h">Qué hacer ahora</h3><p class="sgz-ok">Nada pendiente con ${esc(segN().n)}.</p></section>`;
+  return `<div class="sgz-hoy${T.length&&L.length?'':' una'}">${L.length?`<section aria-labelledby="sgzA"><h3 class="sgz-h" id="sgzA">Qué hacer ahora <span>lo más urgente primero</span></h3><ol class="sgz-q">${L.slice(0,segHoyN).map(({o,m,ac,mal})=>`<li class="${mal?'mal':''}"><button class="o" data-cj="orden|${esc(o.id)}"><b>${segEt(o.oc)}</b><span>${m.map(esc).join(', ')}</span><small>${o.tot?(o.ent?`Faltan ${segNum(segFalta(o))} de ${segNum(o.tot)} piezas`:segNum(o.tot)+' piezas, no ha salido ninguna'):segPorRop()?esc(o.pedido||''):'Sin lista de piezas'}</small></button>${ac}</li>`).join('')}</ol>${L.length>5?`<button class="btn ghost sm" aria-expanded="${segHoyN>5}" onclick="segHoyN=segHoyN>5?5:99;dinRe()">${segHoyN>5?'Ver menos':`Ver las ${L.length} órdenes`}</button>`:''}</section>`:''}${T.length?`<section aria-labelledby="sgzO"><h3 class="sgz-h" id="sgzO">Cuando tengas un rato</h3><ul class="sgz-ot">${T.map(x=>`<li><button onclick="segIr('${x.tab}','${x.fil}')"><b>${segNum(x.n)}</b><span>${x.t}</span><small>${esc(x.d)}</small></button></li>`).join('')}</ul></section>`:''}</div>`;
+}
+/* Fecha de entrega desde la misma fila; se guarda en las ROP abiertas de la orden */
+function segFecha(id,b){
+  const o=segOrdenes().find(z=>String(z.id)===String(id));if(!o)return;
+  const f=document.createElement('form');f.className='sgz-fe';f.innerHTML=`<input type="date" aria-label="Fecha de entrega de ${segEt(o.oc)}" value="${esc(o.prom||'')}" min="${today()}" required><button class="btn sm">Guardar</button><button type="button" class="btn ghost sm">Cancelar</button>`;
+  b.replaceWith(f);const i=f.querySelector('input');i.focus();f.lastChild.onclick=()=>{f.replaceWith(b);b.focus();};
+  f.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();f.lastChild.click();}};
+  f.onsubmit=async e=>{e.preventDefault();const v=i.value;if(!v)return;f.querySelectorAll('button').forEach(x=>x.disabled=true);
+    const R=o.mios.filter(r=>r.estado!=='Entregado'),mal=[];
+    for(const r of R){const{data,error}=await sb.from('rop').update({entrega:v}).eq('id',r.id).select('id');if(error||!(data||[]).length)mal.push(r.rop);else{const x=CACHE.rop.find(z=>z.id===r.id);if(x)x.entrega=v;}}
+    dinRe();toast(mal.length?'No se guardó en '+mal.join(', '):`${segEt(o.oc)}: entrega para el ${fmtDate(v)}`);};
 }
 /* Miniaturas: el plano de cada pieza de la orden */
 function segPlanDe(n){const L=segPiezas();if(segPlanDe.L!==L){segPlanDe.L=L;segPlanDe.m=new Map(L.map(z=>[z.x?'c'+z.x.c.id:'n'+segClaveC(z.n),z.plan]));}return segPlanDe.m.get(segQuien(n))||null;}
@@ -8100,16 +8153,18 @@ function segTarjeta(o){
   <span class="q">${o.tot?`Faltan ${segNum(segFalta(o))} de ${segNum(o.tot)} piezas`:'Sin lista de piezas'}</span>${o.tot?`<span class="seg-av"><i data-din="sgz-${segCli}-${o.oc}" style="width:${Math.min(100,o.ent/o.tot*100)}%"></i></span>`:''}
   ${[o.urgente?'Urgente':'',!o.prog.length?'Sin programa de corte':'',(o.cambio||[]).length?(segPorRop()?'Plano distinto en otra orden':'Cambió un plano'):'',o.ab?segNum(o.ab)+' devueltas':''].filter(Boolean).map(t=>`<span class="t">${t}</span>`).join('')}</button>`;
 }
+let segEnt='Todas';
 function segVEntregas(O){
-  const A=O.filter(segAbiertaO).sort((a,b)=>(a.prom||'9').localeCompare(b.prom||'9')||a.oc-b.oc),h=today(),K=[['Más de 2 semanas tarde',o=>o.prom&&o.prom<addDays(h,-14)],['Hasta 2 semanas tarde',o=>o.prom&&o.prom<h&&o.prom>=addDays(h,-14)],['Próximos 7 días',o=>o.prom>=h&&o.prom<=addDays(h,7)],['Más adelante',o=>o.prom>addDays(h,7)],['Sin fecha prometida',o=>!o.prom]].map(([t,f])=>[t,A.filter(f)]).filter(x=>x[1].length);
-  return `<section aria-labelledby="sgzE"><h3 class="sgz-h" id="sgzE">Entregas pendientes <span>${segPlural(A.length,'orden','órdenes')}, ${segNum(A.reduce((a,o)=>a+(o.compartida?0:segFalta(o)),0))} piezas</span></h3>${K.length?`<div class="sgz-tab">${K.map(([t,L])=>`<div class="${/tarde/.test(t)?'ta':''}" style="--w:${Math.min(3,L.length)}"><h4>${t} <span>${L.length}</span></h4><div>${L.map(segTarjeta).join('')}</div></div>`).join('')}</div>`:`<p class="sgz-ok">No hay órdenes abiertas de ${esc(segN().n)}.</p>`}</section>`;
+  const A=O.filter(segAbiertaO).sort((a,b)=>(a.prom||'9').localeCompare(b.prom||'9')||a.oc-b.oc),F={'Todas':()=>1,'Tarde':SEG_FO.Tarde,'Próximos 7 días':SEG_FO['Vencen en 7 días'],'Más adelante':o=>o.prom>addDays(today(),7),'Sin fecha':SEG_FO['Sin fecha'],'A medias':SEG_FO['A medias']};
+  const K=Object.keys(F).map(k=>[k,A.filter(F[k])]).filter(x=>x[1].length);if(!K.some(x=>x[0]===segEnt))segEnt='Todas';const L=(K.find(x=>x[0]===segEnt)||[0,[]])[1];
+  return `<section aria-labelledby="sgzE"><h3 class="sgz-h" id="sgzE">Entregas pendientes <span>${segPlural(A.length,'orden','órdenes')}, ${segNum(A.reduce((a,o)=>a+(o.compartida?0:segFalta(o)),0))} piezas</span></h3>${A.length?`${K.length>2?`<div class="sgz-fils" role="group" aria-label="Filtrar entregas">${K.map(([k,l])=>`<button class="${k===segEnt?'on':''}" aria-pressed="${k===segEnt}" onclick="segEnt='${k}';dinRe()">${k} <i>${l.length}</i></button>`).join('')}</div>`:''}<div class="sgz-tjs">${L.map(segTarjeta).join('')}</div>`:`<p class="sgz-ok">No hay órdenes abiertas de ${esc(segN().n)}.</p>`}</section>`;
 }
 function segEventos(O){
   const E=[],p=(f,k,t,d,cj,pl)=>{if(f)E.push({f:segDia(f),k,t,d,cj,pl});};
   O.forEach(o=>{if(o.fecha)p(o.fecha,'Órdenes',`Llegó ${segEt(o.oc)}`,o.tot?segNum(o.tot)+' piezas':'','orden|'+o.id);o.mios.forEach(r=>{const v={};(Array.isArray(r.bitacora)?r.bitacora:[]).filter(b=>b.tipo==='parcial'||b.tipo==='total').forEach(b=>{if(b.fecha)v[b.fecha]=(v[b.fecha]||0)+(+b.cantEntregada||0);});if(!o.compartida||segOcs(r)[0]===o.oc)Object.entries(v).forEach(([f,n])=>p(f,'Entregas',`Se entregó de ${segEt(o.oc)}`,n?segPlural(n,'pieza','piezas'):'','orden|'+o.id));});});
   segDe('act').forEach(a=>{const n=(a.piezas||[]).map(z=>z.n);p(a.fecha,'Planos',(segPorRop()?'Planos de ':a.tipo==='Nueva'?'Plano nuevo: ':'Cambió ')+(a.ref||n[0]||''),n.slice(0,3).join(', ')+(n.length>3?` y ${n.length-3} más`:''),'act|'+a.id,((a.piezas||[]).find(z=>z.k)||{}).k);});
   segDe('prog').filter(x=>!x.duplicado_de).forEach(x=>p(x.fecha,'Corte','Se programó '+((x.ocs||[]).length?(x.ocs.length>3?segPlural(x.ocs.length,'orden','órdenes'):x.ocs.map(segEt).join(', ')):x.archivo.replace(/\.lxds$/i,'')),[x.mm?segMm(x.mm):'',segPlural(+x.n_laminas||0,'lámina','láminas')].filter(Boolean).join(', '),'prog|'+x.id));
-  segDe('dev').forEach(d=>p(d.fecha,'Devoluciones',`Devolvieron ${d.pieza}`,segPlural(+d.cantidad||0,'pieza','piezas')+(d.confirmada===false?', por confirmar':''),'dev|'+d.id));
+  segDe('dev').filter(d=>d.estado!=='Descartada').forEach(d=>p(d.fecha,'Devoluciones',`Devolvieron ${d.pieza}`,segPlural(+d.cantidad||0,'pieza','piezas')+(d.confirmada===false?', por confirmar':''),'dev|'+d.id));
   segDe('tra').forEach(t=>p(t.fecha,'Entregas',t.sentido,COP(t.costo),'tra|'+t.id));
   return E.filter(e=>e.f<=today()).sort((a,b)=>b.f.localeCompare(a.f));
 }
@@ -8120,20 +8175,20 @@ function segVFeed(O){
 }
 function segVTop(){
   const lim=segPer?addDays(today(),-segPer):'',M={};segRops().filter(r=>segDia(r.ingreso||r.createdAt||r.created_at)>=lim).forEach(r=>(r.piezas||[]).forEach(p=>{if(!(+p.cant>0)||!String(p.desc||'').trim())return;const k=segQuien(p.desc),x=segBuscaC(segCostos().m,p.desc),z=M[k]=M[k]||{n:x?x.c.pieza:p.desc,q:0,r:new Set()};z.q+=+p.cant;z.r.add(r.rop);}));
-  const L=Object.values(M).sort((a,b)=>b.q-a.q).slice(0,8),mx=L.length?L[0].q:1,D={};segDe('dev').forEach(d=>{const k=segQuien(d.pieza);D[k]=(D[k]||0)+(+d.cantidad||0);});
+  const L=Object.values(M).sort((a,b)=>b.q-a.q).slice(0,8),mx=L.length?L[0].q:1,D={};segDe('dev').filter(d=>d.confirmada!==false).forEach(d=>{const k=segQuien(d.pieza);D[k]=(D[k]||0)+(+d.cantidad||0);});
   return `<section class="sgz-caja" aria-labelledby="sgzT"><h3 class="sgz-h" id="sgzT">Lo que más piden <span>${segPer?segPer===365?'en 12 meses':'en '+segPer+' días':'desde siempre'}</span></h3>${L.length?`<ol class="sgz-top">${L.map(z=>{const k=segPlanDe(z.n),d=D[segQuien(z.n)];return `<li><button data-cj="pieza|${esc(z.n)}"><span class="m">${k?`<img data-seg="${segPre()}/planos/${esc(k)}_1.webp" alt="">`:'<i class="seg-sinp">Sin plano</i>'}</span><span><b>${esc(z.n)}</b><small>${segPlural(z.r.size,'orden','órdenes')}${d?`, <span class="seg-rojo">${segNum(d)} devueltas</span>`:''}</small><span class="seg-av"><i data-din="sgzt-${segCli}-${esc(segClaveC(z.n))}" style="width:${z.q/mx*100}%"></i></span></span><em>${segNum(z.q)}</em></button></li>`;}).join('')}</ol><button class="btn ghost sm" onclick="segIr('piezas')">Ver todas las piezas</button>`:'<p class="sgz-ok">No hay órdenes con lista de piezas en este periodo.</p>'}</section>`;
 }
 /* ---- filtros con su cuenta; los que están en cero no se muestran ---- */
 function segFiltro(F,L){
   const ks=Array.isArray(F)?F:Object.keys(F);if(!ks.includes(segFil))segFil='Todas';
-  return `<div class="sgz-fils" role="group" aria-label="Filtros">${ks.map(k=>{const n=L?L.filter(F[k]).length:null;return n===0&&k!==segFil&&k!=='Todas'?'':`<button class="${segFil===k?'on':''}" aria-pressed="${segFil===k}" onclick="segFil='${k}';segCosMax=100;dinRe()">${k}${n==null?'':` <i>${segNum(n)}</i>`}</button>`;}).join('')}${segX?`<button class="seg-chip" onclick="segX=null;dinRe()" aria-label="Quitar filtro ${esc(segX.t)}">${esc(segX.t)} <span aria-hidden="true">×</span></button>`:''}</div>`;
+  return `<div class="sgz-fils" role="group" aria-label="Filtros">${ks.map(k=>{const n=L?L.filter(F[k]).length:null;return n===0&&k!==segFil&&k!=='Todas'?'':`<button class="${segFil===k?'on':''}" aria-pressed="${segFil===k}" onclick="segFil='${k}';segCosMax=100;dinRe()">${k}${n==null?'':` <i>${segNum(n)}</i>`}</button>`;}).join('')}${segX?`<button class="seg-chip" onclick="segX=null;dinRe()" aria-label="Quitar filtro ${esc(segX.t)}">${esc(segX.t)} <span aria-hidden="true">×</span></button>`:''}${/^(inicio|piezas)$/.test(segTab)?'':`<input id="sgzFl" type="search" placeholder="Filtrar esta lista" aria-label="Filtrar esta lista" autocomplete="off" value="${esc((document.getElementById('searchInput')||{}).value||'')}" oninput="segFiltra(this)">`}</div>`;
 }
 /* ---- panel lateral: orden, pieza, programa o plano, con anterior, siguiente y volver ---- */
 let segCj=[];
 function segAbreC(t,id,suma){
   if(t==='dev')return segFormDev(id);if(t==='tra')return segFormTra(id);
   const y=segCj[segCj.length-1];if(y&&y.t===t&&y.id===id&&y.c===segCli)return;
-  if(suma&&y){y.y=(document.querySelector('#segCajon .cj-b')||{}).scrollTop||0;segCj.push({t,id,c:segCli});}else{if(!segCj.length)segAbreC.f=document.activeElement;segCj=[{t,id,c:segCli}];}
+  if(suma&&y){y.y=(document.querySelector('#segCajon .cj-b')||{}).scrollTop||0;segCj.push({t,id,c:segCli});}else{if(!segCj.length)segAbreC.f=document.activeElement;segCj=[{t,id,c:segCli}];if(!(history.state||{}).cj)segAnota(1);}
   segPintaC(suma?'':'n');
 }
 function segCierraC(){if(!segCj.length)return;segCj=[];const d=document.getElementById('segCajon');if(d){d.classList.remove('v');d.inert=true;}segMarcaC();const f=segAbreC.f;if(f&&f.isConnected)f.focus({preventScroll:true});}
@@ -8153,13 +8208,13 @@ function segPintaC(modo){
   const r=segCuerpoC(y);if(!r){segCierraC();return;}
   const L=segCj.length>1?[]:segListaC(y.t),i=L.indexOf(y.t+'|'+y.id),ant=segCj[segCj.length-2],b0=d.querySelector('.cj-b'),st=modo==null&&b0?b0.scrollTop:0,c=SEG_NOM[segCli];
   d.style.setProperty('--sc',c.fondo||'#2b2e30');d.style.setProperty('--sa',c.tono||'#ddd3a4');d.setAttribute('aria-label',segN().n+', '+r.t);
-  d.innerHTML=`<div class="cj-h">${ant?`<button class="btn ghost sm" onclick="segVuelveC()">Volver</button>`:i>=0&&L.length>1?`<span class="cj-n"><button aria-label="Anterior" ${i?'':'disabled'} onclick="segPasoC(-1)">‹</button><span>${i+1} de ${L.length}</span><button aria-label="Siguiente" ${i<L.length-1?'':'disabled'} onclick="segPasoC(1)">›</button></span>`:`<span class="muted">${esc(segN().n)}</span>`}<button class="cj-x" aria-label="Cerrar panel" onclick="segCierraC()">×</button></div><div class="cj-b" tabindex="-1"><div class="cj-t"><h2>${esc(r.t)}</h2>${r.s||''}</div>${r.b}</div>${r.p?`<div class="cj-p">${r.p}</div>`:''}`;
+  d.innerHTML=`<div class="cj-h">${ant?`<button class="btn ghost sm" onclick="segVuelveC()">Volver</button>`:i>=0&&L.length>1?`<span class="cj-n"><button aria-label="Anterior" ${i?'':'disabled'} onclick="segPasoC(-1)">‹</button><span>${i+1} de ${L.length}</span><button aria-label="Siguiente" ${i<L.length-1?'':'disabled'} onclick="segPasoC(1)">›</button></span>`:`<span class="muted">${esc(segN().n)}</span>`}<button class="cj-x" aria-label="Cerrar panel" onclick="segCierraU()">×</button></div><div class="cj-b" tabindex="-1"><div class="cj-t"><h2>${esc(r.t)}</h2>${r.s||''}</div>${r.b}</div>${r.p?`<div class="cj-p">${r.p}</div>`:''}`;
   d.inert=false;const nuevo=!d.classList.contains('v');if(nuevo){d.offsetWidth;d.classList.add('v');}
   const b=d.querySelector('.cj-b');b.scrollTop=st;if(modo!=null&&!d.contains(document.activeElement))b.focus({preventScroll:true});segMarcaC();segPintarImgs();
 }
 function segPasos(o){
   const pr=o.prog.map(p=>segDia(p.fecha)).filter(Boolean).sort()[0]||'',P=[['Llegó',o.fecha&&segDia(o.fecha)],...(segPorRop()?[]:[['ROP abierta',o.mios.length?o.aten:'']]),['Programada',pr],[o.est==='Completa'?'Entregada':'Última entrega',o.ult]];
-  return `<ol class="cj-pasos">${P.map(([t,f])=>`<li class="${f?'si':''}"><span>${t}</span><b>${f?fmtDate(f):'Falta'}</b></li>`).join('')}</ol><p class="cj-prom ${o.tarde?'seg-rojo':''}">${o.prom?`Prometida para el ${fmtDate(o.prom)}${o.est==='Completa'?'':`, ${segHace(o.prom)}`}.`:'Sin fecha prometida.'}${o.tot&&!(o.sinPiezas&&segPorRop())?` Van ${segNum(o.ent)} de ${segNum(o.tot)} piezas.`:''}</p>${(o.cambio||[]).map(z=>`<div class="seg-al">${segPorRop()?`<b>${esc(z.p.n)}</b> tiene otro dibujo en la carpeta de ${esc(z.a.ref)}, del ${fmtDate(segDia(z.a.fecha))}. ${esc(z.p.nota)}. Confirma cuál va en esta orden.`:`El plano de <b>${esc(z.p.n)}</b> cambió el ${fmtDate(segDia(z.a.fecha))}, después de llegar la orden.`} <button class="seg-lnk" onclick="segAbreC('act','${escJs(z.a.id)}',1)">Ver el cambio</button></div>`).join('')}`;
+  return `<ol class="cj-pasos">${P.map(([t,f])=>`<li class="${f?'si':''}"><span>${t}</span><b>${f?fmtDate(f):'Falta'}</b></li>`).join('')}</ol><p class="cj-prom ${o.tarde?'seg-rojo':''}">${o.prom?`Prometida para el ${fmtDate(o.prom)}${o.est==='Completa'||o.cerrar?'':`, ${segHace(o.prom)}`}.`:'Sin fecha prometida.'}${o.tot&&!(o.sinPiezas&&segPorRop())?` Van ${segNum(o.ent)} de ${segNum(o.tot)} piezas.`:''}</p>${(o.cambio||[]).map(z=>`<div class="seg-al">${segPorRop()?`<b>${esc(z.p.n)}</b> tiene otro dibujo en la carpeta de ${esc(z.a.ref)}, del ${fmtDate(segDia(z.a.fecha))}. ${esc(z.p.nota)}. Confirma cuál va en esta orden.`:`El plano de <b>${esc(z.p.n)}</b> cambió el ${fmtDate(segDia(z.a.fecha))}, después de llegar la orden. ${z.prog?'Se programó antes de ese cambio.':'Todavía no está programada.'} Va con el plano nuevo.`} <button class="seg-lnk" onclick="segAbreC('act','${escJs(z.a.id)}',1)">Ver el cambio</button></div>`).join('')}${(o.cambioYa||[]).length?`<p class="cj-prom muted">${esc([...new Set(o.cambioYa.map(z=>z.p.n))].join(', '))} cambió de plano y se programó después del cambio.</p>`:''}`;
 }
 function segFicha(n){segAbreC('pieza',n,segCj.length&&!!(window.event&&event.target&&event.target.closest&&event.target.closest('#segCajon')));}
 function segVerOrden(oc){const o=segOrdenes().find(z=>z.oc===oc);if(o)segAbreC('orden',o.id,segCj.length>0);}
@@ -8168,28 +8223,41 @@ document.addEventListener('click',e=>{
   const k=e.target.closest('#content [data-cj]');if(!k||(e.target.closest('button,a,input')&&e.target.closest('button,a,input')!==k))return;const[t,...i]=k.dataset.cj.split('|'),s=k.closest('section[aria-labelledby]');segListaC.r=s?`[aria-labelledby="${s.getAttribute('aria-labelledby')}"]`:'';segAbreC(t,i.join('|'));});
 document.addEventListener('keydown',e=>{
   if(VIEW!=='seguimiento'||e.ctrlKey||e.metaKey||e.altKey)return;const enc=document.querySelector('#overlay.show,#fotoLayer.show,.confirm-layer.show'),esc_=/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName);if(enc)return;
-  if(e.key==='Escape'&&!esc_){const r=document.querySelector('.sgz-reg[open]');if(r)r.open=false;else segCierraC();}
+  if(e.key==='Escape'&&!esc_){const r=document.querySelector('.sgz-reg[open]');if(r)r.open=false;else segCierraU();}
   else if(e.key==='/'&&!esc_){const i=document.querySelector('.seg-busca input');if(i){e.preventDefault();i.focus();}}
   else if(segCj.length&&!esc_&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();segPasoC(e.key==='ArrowRight'?1:-1);}
   else if(e.key==='Enter'&&e.target.matches('tr[data-cj]'))e.target.click();
 });
 /* ---- moverse ---- */
 function segLimpiaTexto(){const b=document.getElementById('searchInput');if(b&&b.value){b.value='';b.dispatchEvent(new Event('input',{bubbles:true}));}}
+const segPorDef=t=>t==='ordenes'&&segOrdenes().some(segAbiertaO)?'Abiertas':t==='devoluciones'&&segDe('dev').some(segPorConf)?'Por confirmar':'Todas';
+/* Historial del navegador: cada pestaña es un paso, y Atrás cierra primero el panel */
+let segHQ=false;const segSitio=()=>({c:segCli,t:segTab,f:segFil});
+function segAnota(cj){if(segHQ)return;const n=segSitio(),a=(history.state||{}).seg;if(!cj&&!(history.state||{}).cj&&a&&a.c===n.c&&a.t===n.t&&a.f===n.f)return;try{history.pushState({seg:n,cj:cj?1:0},'');}catch(e){}}
+function segCierraU(){const h=(history.state||{}).cj;segCierraC();if(h)history.back();}
+addEventListener('popstate',e=>{
+  if(VIEW!=='seguimiento')return;if(segCj.length&&!(e.state||{}).cj){segCierraC();}
+  const y=(e.state||{}).seg||{c:segCli,t:'inicio',f:'Todas'};if(!SEG_NOM[y.c]||(y.c===segCli&&y.t===segTab&&y.f===segFil))return;
+  segHQ=true;try{if(y.c!==segCli){segTab=y.t;segCambiar(y.c);}segIr(y.t,y.f);}finally{segHQ=false;}
+});
 function segIr(tab,fil,x){
-  segTab=tab;segFil=fil||'Todas';segX=x||null;segSim=null;segCosMax=100;segLimpiaTexto();segCierraC();segListaC.r='';
-  segEntra=true;try{render();}finally{segEntra=false;}
+  segTab=tab;segFil=fil||segPorDef(tab);segX=x||null;segEnt='Todas';segHoyN=5;segSim=null;segCosMax=100;segLimpiaTexto();segCierraC();segListaC.r='';
+  segAnota();segEntra=true;try{render();}finally{segEntra=false;}
   const n=document.querySelector('.sgz-nav'),f=document.querySelector('.sgz-cli');if(n&&f){const y=f.getBoundingClientRect().bottom+scrollY-segTope();if(scrollY>y)scrollTo(0,y);}
 }
 function segCambiar(c){
+  if(c===segCli)return;
   const w={};document.querySelectorAll('.sgz-cli [data-c]').forEach(e=>w[e.dataset.c]=e.getBoundingClientRect().width);
   segCli=c;if(segPOrd==='costo')segPOrd='pedidas';segQ='';segPMm='';segPMax=48;segOrd={};segFeed='Todo';segFeedN=10;try{localStorage.setItem('db_segcli',c);}catch(e){}
   segIr(segTab);
   if(!dinQuieto()&&innerWidth>900)document.querySelectorAll('.sgz-cli [data-c]').forEach(e=>{const b=e.getBoundingClientRect().width;if(w[e.dataset.c]&&e.animate)e.animate([{flex:`0 0 ${w[e.dataset.c]}px`},{flex:`0 0 ${b}px`}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});});
 }
 function segTope(){const t=document.querySelector('.topbar');if(!t)return 0;const p=getComputedStyle(t).position;return p==='sticky'||p==='fixed'?t.offsetHeight:0;}
+let segFlF=false,segFlT=0;
+function segFiltra(i){clearTimeout(segFlT);segFlT=setTimeout(()=>{const b=document.getElementById('searchInput');segFlF=document.activeElement===i;b.value=i.value;dinRe();},180);}
 function segAjusta(){
   document.documentElement.style.setProperty('--sgz-top',segTope()+'px');
-  const b=document.getElementById('searchBox'),i=document.getElementById('searchInput');if(b){b.style.display=/^(inicio|piezas)$/.test(segTab)?'none':'flex';i.placeholder='Filtrar esta lista';}
+  const b=document.getElementById('searchBox'),i=document.getElementById('searchInput');if(b){b.style.display='none';const y=document.getElementById('sgzFl');if(y&&segFlF){y.focus();y.setSelectionRange(y.value.length,y.value.length);}segFlF=false;}
   const n=document.querySelector('.sgz-nav nav'),o=n&&n.querySelector('.on');if(o&&n.scrollWidth>n.clientWidth)n.scrollLeft=o.offsetLeft-n.offsetLeft-(n.clientWidth-o.offsetWidth)/2;
   document.querySelectorAll('#content tr[data-cj]').forEach(r=>r.tabIndex=0);
   if(segCj.length)segPintaC();
