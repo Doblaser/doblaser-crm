@@ -7715,11 +7715,17 @@ const PV_C=[['p_cobro','Estamos cobrando'],['p_venta','Deberíamos cobrar'],['p_
 const PV_F={'Todas':()=>1,'Pedidas':x=>x.ped,'Cobramos menos de lo que deberíamos':x=>x.p_cobro&&x.p_venta&&x.p_cobro<x.p_venta-1,'Cobramos menos del costo':x=>x.p_cobro&&x.p_costo&&x.p_cobro<x.p_costo,'Sin precio de cobro':x=>!x.p_cobro,'Editadas':x=>PV_C.some(([k])=>x.x.c.ajuste&&x.x.c.ajuste[k]!==undefined)};
 function pvDatos(){
   const m=segCostos().m,cb=segCobros(),Q={};segRops().forEach(r=>(r.piezas||[]).forEach(p=>{const k=segQuien(p.desc);Q[k]=(Q[k]||0)+(+p.cant||0);}));
-  return Object.values(m).map(x=>{const k='c'+x.c.id,y=cb[k];return{x,id:x.c.id,n:x.c.pieza,ped:Q[k]||0,y,p_cobro:y?y.v:null,p_venta:x.venta??null,p_costo:x.costo??null,precio_lista:+x.a.precio_lista||null};});
+  return Object.values(m).map(x=>{const k='c'+x.c.id,y=cb[k];return{x,id:x.c.id,n:x.c.pieza.replace(/^t(?=\d)/,'T'),car:pvCarro(x.c),ped:Q[k]||0,y,p_cobro:y?y.v:null,p_venta:x.venta??null,p_costo:x.costo??null,precio_lista:+x.a.precio_lista||null};});
+}
+/* La referencia se busca con o sin guion; el vehículo, solo por el comienzo de cada palabra ("t200" no es "peugeot 2008") */
+const pvCarro=c=>{const p=String(c.dxf||'').split('/');return p.length<2?'':p[0].replace(/^T\d+[A-Z]?(?![A-Z\d])[\s.-]*/i,'').trim();};
+function pvCoincide(z,t){
+  if(!t.length)return true;const n=normBusca(z.n),q=n.replace(/[\s._-]+/g,''),w=normBusca(z.car+' '+(z.x.a.mm?segNumMm(z.x.a.mm)+' mm':'')).split(/[^a-z0-9,ñ]+/).filter(Boolean);
+  return q.includes(t.join('').replace(/[\s._-]+/g,''))||t.every(p=>{const c=p.replace(/[\s._-]+/g,'');return c&&(q.includes(c)||w.some(y=>y.startsWith(c)));});
 }
 function pvLista(D){
-  const t=normBusca(pvQ).split(' ').filter(Boolean),c=z=>z.replace(/[\s._-]+/g,''),v=[z=>z.n,z=>z.ped,...PV_C.map(([k])=>z=>z[k])][pvO.i];
-  return D.filter(PV_F[pvF]||PV_F.Todas).filter(z=>{if(!t.length)return true;const b=normBusca(z.n+' '+z.x.c.dxf+' '+(z.x.a.mm?segNumMm(z.x.a.mm)+' mm':'')),q=c(b);return t.every(w=>b.includes(w)||c(w)&&q.includes(c(w)));}).sort((a,b)=>segComp(v(a),v(b),pvO.d)||a.n.localeCompare(b.n,'es',{numeric:true}));
+  const t=normBusca(pvQ).split(' ').filter(Boolean),v=[z=>z.n,z=>z.ped,...PV_C.map(([k])=>z=>z[k])][pvO.i];
+  return D.filter(PV_F[pvF]||PV_F.Todas).filter(z=>pvCoincide(z,t)).sort((a,b)=>segComp(v(a),v(b),pvO.d)||a.n.localeCompare(b.n,'es',{numeric:true}));
 }
 const pvNum=v=>v==null?'':Math.round(v).toLocaleString('es-CO');
 function pvCelda(z,k,l){
@@ -7727,7 +7733,7 @@ function pvCelda(z,k,l){
   const s=k==='p_cobro'?(man?(z.y.o?`${esc(z.y.o.r)}: ${COP(z.y.o.v)}`:'Fijado'):z.y?esc(z.y.r):''):man?(cal!=null?`Calculado: ${COP(cal)}`:'Puesto a mano'):'';
   return `<td data-l="${l}" class="${man?'man ':''}${k==='precio_lista'?'ref':''}"><label><span aria-hidden="true">$</span><input inputmode="decimal" autocomplete="off" data-k="${k}" data-v="${pvNum(v)}" value="${pvNum(v)}" class="${mal?'seg-rojo':''}" aria-label="${l} de ${esc(z.n)}" placeholder="—" onfocus="this.select()" onkeydown="pvTecla(event,this)" onchange="pvGuarda(this)"></label><small>${s}${man?` <button type="button" onclick="pvQuita('${escJs(z.id)}','${k}')" aria-label="Quitar el precio puesto a mano en ${l} de ${esc(z.n)}">Quitar</button>`:''}</small></td>`;
 }
-const pvFila=z=>`<tr data-id="${esc(z.id)}"><th scope="row"><button class="seg-lnk" onclick="segFicha('${escJs(z.n)}')">${esc(z.n)}</button><small>${z.x.a.mm?segNumMm(z.x.a.mm)+' mm':'Sin espesor'}</small></th><td data-l="Pedidas" class="ped tnum">${z.ped?segNum(z.ped):'—'}</td>${PV_C.map(([k,l])=>pvCelda(z,k,l)).join('')}</tr>`;
+const pvFila=z=>`<tr data-id="${esc(z.id)}"><th scope="row"><button class="seg-lnk" onclick="segFicha('${escJs(z.n)}')">${esc(z.n)}</button><small>${z.x.a.mm?segNumMm(z.x.a.mm)+' mm':'Sin espesor'}${z.car?', '+esc(z.car):''}</small></th><td data-l="Pedidas" class="ped tnum">${z.ped?segNum(z.ped):'—'}</td>${PV_C.map(([k,l])=>pvCelda(z,k,l)).join('')}</tr>`;
 const pvFils=D=>`<div class="sgz-fils" role="group" aria-label="Filtros">${Object.keys(PV_F).map(k=>{const n=D.filter(PV_F[k]).length;return !n&&k!==pvF&&k!=='Todas'?'':`<button class="${pvF===k?'on':''}" aria-pressed="${pvF===k}" onclick="pvF='${k}';pvN=60;pvPinta()">${k} <i>${segNum(n)}</i></button>`;}).join('')}</div>`;
 function pvCuerpo(){
   const D=pvDatos(),L=pvLista(D),H=['Pieza','Pedidas',...PV_C.map(c=>c[1])];
@@ -7860,14 +7866,14 @@ function segPiezas(){
   segRops().forEach(r=>(r.piezas||[]).forEach(p=>{if(!String(p.desc||'').trim())return;const z=de(p.desc,1);z.ped+=+p.cant||0;z.ops.add(r.rop);z.tx.add(p.desc);}));
   segDe('act').slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))).forEach(a=>(a.piezas||[]).forEach(p=>{const z=de(p.n,1);z.tx.add(p.n);if(p.k&&!z.plan)z.plan=p.k;}));
   Object.values(P).forEach(z=>{if(!z.plan&&z.x&&z.x.kit){const h=P['c'+z.x.kit[0][0].c.id];z.plan=h&&h.plan;}});
-  const L=Object.values(P);L.forEach(z=>{const a=z.x&&z.x.a,mm=a&&+a.mm?segNumMm(a.mm)+'mm':'',d=a&&+a.largo?[Math.round(a.largo),Math.round(a.ancho)]:null;z.mm=a&&+a.mm||0;z.tx=' '+[z.n,...z.tx,mm,d?d[0]+'x'+d[1]+' '+d[1]+'x'+d[0]:'',...z.ops].map(segJunta).join(' ');z.kn=segJunta(z.n);});
+  const L=Object.values(P);L.forEach(z=>{const a=z.x&&z.x.a,mm=a&&+a.mm?segNumMm(a.mm)+'mm':'',d=a&&+a.largo?[Math.round(a.largo),Math.round(a.ancho)]:null;z.mm=a&&+a.mm||0;z.tx=' '+[z.n,...z.tx,mm,d?d[0]+'x'+d[1]+' '+d[1]+'x'+d[0]:'',...z.ops].flatMap(y=>[...(String(y).includes('/')?[]:[y]),...String(y).split(/[^\p{L}\d.,]+/u)]).map(segJunta).filter(Boolean).join(' ');z.kn=segJunta(z.n);});
   SEG_P={cli:segCli,cos:SEG.cos,act:SEG.act,rop:CACHE.rop,L};return L;
 }
 function segHalla(v){
   const t=normTxt(v).replace(/(\d)\s*[x×*]\s*(?=\d)/g,'$1x').split(/\s+/).map(segJunta).filter(Boolean),L=segPiezas();if(!t.length)return L.slice();
   const e=segBuscaC(segCostos().m,v),q=t.join('');
   const pts=z=>(e&&z.x===e?8:0)+(z.kn===q?6:0)+(z.kn.startsWith(q)?3:0)+(z.kn.includes(q)?2:0)+(t.every(p=>z.kn.includes(p))?3:0)+(z.ped?1:0);
-  return L.filter(z=>(e&&z.x===e)||t.every(p=>z.tx.includes(p))).map(z=>[pts(z),z]).sort((a,b)=>b[0]-a[0]||b[1].ped-a[1].ped||a[1].n.localeCompare(b[1].n,'es',{numeric:true})).map(z=>z[1]);
+  return L.filter(z=>(e&&z.x===e)||t.every(p=>z.kn.includes(p)||z.tx.includes(' '+p))).map(z=>[pts(z),z]).sort((a,b)=>b[0]-a[0]||b[1].ped-a[1].ped||a[1].n.localeCompare(b[1].n,'es',{numeric:true})).map(z=>z[1]);
 }
 const segPDat=z=>{const a=z.x&&z.x.a;return [z.mm?segNumMm(z.mm)+' mm':'',a&&+a.largo?segNum(a.largo)+' × '+segNum(a.ancho):'',z.ped?segNum(z.ped)+' pedidas':''].filter(Boolean).join(', ')||'Sin medidas en la base';};
 const segMini=z=>z.plan?`<img data-seg="${segRutaP(esc(z.plan),'m')}" alt="">`:'<i class="seg-sinp">Sin plano</i>';
