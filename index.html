@@ -8419,7 +8419,7 @@ function segFecha(id,b){
 /* Miniaturas: el plano de cada pieza de la orden */
 function segPlanDe(n){const L=segPiezas();if(segPlanDe.L!==L){segPlanDe.L=L;segPlanDe.m=new Map(L.map(z=>[z.x?'c'+z.x.c.id:'n'+segClaveC(z.n),z.plan]));}return segPlanDe.m.get(segQuien(n))||null;}
 function segTarjeta(o){
-  const P=o.mios.flatMap(r=>r.piezas||[]).filter(p=>+p.cant>0),con=P.map(p=>segPlanDe(p.desc)).filter(Boolean).slice(0,3),d=o.prom?segDias(o.prom,today()):null,rf=P.length;
+  const P=o.mios.flatMap(r=>r.piezas||[]).filter(p=>+p.cant>0),con=P.map(p=>segPlanDe(p.desc)).filter(Boolean).slice(0,3),d=o.prom&&segEnCurso(o)?segDias(o.prom,today()):null,rf=P.length;
   return `<button class="sgz-tj" data-cj="orden|${esc(o.id)}"><span class="a"><b>${segEt(o.oc)}</b>${d==null?'':`<em class="${o.tarde?'seg-rojo':''}">${d>0?segPlural(d,'día','días')+' tarde':d===0?'Es hoy':segHace(o.prom)}</em>`}</span>
   ${con.length?`<span class="m">${con.map(k=>`<img data-seg="${segRutaP(esc(k),'m')}" alt="">`).join('')}${rf>con.length?`<i>+${rf-con.length}</i>`:''}</span>`:''}
   <span class="q">${o.tot?`Faltan ${segNum(segFalta(o))} de ${segNum(o.tot)} piezas`:'Sin lista de piezas'}</span>${o.tot?`<span class="seg-av"><i data-din="sgz-${segCli}-${o.oc}" style="width:${Math.min(100,o.ent/o.tot*100)}%"></i></span>`:''}
