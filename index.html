@@ -2433,6 +2433,10 @@ body:has(#firmaLayer.show) #atlasBtn,body:has(#neLayer.show) #atlasBtn,body:has(
 .nv-s text{font-weight:650;fill:#16181b;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:rgba(255,255,255,.72);stroke-width:.2em;stroke-linejoin:round;pointer-events:none}.nv-s .cota{stroke:none;fill:var(--n-600);font-weight:500}.nv-s.sel .p{opacity:.2}.nv-s.sel .p.on{opacity:1}.nv-s.sel .p.on>path:first-child{stroke-width:2.2}.nv-s .p{transition:opacity .15s}
 .nv-mini{display:block;height:150px;padding:8px;background:var(--n-0)}.nv-mini svg{touch-action:auto}.nv-mini .p path{stroke-width:.6}.nv-mini img{height:134px!important;padding:0!important}.nv-mini:empty{background:linear-gradient(100deg,var(--n-100) 40%,var(--n-50) 50%,var(--n-100) 60%) 0/200% 100%}
 .seg-lams figure:focus-visible{outline:2px solid var(--n-900);outline-offset:2px}
+#plVisor{position:fixed;inset:0;z-index:95;display:none;grid-template-rows:auto minmax(0,1fr);background:var(--n-0);color:var(--n-900)}#plVisor.v{display:grid}#plVisor header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--n-200)}#plVisor header>div:first-child{flex:1 1 200px;min-width:0}#plVisor h2{margin:0;font-size:17px;font-weight:650;overflow-wrap:anywhere}#plVisor header p{margin:2px 0 0;font-size:13px;color:var(--n-600)}
+#plVisor .bt{display:flex;gap:6px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}#plVisor .bt button{min-width:44px;height:44px;padding:0 12px;border:1px solid var(--n-300);border-radius:9px;background:var(--n-0);color:inherit;font:inherit;font-size:15px;cursor:pointer}#plVisor .bt button:hover:not(:disabled){background:var(--n-100)}#plVisor .bt button:disabled{opacity:.35;cursor:default}
+#plVisor .todos{overflow:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));gap:16px;align-content:start;background:var(--n-50)}#plVisor .todos>button{display:block;padding:0 0 11px;border:1px solid var(--n-200);border-radius:12px;background:var(--n-0);color:inherit;font:inherit;text-align:left;cursor:zoom-in;overflow:hidden}#plVisor .todos>button:hover{border-color:var(--n-500)}#plVisor .todos .im{display:block;aspect-ratio:11/8.5;background:#fff;margin-bottom:9px}#plVisor .todos img{display:block;width:100%;height:100%;object-fit:contain}#plVisor .todos b,#plVisor .todos b+span{display:block;padding:0 13px}#plVisor .todos b{font-size:15px;font-weight:650}#plVisor .todos b+span{font-size:13px;color:var(--n-600)}
+#plVisor .uno{overflow:hidden;background:#fff;touch-action:none;cursor:zoom-in}#plVisor .uno.ac{cursor:grab}#plVisor .uno.ac:active{cursor:grabbing}#plVisor .uno img{display:block;width:100%;height:100%;object-fit:contain;user-select:none}#plVisor button:focus-visible{outline:2px solid var(--n-900);outline-offset:2px}
 #nvVisor{position:fixed;inset:0;z-index:95;display:none;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 300px;background:var(--n-0);color:var(--n-900)}#nvVisor.v{display:grid}
 #nvVisor header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--n-200)}#nvVisor h2{margin:0;font-size:16px;font-weight:650;overflow-wrap:anywhere}#nvVisor header p{margin:2px 0 0;font-size:13px;color:var(--n-600)}#nvVisor header>div:first-child{flex:1 1 260px;min-width:0}
 #nvVisor .bt{display:flex;gap:6px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}#nvVisor .bt button{min-width:40px;height:40px;padding:0 11px;border:1px solid var(--n-300);border-radius:9px;background:var(--n-0);color:inherit;font:inherit;font-size:15px;cursor:pointer}#nvVisor .bt button:hover:not(:disabled){background:var(--n-100)}#nvVisor .bt button:disabled{opacity:.35;cursor:default}
@@ -7418,13 +7422,52 @@ function segArrastra(){
       onStart:()=>{ropArrastrando=true;const k=el.closest('.sgz-kb');if(k)k.classList.add('mov');},
       onEnd:v=>{const k=document.querySelector('.sgz-kb');if(k)k.classList.remove('mov');setTimeout(()=>{ropArrastrando=false;},50);if(v.to!==v.from)segPasa(v.item.dataset.o,v.to.dataset.estado);}});})).catch(()=>{});
 }
+/* ---- todos los planos de una orden: una hoja por tarjeta; un conjunto trae los de cada una de sus piezas ---- */
+function segPlanosO(o){
+  const m=segCostos().m,G=new Map(),L=[],sin=[];
+  o.mios.forEach(r=>(Array.isArray(r.piezas)?r.piezas:[]).forEach(p=>{const q=+p.cant||0;if(!(q>0)||!String(p.desc||'').trim())return;const k=segQuien(p.desc),g=G.get(k);if(g)g.q+=q;else G.set(k,{n:String(p.desc).trim(),q,mat:p.mat||''});}));
+  const ho={};segDe('act').forEach(a=>(a.piezas||[]).forEach(p=>{if(p.k)ho[p.k]=Math.max(ho[p.k]||1,+p.pg||1);}));
+  const pon=(g,k,pc,de)=>{const n=Math.max(1,pc&&pc.k===k?+pc.n||1:ho[k]||1);for(let i=1;i<=n;i++)L.push({n:g.n,q:g.q,mat:g.mat,de,h:n>1?`Hoja ${i} de ${n}`:'',dxf:!!pc&&pc.o==='dxf',r:segRutaP(k,i)});};
+  G.forEach(g=>{const x=segBuscaC(m,g.n),pc=segPlC(x),kit=x&&!pc&&x.kit?x.kit.map(([y])=>[y,(segPlC(y)||{}).k||segPlanDe(y.c.pieza)]).filter(z=>z[1]):[];
+    if(kit.length)kit.forEach(([y,k])=>pon(g,k,segPlC(y),y.c.pieza));else{const k=pc?pc.k:segPlanDe(g.n);if(k)pon(g,k,pc);else sin.push(g.n);}});
+  return{L,sin};
+}
+let plY=null;
+function plAbre(id){
+  const o=segOrdenes().find(z=>String(z.id)===String(id));if(!o)return;const P=segPlanosO(o);if(!P.L.length)return;
+  let d=document.getElementById('plVisor');if(!d){d=document.createElement('div');d.id='plVisor';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');document.body.appendChild(d);}
+  plAbre.f=document.activeElement;plY={...P,t:segEt(o.oc),i:P.L.length===1?0:-1,y:0};d.setAttribute('aria-label','Planos de '+plY.t);plPinta();
+}
+function plCierra(){if(!plY)return;plY=null;const d=document.getElementById('plVisor');d.classList.remove('v');d.innerHTML='';const f=plAbre.f;if(f&&f.isConnected)f.focus({preventScroll:true});}
+function plVe(i){if(!plY||i>=plY.L.length||i<-1)return;const g=document.querySelector('#plVisor .todos');if(g)plY.y=g.scrollTop;plY.i=i;plPinta();}
+const plTx=p=>`<b>${esc(p.n)}</b><span>${[p.de?'Parte '+esc(p.de):'',p.h,esc(p.mat),segPlural(p.q,'pieza','piezas'),p.dxf?'Dibujo del DXF':''].filter(Boolean).join(' · ')}</span>`;
+function plPinta(){
+  const Y=plY,L=Y.L,p=L[Y.i],d=document.getElementById('plVisor');d.classList.add('v');
+  d.innerHTML=`<header><div>${p?`<h2>${esc(p.n)}</h2><p>${Y.t}. ${plTx(p).replace(/^<b>.*?<\/b>/,'')}</p>`:`<h2>Planos de ${Y.t}</h2><p>${segPlural(L.length,'plano','planos')}${Y.sin.length?`. Sin plano: ${Y.sin.map(esc).join(', ')}`:''}</p>`}</div>${p&&L.length>1?`<div class="bt"><button onclick="plVe(-1)">Ver todos</button><button aria-label="Plano anterior" ${Y.i?'':'disabled'} onclick="plVe(${Y.i-1})">‹</button><span>${Y.i+1} de ${L.length}</span><button aria-label="Plano siguiente" ${Y.i<L.length-1?'':'disabled'} onclick="plVe(${Y.i+1})">›</button></div>`:''}<div class="bt"><button id="plX" aria-label="Cerrar los planos" onclick="plCierra()">×</button></div></header>${p?`<div class="uno"><img data-seg="${esc(p.r)}" alt="Plano de ${esc(p.n)}" draggable="false"></div>`:`<div class="todos">${L.map((q,i)=>`<button onclick="plVe(${i})"><span class="im"><img data-seg="${esc(q.r)}" alt=""></span>${plTx(q)}</button>`).join('')}</div>`}`;
+  document.getElementById('plX').focus({preventScroll:true});const g=d.querySelector('.todos');if(g)g.scrollTop=Y.y;segPintarImgs();if(p)plMueve(d.querySelector('.uno'));
+}
+/* Rueda o dos dedos para acercar, arrastrar para mover, doble clic para volver al tamaño normal */
+function plMueve(c){
+  let z=1,x=0,y=0,P=new Map(),d0=0;const im=()=>c.querySelector('img'),pon=()=>{if(z<=1){z=1;x=y=0;}const w=c.clientWidth*(z-1)/2,h=c.clientHeight*(z-1)/2;x=Math.max(-w,Math.min(w,x));y=Math.max(-h,Math.min(h,y));if(im())im().style.transform=`translate(${x}px,${y}px) scale(${z})`;c.classList.toggle('ac',z>1);};
+  const a=(f,cx,cy)=>{const b=c.getBoundingClientRect(),px=cx-b.left-b.width/2,py=cy-b.top-b.height/2,n=Math.max(1,Math.min(8,z*f));x=px-(px-x)*n/z;y=py-(py-y)*n/z;z=n;pon();};
+  c.onwheel=e=>{e.preventDefault();a(Math.exp(-e.deltaY*(e.deltaMode?.05:.0016)),e.clientX,e.clientY);};
+  c.ondblclick=e=>z>1?(z=1,pon()):a(2.5,e.clientX,e.clientY);
+  c.onpointerdown=e=>{P.set(e.pointerId,[e.clientX,e.clientY]);c.setPointerCapture(e.pointerId);d0=0;};
+  c.onpointermove=e=>{const v=P.get(e.pointerId);if(!v)return;P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1){x+=e.clientX-v[0];y+=e.clientY-v[1];pon();}else{const[p,q]=[...P.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d0)a(d/d0,(p[0]+q[0])/2,(p[1]+q[1])/2);d0=d;}};
+  c.onpointerup=c.onpointercancel=e=>{P.delete(e.pointerId);d0=0;};
+}
+window.addEventListener('keydown',e=>{if(!plY||e.ctrlKey||e.metaKey||e.altKey)return;const u=plY.i>=0,f={Escape:()=>u&&plY.L.length>1?plVe(-1):plCierra(),ArrowLeft:()=>{if(u&&plY.i)plVe(plY.i-1);},ArrowRight:()=>{if(u)plVe(plY.i+1);}}[e.key];
+  if(f){e.preventDefault();e.stopImmediatePropagation();f();}
+  else if(e.key==='Tab'){const B=[...document.querySelectorAll('#plVisor button:not(:disabled)')],a=B[0],z=B[B.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
+  else if(!/^(Enter| |ArrowUp|ArrowDown|Page.*|Home|End)$/.test(e.key))e.stopImmediatePropagation();},true);
+window.addEventListener('popstate',plCierra);
 function segDetOrden(o){
   const dv=segDe('dev').filter(d=>d.oc===o.oc);
   const co=segCostoOrden(o);
   const filas=o.mios.flatMap(r=>(Array.isArray(r.piezas)?r.piezas:[]).filter(p=>+p.cant>0).map(p=>{
     const e=segPorRop()&&o.sinPiezas?+p.cant:Math.min(+p.cant,_entregadoDe(r.bitacora,p.desc,+p.cant)),k=segClaveC(p.desc),x=dv.filter(d=>segClaveC(d.pieza)===k&&d.confirmada!==false),n=x.reduce((a,d)=>a+(+d.cantidad||0),0),ab=x.filter(segAbiertaDev).reduce((a,d)=>a+(+d.cantidad||0),0);
     return `<tr><td><button class="seg-lnk" onclick="segFicha('${escJs(p.desc)}')">${esc(p.desc)}</button></td><td class="muted">${esc(p.mat)||'—'}</td><td class="num tnum">${segNum(p.cant)}</td><td class="num tnum">${segNum(e)}</td><td class="num tnum ${ab?'seg-rojo':''}">${segNum(n)}</td><td class="num tnum"><strong>${segNum(Math.max(0,e-ab))}</strong></td>${segPrecio()?`<td class="num tnum">${(z=>z&&z.costo!=null?COP(z.costo):'—')(segBuscaC(segCostos().m,p.desc))}</td>`:''}<td class="num"><button class="btn ghost sm" onclick="segFormDev(null,${+o.oc||0},'${escJs(p.desc)}')">Devolver</button></td></tr>`;}));
-  return `<div class="seg-cab">${o.correo?`<a class="btn ghost sm" href="${esc(o.correo)}" target="_blank" rel="noopener">Ver el correo</a>`:''}${o.mios.map(r=>`<button class="btn ghost sm" onclick="openForm('rop','${esc(r.id)}')">Abrir ${esc(r.rop)}</button>`).join('')}${o.ajustada?`<span class="muted">El cliente la ajustó el ${fmtDate(segDia(o.ajustada))}</span>`:''}${o.compartida?'<span class="muted">Esta ROP agrupa varias OC: las cantidades son de toda la ROP</span>':''}</div>
+  return `<div class="seg-cab">${o.correo?`<a class="btn ghost sm" href="${esc(o.correo)}" target="_blank" rel="noopener">Ver el correo</a>`:''}${o.mios.map(r=>`<button class="btn ghost sm" onclick="openForm('rop','${esc(r.id)}')">Abrir ${esc(r.rop)}</button>`).join('')}${(n=>n?`<button class="btn ghost sm" onclick="plAbre('${escJs(o.id)}')">${n===1?'Ver el plano':`Ver los ${n} planos`}</button>`:'')(segPlanosO(o).L.length)}${o.ajustada?`<span class="muted">El cliente la ajustó el ${fmtDate(segDia(o.ajustada))}</span>`:''}${o.compartida?'<span class="muted">Esta ROP agrupa varias OC: las cantidades son de toda la ROP</span>':''}</div>
   ${filas.length?`<div class="cj-tabla"><table class="seg-int"><thead><tr><th>Pieza</th><th>Material</th><th class="num">Pedidas</th><th class="num">Entregadas</th><th class="num">Devueltas</th><th class="num">Buenas en el cliente</th>${segPrecio()?'<th class="num">Costo c/u</th>':''}<th></th></tr></thead><tbody>${filas.join('')}</tbody></table></div>`:'<div class="muted seg-vacio">La ROP no tiene lista de piezas.</div>'}
   ${segPrecio()&&co.n>co.f.length?`<div class="seg-costo"><span>Costo <b>${COP(co.c)}</b></span><span>Precio con utilidad <b>${COP(co.v)}</b></span>${co.f.length?`<span class="seg-rojo">Sin costo: ${co.f.map(esc).join(', ')}</span>`:''}</div>`:''}
   <h4 class="seg-h">Material programado</h4>${o.prog.length?o.prog.map(segProg).join(''):`<div class="muted seg-vacio">No hay programa de corte con esta ${segN().c}.</div>`}`;
