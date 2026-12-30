@@ -12271,10 +12271,10 @@ function panelResumenEntrega(r){
     <div class="rs-t">Resumen de entregas \u2014 ${pctTot}% completado
       <div class="rs-acts">
         ${totTot>totEnt?`<button type="button" class="btn ghost sm" onclick="imprimirPendiente('${r.id}')" title="Hoja con lo que falta por despachar de esta orden">Lo que falta</button>`:''}
-        <button type="button" class="btn sm" onclick="verAcumuladaDe('${r.id}')" title="Una sola hoja con el estado de la orden y cada entrega con su fecha, qui\u00e9n recibi\u00f3 y su firma">Lo entregado + firmas</button>
+        <button type="button" class="btn sm" onclick="verAcumuladaDe('${r.id}')" title="Solo lo entregado, parcial o completo, con sus fechas, cantidades, qui\u00e9n recibi\u00f3 y su firma">Lo entregado + firmas</button>
       </div>
     </div>
-    <div class="rs-ayuda"><b>Lo que falta</b> es el listado de lo que sigue pendiente por despachar. <b>Lo entregado + firmas</b> es la remisi\u00f3n acumulada: el estado de la orden m\u00e1s cada entrega con su fecha, qui\u00e9n recibi\u00f3 y su firma.</div>
+    <div class="rs-ayuda"><b>Lo que falta</b> es el listado de lo que sigue pendiente por despachar. <b>Lo entregado + firmas</b> es solo lo que ya sali\u00f3, parcial o completo: cada pieza con sus fechas y cantidades, y cada entrega con qui\u00e9n recibi\u00f3 y su firma.</div>
     <div class="rs-charts">
       <div class="rs-dona"><canvas id="remiDona"></canvas>
         <div class="rs-dona-txt"><b>${pctTot}%</b><span class="muted">entregado</span></div>
@@ -12402,7 +12402,7 @@ function _elegirEntrega(r,gs){
     /* con el panel al lado, la acumulada vive en su encabezado \u2014 ah\u00ed se
        entiende como el par de "lo que falta"; sin panel no hay d\u00f3nde m\u00e1s */
     (panel?'':opcion(`verAcumuladaDe('${idr}')`,'Lo entregado + firmas',
-      'Una sola hoja con el estado de la orden y cada entrega con su fecha, qui\u00e9n recibi\u00f3 y su firma'))+
+      'Solo lo entregado, parcial o completo, con sus fechas, cantidades, qui\u00e9n recibi\u00f3 y su firma'))+
     opcion(`imprimirEntrega('${idr}','')`,'Toda la orden','Todas las piezas juntas, sin separar por entrega');
   capa.classList.add('show');
 }
@@ -12683,22 +12683,66 @@ function remisionHTML(r,fechaFiltro,firmaDataUrl,recibe){
    lo que falta (total, entregado, pendiente, con sus colores); abajo, una
    tarjeta por cada entrega con su consecutivo, su fecha, quién entregó, quién
    recibió con cédula, el detalle de lo que salió ese viaje, la observación y
-   **la firma de esa entrega**. Sirve para cerrar una orden o para un reclamo:
+   **la firma de esa entrega**. (30/12/2026: el cuadro de arriba ya NO trae lo
+   pendiente; solo lo entregado, con fechas y cantidades por pieza.) Sirve para cerrar una orden o para un reclamo:
    en una sola hoja está todo lo que se despachó y quién firmó cada vez.
    ========================================================= */
+/* Lo entregado, pieza por pieza, con la fecha y la cantidad de cada viaje.
+   Solo salen las piezas que ya tuvieron alguna entrega (parcial o completa);
+   lo pendiente tiene su propia hoja (imprimirPendiente). Reparte línea por
+   línea de la bitácora para no contar dos veces cuando dos piezas comparten
+   descripción. Lo entregado con un nombre que ya no está en la orden sale
+   marcado (otroNombre) y aparte del total: casi siempre es la misma entrega
+   registrada otra vez después de renombrar la pieza (ROP-2716, 2731, 2732). */
+function entregadoPorPieza(r,gs){
+  gs=gs||entregasDe(r);
+  const t=x=>(x||'').trim();
+  const filas=(Array.isArray(r.piezas)?r.piezas:[]).filter(p=>t(p.desc)||+p.cant>0)
+    .map(p=>({desc:t(p.desc),mat:t(p.mat),pedido:+p.cant||0,ent:0,lineas:[]}));
+  const sumar=(f,g,cant)=>{
+    if(!(cant>0))return;
+    f.ent+=cant;
+    const l=f.lineas.find(x=>x.n===g.n);
+    if(l)l.cant+=cant;else f.lineas.push({n:g.n,fecha:g.fecha,cant});
+  };
+  gs.forEach(g=>g.items.forEach(b=>{
+    const d=t(b.piezaDesc),cant=+b.cantEntregada||0;
+    if(!d){   /* "toda la orden": completa lo que faltaba de cada pieza */
+      if(b.tipo==='total')filas.forEach(f=>sumar(f,g,f.pedido-f.ent));
+      return;
+    }
+    let cand=filas.filter(f=>f.desc===d);
+    if(cand.length>1){
+      const misma=cand.filter(f=>f.pedido===+b.piezaTotal);
+      if(misma.length)cand=misma;
+    }
+    if(!cand.length){
+      const f={desc:d,mat:'',pedido:+b.piezaTotal||0,ent:0,lineas:[],otroNombre:true};
+      filas.push(f);cand=[f];
+    }
+    /* piezas idénticas: se van llenando en orden; lo que sobre va a la última */
+    let queda=cant;
+    cand.forEach((f,i)=>{
+      const q=i===cand.length-1?queda:Math.min(queda,Math.max(0,f.pedido-f.ent));
+      sumar(f,g,q);queda-=q;
+    });
+  }));
+  return filas.filter(f=>f.ent>0);
+}
 function remisionAcumHTML(r){
   const c=ropCotOf(r);
   const gs=entregasDe(r);
-  const bit=Array.isArray(r.bitacora)?r.bitacora:[];
   const piezas=(Array.isArray(r.piezas)?r.piezas:[]).filter(p=>(p.desc||'').trim()||+p.cant>0);
-  const colorFila={verde:'#f0fdf4',amarillo:'#fffbeb',rojo:'#fef2f2'};
-  let totPend=0,totEnt=0,totCant=0;
-  const rows=piezas.map((p,i)=>{
-    const tot=+p.cant||0,ent=_entregadoDe(bit,p.desc,tot),pend=Math.max(0,tot-ent);
-    totPend+=pend;totEnt+=Math.min(ent,tot);totCant+=tot;
-    const est=estadoEntregaPieza(ent,tot),bg=est?colorFila[est]:'';
-    return `<tr${bg?` style="background:${bg}"`:''}><td class="c">${i+1}</td><td>${esc(p.desc)||'—'}${p.mat?`<div class="sub">${esc(p.mat)}</div>`:''}</td><td class="c">${tot}</td><td class="c"><b>${ent}</b></td><td class="c">${pend}</td></tr>`;
-  }).join('');
+  const filas=entregadoPorPieza(r,gs);
+  const deLista=filas.filter(f=>!f.otroNombre),otras=filas.filter(f=>f.otroNombre);
+  const totEnt=deLista.reduce((a,f)=>a+f.ent,0);
+  const fila=(f,i)=>{
+    const est=estadoEntregaPieza(f.ent,f.pedido);
+    return `<tr><td class="c">${i+1}</td><td>${esc(f.desc)||'—'}${f.mat?`<div class="sub">${esc(f.mat)}</div>`:''}</td>
+      <td>${f.lineas.map(l=>`<div class="ln"><span>${l.fecha?fmtDate(l.fecha):'Sin fecha'} <i>Entrega ${l.n}</i></span><b>${l.cant}</b></div>`).join('')}</td>
+      <td class="c"><b>${f.ent}</b>${f.pedido?` <span class="de">de ${f.pedido}</span>`:''}</td>
+      <td class="c">${est?`<span class="eg-c ${est==='verde'?'ok':'par'}">${est==='verde'?'Completa':'Parcial'}</span>`:'—'}</td></tr>`;
+  };
   const matDe=d=>{const p=piezas.find(x=>(x.desc||'').trim()===(d||'').trim());return (p&&(p.mat||'').trim())||'';};
   const bloques=gs.map(g=>{
     const firma=firmaDeEntrega(r,g,gs),rec=recibeDeEntrega(r,g,gs);
@@ -12747,16 +12791,19 @@ function remisionAcumHTML(r){
   td.c,th.c{text-align:center}
   tr.tt td{background:#f4f1f1;font-weight:800;border-top:2px solid #ddd}
   .sub{font-size:9.5px;color:#888;margin-top:1px}
-  .leyenda{display:flex;gap:16px;margin-top:8px;font-size:9.5px;color:#555}
-  .leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid rgba(0,0,0,.08)}
+  .ln{display:flex;justify-content:space-between;gap:10px}
+  .ln+.ln{border-top:1px dotted #ddd;margin-top:3px;padding-top:3px}
+  .ln i{font-style:normal;color:#999;font-size:9.5px;margin-left:4px}
+  .de{color:#999;font-size:9.5px}
+  table.items tr{page-break-inside:avoid}
   .pend-note{margin-top:8px;font-size:10.5px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:7px;padding:8px 11px}
-  .ok-note{margin-top:8px;font-size:10.5px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:7px;padding:8px 11px}
   .eg{border:1px solid #e6e2e2;border-radius:9px;margin-top:9px;overflow:hidden;page-break-inside:avoid}
   .eg-h{display:flex;align-items:center;gap:9px;background:#faf7f7;border-bottom:1px solid #eee;padding:7px 11px}
   .eg-n{font-weight:800;color:#7b1e2b;font-size:11.5px}
   .eg-f{font-size:10.5px;color:#555}
   .eg-c{font-size:8.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:20px}
   .eg-c.ok{background:#dcfce7;color:#166534}
+  .eg-c.par{background:#fef3c7;color:#92400e}
   .eg-c.no{background:#fee2e2;color:#991b1b}
   .eg-t{margin-left:auto;font-size:10px;color:#888}
   .eg-b{display:flex;gap:0}
@@ -12793,17 +12840,10 @@ function remisionAcumHTML(r){
     <div><span>Cliente:</span> <b>${esc(r.cliente)}</b></div><div><span>NIT:</span> ${esc(c&&c.nit)||'—'}</div>
     ${c&&c.obra?`<div><span>Obra / proyecto:</span> <b>${esc(c.obra)}</b></div><div><span>Ubicación:</span> ${esc(c.ubicacion)||'—'}</div>`:''}
   </div>
-  ${piezas.length?`<h2>Estado de la orden</h2>
-  <table class="items"><thead><tr><th class="c" style="width:26px">#</th><th>Descripción</th><th class="c" style="width:60px">Pedido</th><th class="c" style="width:70px">Entregado</th><th class="c" style="width:70px">Pendiente</th></tr></thead>
-    <tbody>${rows}<tr class="tt"><td class="c"></td><td>TOTAL</td><td class="c">${totCant}</td><td class="c">${totEnt}</td><td class="c">${totPend}</td></tr></tbody></table>
-  <div class="leyenda">
-      <span><i style="background:${colorFila.verde}"></i> Entregado completo</span>
-      <span><i style="background:${colorFila.amarillo}"></i> Entrega parcial</span>
-      <span><i style="background:${colorFila.rojo}"></i> Sin entregar</span>
-  </div>
-  ${totPend>0?`<div class="pend-note">Quedan <b>${totPend}</b> unidad${totPend===1?'':'es'} pendientes de entregar en esta orden.</div>`
-             :'<div class="ok-note">Esta orden quedó <b>entregada completa</b>.</div>'}`
-  :`<div class="pend-note">Esta orden no tiene lista de piezas: ${esc(r.observaciones)||'material / trabajo según la orden'}.</div>`}
+  ${filas.length?`<h2>Lo entregado</h2>
+  <table class="items"><thead><tr><th class="c" style="width:26px">#</th><th>Descripción</th><th style="width:210px">Fecha de entrega y cantidad</th><th class="c" style="width:84px">Entregado</th><th class="c" style="width:78px">Estado</th></tr></thead>
+    <tbody>${deLista.map(fila).join('')}${deLista.length?`<tr class="tt"><td class="c"></td><td>TOTAL ENTREGADO</td><td></td><td class="c">${totEnt}</td><td></td></tr>`:''}
+    ${otras.length?`<tr><td></td><td colspan="4" class="sub">Entregas registradas con un nombre que ya no está en la lista de la orden${deLista.length?' (no suman en el total)':''}:</td></tr>${otras.map((f,i)=>fila(f,deLista.length+i)).join('')}`:''}</tbody></table>`:''}
   <h2>Entregas realizadas${gs.length?' ('+gs.length+')':''}</h2>
   ${bloques||'<div class="pend-note">Todavía no se ha registrado ninguna entrega de esta orden.</div>'}
   <div class="note">Este documento resume todas las entregas hechas hasta la fecha con las firmas recibidas en cada una. Documento de entrega — no constituye factura.</div>
